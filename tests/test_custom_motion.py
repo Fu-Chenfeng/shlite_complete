@@ -35,6 +35,8 @@ class CustomMotionTest(unittest.TestCase):
         self.addCleanup(patch.stopall)
         patch.object(motion.rospy, 'is_shutdown', return_value=False).start()
         patch.object(motion.rospy, 'loginfo').start()
+        patch.object(motion, 'arm_pose', return_value={'frame': 'world', 'link': 'ra_flange',
+                     'position': [.3, .1, .4], 'rpy': [0, 0, 0]}).start()
 
     def trajectory(self, name, start, end):
         traj = RobotTrajectory()
@@ -68,6 +70,27 @@ class CustomMotionTest(unittest.TestCase):
             motion.plan_sequence(self.robot, self.groups, self.document)
         for group in self.groups.values():
             group.execute.assert_not_called()
+
+    def test_pose_goal_uses_world_flange_and_records_resolved_joint_endpoint(self):
+        task = self.document['tasks'][0]
+        task.update(arm_goal_mode='pose', arm_pose={'frame': 'world', 'link': 'ra_flange',
+                    'position': [.3, .1, .4], 'rpy': [.1, .2, .3]})
+        planned = self.plans()
+        pose, link = self.groups['arm'].set_pose_target.call_args.args
+        self.assertEqual(link, 'ra_flange')
+        self.assertEqual(pose.header.frame_id, 'world')
+        self.assertAlmostEqual(pose.pose.position.z, .4)
+        self.assertEqual(task['arm'], {'a': 1})
+        self.assertEqual(planned[1][2], {'a': 1})
+        self.groups['arm'].execute.assert_not_called()
+
+    def test_invalid_pose_rejected_before_planning(self):
+        self.document['tasks'][0].update(arm_goal_mode='pose', arm_pose={
+            'frame': 'world', 'link': 'ra_flange', 'position': [0, 0, float('nan')], 'rpy': [0, 0, 0]})
+        with self.assertRaises(ValueError):
+            motion.plan_sequence(self.robot, self.groups, self.document)
+        for group in self.groups.values():
+            group.plan.assert_not_called()
 
     def test_all_targets_validated_before_any_planning(self):
         self.document['tasks'][1]['hand']['h'] = 3

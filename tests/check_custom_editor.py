@@ -17,6 +17,7 @@ import custom_trajectory_editor as ui
 
 def state(a=.1, h=.2, source='current'):
     return {'source': source, 'arm': {'a': a}, 'hand': {'h': h},
+            'arm_pose': {'frame': 'world', 'link': 'ra_flange', 'position': [.3, .1, .4], 'rpy': [.1, .2, .3]},
             'bounds': {'a': [-2, 2], 'h': [-1, 1]}}
 
 
@@ -32,7 +33,7 @@ class Panel(Gtk.Window):
 
     def terminal(self, command, *args):
         assert command == 'custom-plan'
-        path = ui.ROOT / args[1].removeprefix('/project/')
+        path = ui.ROOT / args[1][len('/project/'):]
         self.document = json.loads(path.read_text())
         assert '--execute' in args
 
@@ -91,8 +92,32 @@ with tempfile.TemporaryDirectory() as folder:
         raise errors[0]
     assert abs(editor.sequence.tasks[0]['arm']['a'] - math.pi/6) < 1e-9
     assert abs(editor.sequence.tasks[0]['hand']['h'] - .5) < 1e-9
+    def edit_pose():
+        dialog = next(w for w in Gtk.Window.list_toplevels() if isinstance(w, Gtk.Dialog))
+        try:
+            widgets = children(dialog)
+            mode = next(w for w in widgets if isinstance(w, Gtk.ComboBoxText) and w.get_active_id() == 'joints')
+            mode.set_active_id('pose')
+            pose_grid = next(w for w in widgets if isinstance(w, Gtk.Grid) and w.get_child_at(0, 0).get_text() == 'X (m)')
+            assert abs(float(pose_grid.get_child_at(1, 0).get_text()) - .3) < 1e-9
+            pose_grid.get_child_at(1, 0).set_text('.45')
+            pose_grid.get_child_at(1, 5).set_text('90')
+            dialog.response(Gtk.ResponseType.OK)
+        except Exception as exc:
+            errors.append(exc)
+            dialog.response(Gtk.ResponseType.CANCEL)
+        return False
+    GLib.idle_add(edit_pose)
+    editor.task_view.row_activated(Gtk.TreePath.new_from_indices([0]), editor.task_view.get_column(0))
+    if errors:
+        raise errors[0]
+    assert editor.sequence.tasks[0]['arm_goal_mode'] == 'pose'
+    assert editor.sequence.tasks[0]['arm_pose']['position'][0] == .45
+    assert abs(editor.sequence.tasks[0]['arm_pose']['rpy'][2] - math.pi/2) < 1e-9
     editor.add_button.clicked()
-    assert editor.sequence.tasks[1]['arm'] == editor.sequence.tasks[0]['arm']
+    assert editor.sequence.tasks[1]['arm'] == {'a': .1}, 'New tasks must default to the live state'
+    assert editor.sequence.tasks[1]['arm_goal_mode'] == 'joints'
+    assert editor.sequence.tasks[1]['arm_pose']['position'] == [.3, .1, .4]
     editor.sequence.tasks[1]['arm']['a'] = -.2
     assert editor.sequence.tasks[0]['arm']['a'] > 0
     editor.remove_button.clicked()

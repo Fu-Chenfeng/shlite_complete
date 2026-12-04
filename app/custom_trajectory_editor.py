@@ -5,7 +5,7 @@ import math
 import tempfile
 from pathlib import Path
 
-from custom_trajectory import Sequence, default_name
+from custom_trajectory import Sequence, default_name, ARM_TIP_LINK, validate_arm_pose
 from desktop_session import ROOT
 
 
@@ -42,7 +42,7 @@ def create_editor(panel, Gtk, GLib):
             self.scrolled(left, self.task_view)
             controls = Gtk.Box(spacing=8)
             self.add_button = self.button('+', self.add_task, controls)
-            self.add_button.set_tooltip_text('Append a task using the previous task angles (first task uses the live robot state).')
+            self.add_button.set_tooltip_text('Append a task using the current live simulation state.')
             self.remove_button = self.button('−', self.remove_task, controls)
             self.remove_button.set_tooltip_text('Delete the selected task.')
             left.pack_start(controls, False, False, 0)
@@ -106,15 +106,20 @@ def create_editor(panel, Gtk, GLib):
                     recording = self.sequence.capture(state)
                     self.recordings.append([recording['name'] + ' — ' + source])
                     self.state_view.set_cursor(len(self.sequence.recordings) - 1)
-                self.status.set_text('State captured.' if not initial else 'Add tasks with +. The first task starts with these live angles.')
+                self.status.set_text('State captured.' if not initial else 'Add tasks with +. Each new task defaults to the current simulation state.')
                 self.refresh()
             panel.work(lambda: panel.session.capture_state(source), received)
 
         def add_task(self, _):
             if self.sequence is None:
                 return
-            self.sequence.add()
-            self.refresh_tasks(len(self.sequence.tasks) - 1)
+            def received(state):
+                if self.closed:
+                    return
+                self.bounds = state['bounds']
+                self.sequence.add(state)
+                self.refresh_tasks(len(self.sequence.tasks) - 1)
+            panel.work(lambda: panel.session.capture_state('current'), received)
 
         def selected(self, view):
             model, iterator = view.get_selection().get_selected()
@@ -171,9 +176,16 @@ def create_editor(panel, Gtk, GLib):
                 states.set_active(selected if selected is not None else len(self.sequence.recordings) - 1)
             body.pack_start(Gtk.Label(label='Recorded state to read:', xalign=0), False, False, 0)
             body.pack_start(states, False, False, 0)
+            mode = Gtk.ComboBoxText()
+            mode.append('joints', 'Arm joint angles')
+            mode.append('pose', 'End-of-arm position and orientation')
+            mode.set_active_id(original.get('arm_goal_mode', 'joints'))
+            body.pack_start(Gtk.Label(label='Specify arm goal using:', xalign=0), False, False, 0)
+            body.pack_start(mode, False, False, 0)
             columns = Gtk.Box(spacing=20)
             body.pack_start(columns, True, True, 0)
             fields = {'arm': {}, 'hand': {}}
+            arm_stack = Gtk.Stack()
             for group in ('arm', 'hand'):
                 box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
                 columns.pack_start(box, True, True, 0)
@@ -188,10 +200,35 @@ def create_editor(panel, Gtk, GLib):
                     grid.attach(Gtk.Label(label=name, xalign=0), 0, row, 1, 1)
                     grid.attach(field, 1, row, 1, 1)
                     fields[group][name] = field
-                self.scrolled(box, grid)
+                if group == 'arm':
+                    arm_stack.add_named(grid, 'joints')
+                    pose_grid = Gtk.Grid(column_spacing=12, row_spacing=6)
+                    pose_fields = []
+                    saved_pose = original.get('arm_pose')
+                    values = (saved_pose['position'] + [math.degrees(v) for v in saved_pose['rpy']]) if saved_pose else [None] * 6
+                    for row, (label, value) in enumerate(zip(('X (m)', 'Y (m)', 'Z (m)', 'Roll (°)', 'Pitch (°)', 'Yaw (°)'), values)):
+                        field = Gtk.Entry(text='%.10f' % value if value is not None else '')
+                        field.set_width_chars(14)
+                        pose_grid.attach(Gtk.Label(label=label, xalign=0), 0, row, 1, 1)
+                        pose_grid.attach(field, 1, row, 1, 1)
+                        pose_fields.append(field)
+                    pose_grid.attach(Gtk.Label(label='Arm flange (ra_flange), world frame', xalign=0), 0, 6, 2, 1)
+                    arm_stack.add_named(pose_grid, 'pose')
+                    self.scrolled(box, arm_stack)
+                else:
+                    self.scrolled(box, grid)
             error = Gtk.Label(label='All joint angles are in degrees.', xalign=0)
             error.set_line_wrap(True)
             body.pack_start(error, False, False, 0)
+            def show_mode(*_):
+                arm_stack.set_visible_child_name(mode.get_active_id())
+                error.set_text('Joint angles and roll/pitch/yaw are in degrees; XYZ is in metres in the world frame.')
+            mode.connect('changed', show_mode)
+            def fill_arm_pose(state):
+                if 'arm_pose' in state:
+                    values = state['arm_pose']['position'] + [math.degrees(v) for v in state['arm_pose']['rpy']]
+                    for field, value in zip(pose_fields, values):
+                        field.set_text('%.10f' % value)
             def read(group):
                 selection = states.get_active_id()
                 if selection is None:
@@ -200,8 +237,23 @@ def create_editor(panel, Gtk, GLib):
                 recording = self.sequence.recordings[int(selection)]
                 for name, field in fields[group].items():
                     field.set_text('%.10f' % math.degrees(recording[group][name]))
+                if group == 'arm':
+                    fill_arm_pose(recording)
                 error.set_text('%s goal read from %s.' % (group.capitalize(), recording['name']))
+            def current(_):
+                def received(state):
+                    if not dialog.get_visible():
+                        return
+                    self.bounds = state['bounds']
+                    for group, entries in fields.items():
+                        for name, field in entries.items():
+                            field.set_text('%.10f' % math.degrees(state[group][name]))
+                    fill_arm_pose(state)
+                    error.set_text('Current simulation state loaded.')
+                panel.work(lambda: panel.session.capture_state('current'), received)
+            self.button('Use current state', current, body)
             dialog.show_all()
+            show_mode()
             while dialog.run() == Gtk.ResponseType.OK:
                 if panel.busy or not panel.session.ready:
                     error.set_text('Wait until simulation is ready before applying this task.')
@@ -209,15 +261,23 @@ def create_editor(panel, Gtk, GLib):
                 try:
                     task = copy.deepcopy(original)
                     task.update(name=title.get_text().strip(), order=order.get_active_id())
+                    task['arm_goal_mode'] = mode.get_active_id()
                     if not task['name']:
                         raise ValueError('Enter a task name.')
                     for group, entries in fields.items():
+                        if group == 'arm' and task['arm_goal_mode'] == 'pose':
+                            continue
                         for name, field in entries.items():
                             angle = math.radians(float(field.get_text()))
                             lo, hi = self.bounds[name]
                             if not math.isfinite(angle) or angle < lo - 1e-9 or angle > hi + 1e-9:
                                 raise ValueError('%s must be between %.3f° and %.3f°.' % (name, math.degrees(lo), math.degrees(hi)))
                             task[group][name] = max(lo, min(hi, angle))
+                    if task['arm_goal_mode'] == 'pose':
+                        values = [float(field.get_text()) for field in pose_fields]
+                        task['arm_pose'] = validate_arm_pose({'frame': 'world', 'link': ARM_TIP_LINK,
+                                                            'position': values[:3],
+                                                            'rpy': [math.radians(v) for v in values[3:]]})
                     self.sequence.tasks[index] = task
                     self.refresh_tasks(index)
                     break

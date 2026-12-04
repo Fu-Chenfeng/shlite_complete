@@ -13,7 +13,7 @@ import moveit_commander
 import rospy
 from moveit_msgs.msg import RobotState
 
-from custom_trajectory import TASK_VERSION, RVIZ_GOAL_TOPIC, load_task, stages, validate_sequence
+from custom_trajectory import TASK_VERSION, RVIZ_GOAL_TOPIC, ARM_TIP_LINK, load_task, stages, validate_sequence
 from joint_targets import target_for_group
 from project_config import load_config
 from trajectory_store import archive_root, create_run, finish_run
@@ -22,6 +22,25 @@ from trajectory_store import archive_root, create_run, finish_run
 def require_simulation():
     if os.environ.get('SESSION_MODE') != 'sim' or not rospy.get_param('/use_sim_time', False):
         raise RuntimeError('Custom trajectory creation is available only in simulation')
+
+
+def arm_pose(state):
+    from moveit_msgs.srv import GetPositionFK, GetPositionFKRequest
+    from moveit_msgs.msg import MoveItErrorCodes
+    from tf.transformations import euler_from_quaternion
+    request = GetPositionFKRequest()
+    request.header.frame_id = 'world'
+    request.fk_link_names = [ARM_TIP_LINK]
+    request.robot_state = state
+    rospy.wait_for_service('/compute_fk', timeout=5)
+    reply = rospy.ServiceProxy('/compute_fk', GetPositionFK)(request)
+    if reply.error_code.val != MoveItErrorCodes.SUCCESS or len(reply.pose_stamped) != 1:
+        raise RuntimeError('Could not read the current arm flange pose')
+    pose = reply.pose_stamped[0].pose
+    q = pose.orientation
+    return {'frame': 'world', 'link': ARM_TIP_LINK,
+            'position': [pose.position.x, pose.position.y, pose.position.z],
+            'rpy': list(euler_from_quaternion([q.x, q.y, q.z, q.w]))}
 
 
 def capture(robot, groups, source):
@@ -52,6 +71,7 @@ def capture(robot, groups, source):
                 requested[name] = min(hi, max(lo, value))
             result['bounds'][name] = [lo, hi]
         result[backend] = target_for_group(robot, group, requested)
+    result['arm_pose'] = arm_pose(state)
     return result
 
 
@@ -89,7 +109,18 @@ def plan_sequence(robot, groups, sequence):
             group = groups[backend]
             group.clear_pose_targets()
             group.set_start_state(state)
-            group.set_joint_value_target(task[backend])
+            if backend == 'arm' and task.get('arm_goal_mode') == 'pose':
+                from geometry_msgs.msg import PoseStamped
+                from tf.transformations import quaternion_from_euler
+                goal = task['arm_pose']
+                pose = PoseStamped()
+                pose.header.frame_id = goal['frame']
+                pose.pose.position.x, pose.pose.position.y, pose.pose.position.z = goal['position']
+                q = quaternion_from_euler(*goal['rpy'])
+                pose.pose.orientation.x, pose.pose.orientation.y, pose.pose.orientation.z, pose.pose.orientation.w = q
+                group.set_pose_target(pose, goal['link'])
+            else:
+                group.set_joint_value_target(task[backend])
             rospy.loginfo('Planning %s: %s', stage['name'], backend)
             result = group.plan()
             if isinstance(result, tuple) and not result[0]:
@@ -97,6 +128,9 @@ def plan_sequence(robot, groups, sequence):
             trajectory = result[1] if isinstance(result, tuple) else result
             if not trajectory or not trajectory.joint_trajectory.points:
                 raise RuntimeError('Empty plan for %s (%s); no motion started' % (task['name'], backend))
+            if backend == 'arm' and task.get('arm_goal_mode') == 'pose':
+                jt = trajectory.joint_trajectory
+                task['arm'] = target_for_group(robot, group, dict(zip(jt.joint_names, jt.points[-1].positions)))
             planned.append((action, trajectory, task[backend]))
             state = endpoint(state, trajectory)
     return planned

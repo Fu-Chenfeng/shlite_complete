@@ -9,6 +9,18 @@ from trajectory_store import TOKYO, RUN_NAME
 
 TASK_VERSION = 'custom_v1'
 RVIZ_GOAL_TOPIC = '/custom_trajectory/rviz_goal'
+ARM_TIP_LINK = 'ra_flange'
+
+
+def validate_arm_pose(pose):
+    if not isinstance(pose, dict) or pose.get('frame') != 'world' or pose.get('link') != ARM_TIP_LINK:
+        raise ValueError('Arm pose must describe ra_flange in the world frame')
+    for key in ('position', 'rpy'):
+        values = pose.get(key)
+        if (not isinstance(values, list) or len(values) != 3 or
+                any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in values)):
+            raise ValueError('Arm pose needs three finite values for ' + key)
+    return pose
 
 
 def default_name(now=None):
@@ -30,6 +42,10 @@ def validate_sequence(sequence):
             raise ValueError('Task %d needs a name' % index)
         if task.get('order') not in ('arm_hand', 'hand_arm'):
             raise ValueError('Task %d needs an arm/hand motion order' % index)
+        if task.get('arm_goal_mode', 'joints') not in ('joints', 'pose'):
+            raise ValueError('Unknown arm goal mode')
+        if task.get('arm_goal_mode') == 'pose':
+            validate_arm_pose(task.get('arm_pose'))
         names = {}
         for group in ('arm', 'hand'):
             joints = task.get(group)
@@ -78,14 +94,17 @@ def load_task(run):
 
 class Sequence:
     def __init__(self, state):
-        self.initial = copy.deepcopy({group: state[group] for group in ('arm', 'hand')})
+        self.initial = copy.deepcopy(state)
         self.tasks = []
         self.recordings = []
 
-    def add(self):
-        previous = self.tasks[-1] if self.tasks else self.initial
+    def add(self, state=None):
+        previous = state if state is not None else (self.tasks[-1] if self.tasks else self.initial)
         task = {group: copy.deepcopy(previous[group]) for group in ('arm', 'hand')}
         task.update(name='Task %d' % (len(self.tasks) + 1), order='arm_hand')
+        task['arm_goal_mode'] = previous.get('arm_goal_mode', 'joints')
+        if 'arm_pose' in previous:
+            task['arm_pose'] = copy.deepcopy(previous['arm_pose'])
         self.tasks.append(task)
         return task
 

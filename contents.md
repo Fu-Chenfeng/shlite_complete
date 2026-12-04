@@ -136,15 +136,19 @@ The default **tofu** world is `assets/worlds/open.world`, copied from your usual
 Start simulation, wait for readiness, then click **Custom trajectory**.
 
 1. On the left, **+** appends a task and **−** deletes the selected task. A new
-   task copies the previous task's joint angles. The first task uses the live
-   robot state when the editor opens.
+   task reads the current live simulation state as its default.
 2. On the right, **Capture RViz state** records the editable goal pose shown in
    RViz's MotionPlanning display, including both arm and hand joints. Set the
    arm/hand goals using RViz's interactive markers or Joints tab before capture.
    **Capture live state** records the simulated robot's actual joint feedback.
    Select a recording to inspect its angles.
-3. Double-click a task to open its joint editor. All angles are in **degrees**,
-   with joint limits shown in tooltips. Select a recorded state, then click
+3. Double-click a task to open its editor. Use **Specify arm goal using** to
+   choose **Arm joint angles** or **End-of-arm position and orientation**.
+   Pose targets describe the arm flange (`ra_flange`) in the **world** frame:
+   XYZ in **metres**, roll/pitch/yaw in **degrees**. Joint angles are also in
+   degrees, with joint limits shown in tooltips. **Use current state** refreshes
+   the arm angles, flange pose and hand angles from simulation.
+   Select a recorded state, then click
    **Read hand goal** or **Read arm goal** to copy only that group's angles.
    Edit any angle manually and click **Apply**. Choose whether the task moves
    the arm before the hand or the hand before the arm.
@@ -172,7 +176,10 @@ Command-line equivalents:
 
 Sequence JSON uses `version: "custom_v1"`, `name`, and a nonempty `tasks` list.
 Each task has `name`, `order` (`arm_hand` or `hand_arm`), and complete `arm` and
-`hand` joint dictionaries in **radians**. Saved `task.json` files can also serve
+`hand` joint dictionaries in **radians**. Optional `arm_goal_mode: "pose"` uses
+`arm_pose` with `frame: "world"`, `link: "ra_flange"`, `position: [x, y, z]`
+in metres and `rpy: [roll, pitch, yaw]` in radians. Planning resolves pose targets
+to arm joint endpoints for saved-path validation and replay. Saved `task.json` files can also serve
 as sequence inputs. Collision checking uses the current MoveIt scene.
 
 ## Five-view camera tour

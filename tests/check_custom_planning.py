@@ -20,12 +20,25 @@ try:
     initial = capture(robot, groups, 'current')
     sequence = Sequence(initial)
     sequence.add()
-    sequence.add()['arm']['ra_shoulder_pan_joint'] += .02
+    pose_task = sequence.add()
+    pose_task['arm_goal_mode'] = 'pose'
+    pose_task['arm_pose']['position'][2] += .005
     document = sequence.document('custom_integration_check')
     config = load_config()
     config['planning']['planning_time'] = 5
     configure_groups(groups, config['planning'])
     planned = plan_sequence(robot, groups, document)
+    from custom_motion import endpoint, arm_pose
+    state = robot.get_current_state()
+    for _, trajectory, _ in planned:
+        state = endpoint(state, trajectory)
+    actual = arm_pose(state)
+    import numpy as np
+    from tf.transformations import quaternion_from_euler
+    assert np.linalg.norm(np.array(actual['position']) - pose_task['arm_pose']['position']) < .002
+    qa = quaternion_from_euler(*actual['rpy'])
+    qb = quaternion_from_euler(*pose_task['arm_pose']['rpy'])
+    assert abs(np.dot(qa, qb)) > .9999
     with tempfile.TemporaryDirectory(prefix='custom-integration-') as folder:
         run = create_run(folder, task_version=TASK_VERSION, name=document['name'])
         save_sequence(run, document, config, planned)
