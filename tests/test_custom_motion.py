@@ -120,6 +120,31 @@ class CustomMotionTest(unittest.TestCase):
             motion.execute_plans(self.groups, planned, .01)
         self.groups['arm'].stop.assert_called_once()
 
+    def test_larger_start_tolerance_requires_sim_session_and_sim_time(self):
+        action = {'group': 'hand', 'file': 'test.pkl'}
+        planned = [(action, self.trajectory('h', 0, .5), {'h': .5})]
+        for mode, sim_time, error, allowed in (
+                ('sim', True, .0405, True),
+                ('sim', True, motion.math.radians(5), True),
+                ('sim', True, motion.math.radians(5.1), False),
+                ('real', True, .0405, False),
+                ('sim', False, .0405, False),
+                ('real', False, .0405, False)):
+            with self.subTest(mode=mode, sim_time=sim_time, error=error):
+                group = self.groups['hand']
+                group.reset_mock()
+                group.get_current_joint_values.return_value = [error]
+                group.execute.return_value = True
+                with patch.dict(motion.os.environ, SESSION_MODE=mode), \
+                        patch.object(motion.rospy, 'get_param', return_value=sim_time):
+                    if allowed:
+                        motion.execute_plans(self.groups, planned, .01)
+                        group.execute.assert_called_once()
+                    else:
+                        with self.assertRaisesRegex(RuntimeError, 'Robot moved'):
+                            motion.execute_plans(self.groups, planned, .01)
+                        group.execute.assert_not_called()
+
     def test_rviz_capture_normalizes_only_small_feedback_drift_past_stops(self):
         goal = copy.deepcopy(self.state)
         goal.joint_state.position = [1, 2.00001]

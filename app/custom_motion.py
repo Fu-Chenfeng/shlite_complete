@@ -137,6 +137,10 @@ def plan_sequence(robot, groups, sequence):
 
 
 def execute_plans(groups, planned, tolerance):
+    start_tolerance = max(.03, tolerance * 2)
+    if os.environ.get('SESSION_MODE') == 'sim' and rospy.get_param('/use_sim_time', False):
+        # Allow small Gazebo joint drift while earlier actions execute.
+        start_tolerance = max(math.radians(5), start_tolerance)
     for action, trajectory, target in planned:
         if rospy.is_shutdown():
             raise RuntimeError('Custom execution interrupted')
@@ -144,7 +148,7 @@ def execute_plans(groups, planned, tolerance):
         current = dict(zip(group.get_active_joints(), group.get_current_joint_values()))
         jt = trajectory.joint_trajectory
         error = max(abs(current[n] - v) for n, v in zip(jt.joint_names, jt.points[0].positions))
-        if error > max(.03, tolerance * 2):
+        if error > start_tolerance:
             raise RuntimeError('Robot moved since planning (%.4f rad). Plan the custom trajectory again.' % error)
         rospy.loginfo('Executing %s', action['file'])
         try:
