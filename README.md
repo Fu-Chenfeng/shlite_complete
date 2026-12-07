@@ -70,7 +70,17 @@ Saved runs are included under [`trajectories/`](trajectories/).
 
 **Custom trajectory** opens a task sequence editor after simulation starts. Add or
 remove tasks with **+ / −**, capture RViz states, and double-click tasks to edit
-arm/hand angles or read recorded goals. Plan, execute and save with a default name
+arm/hand angles or read recorded goals. **Import from file** loads CSV/JSON goals;
+**Save state** in the task editor exports the edited goal for reuse. Six
+REAL_ROBOT_FF path starts are included under `assets/states/real_robot_ff/`.
+The task-list **Import from file** button beside **−** loads the six complete,
+finger-only paths in `assets/hand_trajectories/real_robot_ff/`.
+**Add loop** groups subtasks with a repeat count; select a loop to add or import
+its subtasks, and double-click it to edit the count.
+**Save sequence / Load sequence** preserve editable workflows as JSON under
+`sequences/`. Imported finger tasks also have a duration field; 0 keeps
+automatic timing, while a positive value requests seconds within the motion limits.
+Plan, execute and save with a default name
 of `custom_YYYY-MM-DD_HH-MM-SS`; see the [custom trajectory workflow](contents.md#custom-trajectories).
 
 **5 views + home** plans, executes and saves a wrist-camera tour around the object

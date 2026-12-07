@@ -224,3 +224,23 @@ Optional `CHECK_PLANNER=1` and `CHECK_REPLAY=1` enable full simulated execution.
 - All 104 offline tests pass, covering both preparation joints, live-angle
   preservation, legacy replay, recorded metadata, and lift retiming limits.
   No simulation or hardware motion was commanded for this change.
+
+### Custom sequence editing, FF finger paths and live planning (2026-12-07)
+
+- All 213 offline unit tests pass in the Shadow ROS image with networking
+  disabled. GTK interaction checks cover state/path imports, sequence save/load,
+  nested loops, repeat counts, task movement, durations and busy controls.
+- Six FF paths decode to 16 finger joints without arm/wrist goals. Their
+  reconstructed commands match the source handoff reference samples to numerical
+  precision. Earlier no-motion MoveIt checks planned and timed all six paths.
+- Custom execution replans from live state and retains a 0.03 rad start check,
+  with at most five fresh attempts for transient drift. Imported path retries
+  repeat collision and timing checks; persistent drift sends no affected goal.
+- Explicit hand durations respect configured speed/acceleration limits. Timing
+  variation up to 10 ms and 0.5% retains the safe generated duration and is logged.
+  Saved replay preserves this duration contract and the full waypoint sequence.
+- Five completed simulation archives (`push_common`, `push_local`,
+  `scissors_local`, `spray_common`, `spray_local`) passed offline model-limit,
+  waypoint, timing, target and file checks. All six editable sequence JSONs
+  passed joint/limit and loop validation. This publication verification did not
+  replay those runs or command real hardware.

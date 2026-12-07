@@ -137,11 +137,29 @@ Start simulation, wait for readiness, then click **Custom trajectory**.
 
 1. On the left, **+** appends a task and **−** deletes the selected task. A new
    task reads the current live simulation state as its default.
+   **Import from file**, beside −, appends complete finger trajectories as
+   hand-only tasks. Choose from the six files in
+   `assets/hand_trajectories/real_robot_ff/`. These preserve all waypoints and
+   do not command an arm or wrist pose. Double-click one to inspect its points.
+   **Add loop** creates an expandable loop row. Double-click it to set its
+   name and repeat count. Select the loop, then use **+**, **Import from file**,
+   or **Add loop** to add subtasks inside it. Selecting an existing subtask
+   adds new items to that same loop. **Move into loop**, **Move out**, and the
+   **↑ / ↓** buttons organize existing tasks and loops.
+   **Save sequence** writes the editable task tree to JSON without planning
+   or moving. **Load sequence** restores its tasks, loops, recorded states,
+   embedded finger paths, and durations, replacing the current editor contents
+   only after the entire file is validated. Files default to `sequences/`;
+   you can also choose an existing run's `task.json`. Empty drafts can be
+   saved, but empty loops must be completed before planning.
 2. On the right, **Capture RViz state** records the editable goal pose shown in
    RViz's MotionPlanning display, including both arm and hand joints. Set the
    arm/hand goals using RViz's interactive markers or Joints tab before capture.
    **Capture live state** records the simulated robot's actual joint feedback.
-   Select a recording to inspect its angles.
+   **Import from file**, beside Capture live state, loads one or more CSV or
+   JSON state files into the same recorded-state list. Select a recording to
+   inspect its angles or Cartesian arm goal. Files are validated against the
+   current robot's joint names and limits before any recordings are added.
 3. Double-click a task to open its editor. Use **Specify arm goal using** to
    choose **Arm joint angles** or **End-of-arm position and orientation**.
    Pose targets describe the arm flange (`ra_flange`) in the **world** frame:
@@ -150,10 +168,21 @@ Start simulation, wait for readiness, then click **Custom trajectory**.
    the arm angles, flange pose and hand angles from simulation.
    Select a recorded state, then click
    **Read hand goal** or **Read arm goal** to copy only that group's angles.
-   Edit any angle manually and click **Apply**. Choose whether the task moves
-   the arm before the hand or the hand before the arm.
+   Edit any angle manually and click **Apply**. **Save state**, beside Use
+   current state, exports the edited goal to CSV or JSON and adds it to the
+   recorded-state list for reuse. Saving a state does not apply the task or
+   execute motion. Choose whether the task moves the arm before the hand or
+   the hand before the arm.
 4. Set the trajectory name, then click **Plan, execute & save**. The entire
    sequence is planned from consecutive endpoints before execution starts.
+   Immediately before each movement, its path is replanned from the live
+   robot state to the validated joint endpoint. Execution retains the
+   0.03 rad start-state tolerance; the refreshed paths are saved in the run.
+   If the robot drifts during planning, a stale plan is discarded and rebuilt
+   from fresh feedback, with at most five attempts before stopping. No motion
+   goal is sent until the start matches within 0.03 rad. Imported path retries
+   repeat the full waypoint, collision and timing checks. A persistent-drift
+   error identifies the joint and measured difference.
    **Plan & save** saves the planned sequence without moving the robot.
 
 The default name is `custom_YYYY-MM-DD_HH-MM-SS` in Tokyo time. Runs are saved
@@ -162,9 +191,91 @@ contains arm/hand trajectories, saved hand targets and a `task.json` with the
 task sequence, captured states and planning settings. Custom runs appear in the
 main **Saved trajectories** dropdown and use the same **Check saved task** and
 **Replay saved task…** controls; replay prompts once per custom task.
+Saved replay uses its existing workflow in simulation and real control:
+the arm moves to each saved path's start before following it, while the hand
+replans from live feedback to each saved joint goal.
+Imported finger trajectory tasks reconnect from live feedback and follow the
+full imported path instead of only its final joint goal.
+Double-click an imported path to set **Duration (seconds, 0 = automatic)**.
+Positive values specify the complete movement time, including the approach
+to its first waypoint. MoveIt first generates timing within the configured
+speed/acceleration limits. Requests materially shorter than that timing are rejected;
+longer requests stretch the trajectory while preserving its waypoints.
+If live replanning requires a slightly longer time, the safe generated timing
+is retained and logged, up to 10 ms and 0.5% above the request. This avoids
+stopping a loop for millisecond timing variation while preserving speed limits.
+Explicit durations also apply during saved replay, overriding the simulation
+replay-speed multiplier for that task. Automatic timing has no fixed 5-second
+duration and keeps the usual replay-speed behavior.
+
+### Loops
+
+A loop executes all its subtasks in order for the specified total number of
+repetitions: a count of 3 means three executions of the body. Loops may contain
+ordinary arm/hand tasks, imported finger trajectories, and other loops. Each
+iteration connects from the endpoint of the preceding task; execution still
+refreshes each movement's start from live feedback with the 0.03 rad check.
+
+The repeat-count editor accepts 1–1000. Planning rejects empty loops, more
+than 10 nested levels, and sequences exceeding 10,000 expanded task executions.
+Select a subtask and use **Move out** to place it immediately after its parent
+loop. Select any task and use **Move into loop** to choose its destination;
+a loop cannot be moved into itself or one of its descendants. Deleting a loop
+removes its entire body.
+
+Sequence JSON represents a loop as
+`{"type": "loop", "name": "Repeat grasp", "repeat": 3, "tasks": [...]}`.
+Planning expands repetitions into independent task occurrences with unique
+trajectory filenames. Saved `task.json` retains the editable hierarchy in
+`loop_structure`, while its `tasks` and `stages` contain the expanded execution
+order. This preserves independently resolved arm endpoints for every repetition
+and lets saved replay run the same repetitions in simulation or real control.
 
 Restart an existing simulation after installing this feature to load the RViz
 goal bridge. The bridge builds inside the simulation container at startup.
+
+### Importing and saving states
+
+The task-list importer accepts `hand_trajectory_v1` JSON: `name`, `unit: "rad"`,
+all 16 `joint_names`, and `points` containing `positions` arrays in that order.
+These paths are untimed. MoveIt generates timing using the hand velocity and
+acceleration settings after checking the path in the current scene. The FF
+source's 5-second move and 2-second hold apply to independent trials, not a
+continuous sweep. See the [six finger paths](assets/hand_trajectories/real_robot_ff/README.md)
+for conversion and speed details.
+
+The separate importer beside **Capture live state** loads static states:
+
+CSV files use `group,joint,value,unit`, with one joint per row. Specify every
+arm and hand joint for this robot. Use `deg` or `rad` explicitly on each angle:
+
+```csv
+group,joint,value,unit
+arm,ra_shoulder_pan_joint,-50,deg
+arm,ra_shoulder_lift_joint,-120,deg
+```
+
+The example shows only the first two rows; include the remaining four arm
+joints and all 16 hand joints. **Save state** writes a complete template.
+For Cartesian arm goals, replace the arm joint rows with six `arm_pose` rows
+whose joint fields are `x`, `y`, `z`, `roll`, `pitch`, and `yaw`. XYZ uses `m`;
+rotation uses `deg` or `rad`. These describe `ra_flange` in `world`.
+
+JSON state files use `version: "robot_state_v1"`, `unit: "rad"` or `"deg"`,
+and `arm` and `hand` joint dictionaries. Optional `name` labels the recording.
+For Cartesian goals, set `arm_goal_mode: "pose"`, `arm: {}`, and `arm_pose`
+with `frame: "world"`, `link: "ra_flange"`, `position` in metres, and `rpy`
+in radians. The top-level `unit` applies to joint dictionaries. Saving a
+Cartesian goal omits cached arm joint angles, because they do not represent
+the edited Cartesian target.
+
+Six [REAL_ROBOT_FF start files](assets/states/real_robot_ff/README.md) are
+included: two named paths per tool, sharing three distinct start poses.
+Import defaults to that folder. They preserve the original world wrist
+poses as converted flange goals, along with the hand angles. MoveIt resolves
+the arm angles during planning; a source pose may need frame registration
+to fit the current robot workspace. These CSV files are starting goals,
+not planned or timed trajectories.
 
 Command-line equivalents:
 
@@ -181,6 +292,10 @@ Each task has `name`, `order` (`arm_hand` or `hand_arm`), and complete `arm` and
 in metres and `rpy: [roll, pitch, yaw]` in radians. Planning resolves pose targets
 to arm joint endpoints for saved-path validation and replay. Saved `task.json` files can also serve
 as sequence inputs. Collision checking uses the current MoveIt scene.
+Imported finger tasks instead use `order: "hand"`, `arm: {}`, their final
+`hand` joint map, and a complete `hand_path` in the `hand_trajectory_v1`
+format. They contain no `arm_pose`. These tasks can be mixed with ordinary
+arm/hand tasks in the same sequence.
 
 ## Five-view camera tour
 
