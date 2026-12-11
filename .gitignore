@@ -8,3 +8,5 @@ __pycache__/
 *.log
 *.zip
 .runtime/
+/output/
+/Screenshot from *.png

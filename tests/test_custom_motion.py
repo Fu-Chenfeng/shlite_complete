@@ -19,6 +19,46 @@ from hand_trajectory_file import HAND_PATH_VERSION, trajectory_task
 
 
 class CustomMotionTest(unittest.TestCase):
+    def test_single_group_tasks_plan_save_and_replay_only_the_selected_group(self):
+        import arm_replay
+        import hand_replay
+        import replay
+        import sim_contacts
+        self.document['tasks'][0].update(order='hand', arm={'a': 9})
+        self.document['tasks'][1].update(order='arm', hand={'h': 9})
+        self.groups['hand'].plan.return_value = True, self.trajectory('h', 0, .5), 0, None
+        self.groups['arm'].plan.return_value = True, self.trajectory('a', 0, .2), 0, None
+        planned = motion.plan_sequence(self.robot, self.groups, self.document)
+        self.assertEqual([a['group'] for a, _, _ in planned], ['hand', 'arm'])
+        self.groups['hand'].plan.assert_called_once()
+        self.groups['arm'].plan.assert_called_once()
+        arm_start = self.groups['arm'].set_start_state.call_args.args[0]
+        self.assertEqual(list(arm_start.joint_state.position), [0, .5])
+        with tempfile.TemporaryDirectory() as folder:
+            run = create_run(folder, task_version=TASK_VERSION, name='single_groups')
+            motion.save_sequence(run, self.document, {'planning': {'joint_tolerance': .01}}, planned)
+            finish_run(run, True)
+            _, loaded = motion.load_recording(run, self.robot, self.groups)
+            self.assertEqual([a['group'] for a, _, _ in loaded], ['hand', 'arm'])
+            with patch.object(sim_contacts, 'disable_replay_collision_checks', return_value=Mock()), \
+                    patch.object(replay, 'simulation_replay_speed', return_value=1), \
+                    patch.object(arm_replay, 'execute_selected') as arm, \
+                    patch.object(hand_replay, 'plan_and_execute_target') as hand:
+                motion.replay(run, self.robot, self.groups, execute=True)
+                arm.assert_called_once()
+                hand.assert_called_once()
+
+    def test_arm_only_cartesian_goal_never_plans_a_hand_movement(self):
+        task = self.document['tasks'][0]
+        task.update(order='arm', hand={}, arm_goal_mode='pose', arm_pose={
+            'frame': 'world', 'link': 'ra_flange', 'position': [.3, -.3, .4], 'rpy': [.1, .2, .3]})
+        self.document['tasks'] = [task]
+        self.groups['arm'].plan.return_value = True, self.trajectory('a', 0, 1), 0, None
+        planned = motion.plan_sequence(self.robot, self.groups, self.document)
+        self.assertEqual([a['group'] for a, _, _ in planned], ['arm'])
+        self.pose_planner.assert_called_once()
+        self.groups['hand'].plan.assert_not_called()
+
     def setUp(self):
         self.robot = Mock()
         self.robot.get_joint.return_value.bounds.return_value = [-2, 2]
@@ -39,6 +79,8 @@ class CustomMotionTest(unittest.TestCase):
         patch.object(motion.rospy, 'loginfo').start()
         patch.object(motion, 'arm_pose', return_value={'frame': 'world', 'link': 'ra_flange',
                      'position': [.3, .1, .4], 'rpy': [0, 0, 0]}).start()
+        self.pose_planner = patch.object(motion, 'plan_pose_goal',
+            side_effect=lambda robot, group, goal, state, options, label: group.plan()[1]).start()
 
     def trajectory(self, name, start, end):
         traj = RobotTrajectory()
@@ -78,10 +120,10 @@ class CustomMotionTest(unittest.TestCase):
         task.update(arm_goal_mode='pose', arm_pose={'frame': 'world', 'link': 'ra_flange',
                     'position': [.3, .1, .4], 'rpy': [.1, .2, .3]})
         planned = self.plans()
-        pose, link = self.groups['arm'].set_pose_target.call_args.args
-        self.assertEqual(link, 'ra_flange')
-        self.assertEqual(pose.header.frame_id, 'world')
-        self.assertAlmostEqual(pose.pose.position.z, .4)
+        goal = self.pose_planner.call_args.args[2]
+        self.assertEqual(goal['link'], 'ra_flange')
+        self.assertEqual(goal['frame'], 'world')
+        self.assertAlmostEqual(goal['position'][2], .4)
         self.assertEqual(task['arm'], {'a': 1})
         self.assertEqual(planned[1][2], {'a': 1})
         self.groups['arm'].execute.assert_not_called()

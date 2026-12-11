@@ -37,6 +37,28 @@ class StateFilesTest(unittest.TestCase):
             self.assertAlmostEqual(result['arm']['a'], math.pi / 2)
             self.assertAlmostEqual(result['hand']['h'], -math.pi / 6)
 
+    def test_hand_only_state_roundtrip_does_not_fill_or_command_arm(self):
+        state = {'hand_only': True, 'arm': {}, 'hand': {'h': .25}}
+        with tempfile.TemporaryDirectory() as folder:
+            for suffix in ('json', 'csv'):
+                path = Path(folder)/('fingers.'+suffix)
+                write_state(path, state)
+                result = read_state(path, self.state, self.bounds)
+                self.assertTrue(result['hand_only'])
+                self.assertEqual(result['arm'], {})
+                self.assertAlmostEqual(result['hand']['h'], .25)
+                self.assertNotIn('arm_pose', result)
+        for mutate in (lambda d: d.update(hand_only='true'),
+                       lambda d: d.update(arm={'a': 0}),
+                       lambda d: d.update(arm_goal_mode='pose'),
+                       lambda d: d.update(arm_pose={}),
+                       lambda d: d['hand'].update(unknown=0),
+                       lambda d: d['hand'].update(h=2)):
+            bad = copy.deepcopy(state)
+            mutate(bad)
+            with self.assertRaises(ValueError):
+                validate_state(bad, self.state, self.bounds)
+
     def test_pose_roundtrip_drops_stale_arm_joints(self):
         state = {**self.state, 'arm_goal_mode': 'pose', 'arm_pose': {
             'frame': 'world', 'link': 'ra_flange', 'position': [.3, .2, .1], 'rpy': [.1, -.3, .4]}}

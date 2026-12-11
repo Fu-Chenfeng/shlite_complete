@@ -83,6 +83,9 @@ def main(mode='sim'):
                             tooltip='Plan the complete camera tour, execute in simulation, and save. Uses camera_scan in config.yaml.')
                 self.custom_button = self.button('Custom trajectory', self.open_custom_trajectory, grid, 2, 2,
                             tooltip='Build a sequence of arm/hand joint goals using captured RViz states.', background=False)
+                self.import_json_button = self.button('Import JSON', self.import_json, grid, 0, 3,
+                            needs_ready=False, background=False,
+                            tooltip='Convert FF pose JSON into separate states and finger motions. Works without starting simulation.')
             self.check_button = self.button('Check saved task', lambda: self.saved_task('check'), grid, 0, 1, background=False)
             self.replay_button = self.button('Replay saved task…', lambda: self.saved_task('replay'), grid, 1, 1,
                         tooltip='Opens a terminal. Press Enter before each stage; q quits between stages.', background=False)
@@ -191,6 +194,33 @@ def main(mode='sim'):
                 self.replay_choice.set_active_id('latest')
             self.refresh()
 
+        def import_json(self):
+            chooser = Gtk.FileChooserDialog(title='Import FF pose JSON', transient_for=self, modal=True,
+                                            action=Gtk.FileChooserAction.OPEN)
+            chooser.add_buttons('Cancel', Gtk.ResponseType.CANCEL, 'Import', Gtk.ResponseType.OK)
+            folder = ROOT/'assets/calibration/20261210/source/data'
+            chooser.set_current_folder(str(folder if folder.is_dir() else ROOT))
+            file_filter = Gtk.FileFilter()
+            file_filter.set_name('FF pose JSON (*.json)')
+            file_filter.add_pattern('*.json')
+            file_filter.add_pattern('*.JSON')
+            chooser.add_filter(file_filter)
+            try:
+                if chooser.run() != Gtk.ResponseType.OK:
+                    return
+                source = chooser.get_filename()
+            finally:
+                chooser.destroy()
+            from import_pose_json import import_pose_json
+            def saved(result):
+                message = 'Imported %d states and %d finger trajectories.' % (
+                    result['state_count'], result['trajectory_count'])
+                self.status.set_text(message)
+                self.log(message)
+                self.log('States: '+str(result['state_folder']))
+                self.log('Hand trajectories: '+str(result['trajectory_folder']))
+            self.work(lambda: import_pose_json(source, ROOT), saved, requires_session=False)
+
         def saved_task(self, command):
             selection = self.replay_choice.get_active_id() or 'latest'
             self.work(lambda: self.session.replay(command, selection))
@@ -206,7 +236,7 @@ def main(mode='sim'):
             self.view.scroll_to_iter(self.buffer.get_end_iter(), 0, False, 0, 1)
             return False
 
-        def work(self, action, on_success=None):
+        def work(self, action, on_success=None, requires_session=True):
             if self.busy or self.stopping or self.resetting:
                 return
             self.busy = True
@@ -221,7 +251,8 @@ def main(mode='sim'):
                     with self.session.lock:
                         if generation != self.operation_generation:
                             raise Cancelled('Queued task cancelled by reset or shutdown.')
-                        self.session.check_cancelled()
+                        if requires_session:
+                            self.session.check_cancelled()
                         result = action()
                 except Cancelled as exc:
                     self.log(str(exc))

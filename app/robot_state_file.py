@@ -22,6 +22,11 @@ def validate_state(state, reference=None, bounds=None):
     if mode not in ('joints', 'pose'):
         raise ValueError('Arm goal mode must be joints or pose')
     result['arm_goal_mode'] = mode
+    if 'hand_only' in result and not isinstance(result['hand_only'], bool):
+        raise ValueError('State hand_only must be true or false')
+    hand_only = result.get('hand_only', False)
+    if hand_only and (mode != 'joints' or result.get('arm') or 'arm_pose' in result):
+        raise ValueError('A hand-only state must not contain an arm or wrist goal')
     if mode == 'pose':
         validate_arm_pose(result.get('arm_pose'))
     else:
@@ -29,7 +34,7 @@ def validate_state(state, reference=None, bounds=None):
         result.pop('arm_pose', None)
     for group in ('arm', 'hand'):
         joints = result.setdefault(group, {})
-        required = group == 'hand' or mode == 'joints'
+        required = group == 'hand' or (mode == 'joints' and not hand_only)
         if not isinstance(joints, dict) or (required and not joints):
             raise ValueError('State needs complete %s joint angles' % group)
         if reference is not None and (required or joints):
@@ -109,6 +114,8 @@ def read_state(path, reference=None, bounds=None):
                 'frame': 'world', 'link': 'ra_flange',
                 'position': [pose[k] for k in POSE_FIELDS[:3]],
                 'rpy': [pose[k] for k in POSE_FIELDS[3:]]})
+        elif not state['arm']:
+            state['hand_only'] = True
     else:
         raise ValueError('Choose a .csv or .json state file')
     state['name'] = state.get('name') or path.stem

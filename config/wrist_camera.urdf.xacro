@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<!-- Compact level D435 mount, fixed to the existing rigid hand adapter.
+     Frame STLs are in metres in rh_forearm coordinates. Camera mesh and
+     mesh-to-optical placement follow the official RealSense D435 model.
+     Disabled by default in simulation and execution robot descriptions. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="shlite_wrist_camera" params="parent enabled:=false">
+    <xacro:if value="${enabled}">
+    <material name="wrist_camera_print"><color rgba="0.12 0.50 0.90 1"/></material>
+    <material name="wrist_camera_metal"><color rgba="0.25 0.25 0.28 1"/></material>
+    <joint name="wrist_camera_mount_joint" type="fixed">
+      <parent link="${parent}"/><child link="wrist_camera_mount"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+    <gazebo reference="wrist_camera_mount_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
+    <gazebo reference="wrist_camera_mount"><material>Gazebo/Blue</material></gazebo>
+    <link name="wrist_camera_mount">
+      <visual name="collar_left"><geometry><mesh filename="file:///project/assets/meshes/wrist_camera/collar_left.stl"/></geometry><material name="wrist_camera_print"/></visual>
+      <visual name="collar_right"><geometry><mesh filename="file:///project/assets/meshes/wrist_camera/collar_right.stl"/></geometry><material name="wrist_camera_print"/></visual>
+      <visual name="support"><geometry><mesh filename="file:///project/assets/meshes/wrist_camera/support.stl"/></geometry><material name="wrist_camera_print"/></visual>
+      <visual name="locator_strip"><geometry><mesh filename="file:///project/assets/meshes/wrist_camera/locator_strip.stl"/></geometry><material name="wrist_camera_print"/></visual>
+      <visual name="M5_fasteners"><geometry><mesh filename="file:///project/assets/meshes/wrist_camera/M5_fasteners.stl"/></geometry><material name="wrist_camera_metal"/></visual>
+      <collision name="collar_left"><geometry><mesh filename="file:///project/assets/meshes/wrist_camera/collar_left.stl"/></geometry></collision>
+      <collision name="collar_right"><geometry><mesh filename="file:///project/assets/meshes/wrist_camera/collar_right.stl"/></geometry></collision>
+      <collision name="support"><geometry><mesh filename="file:///project/assets/meshes/wrist_camera/support.stl"/></geometry></collision>
+      <collision name="locator_strip"><geometry><mesh filename="file:///project/assets/meshes/wrist_camera/locator_strip.stl"/></geometry></collision>
+      <collision name="M5_fasteners"><geometry><mesh filename="file:///project/assets/meshes/wrist_camera/M5_fasteners.stl"/></geometry></collision>
+      <!-- Approximate printed assembly mass/COM/inertia, pending measurement. -->
+      <inertial><origin xyz="0 -0.025 0.03"/><mass value="0.08"/><inertia ixx="0.00042" ixy="0" ixz="0" iyy="0.00040" iyz="0" izz="0.00028"/></inertial>
+    </link>
+    <!-- ROS camera body axes: X forward, Y left, Z up. -->
+    <joint name="d435_joint" type="fixed">
+      <parent link="wrist_camera_mount"/><child link="d435_link"/>
+      <origin xyz="0.03511223550686019 -0.09 -0.04" rpy="0 -1.3962634015954636 -1.5707963267948966"/>
+    </joint>
+    <gazebo reference="d435_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
+    <link name="d435_link">
+      <visual name="d435_official">
+        <origin xyz="0.0043 -0.0175 0" rpy="1.5707963267948966 0 1.5707963267948966"/>
+        <geometry><mesh filename="file:///project/assets/meshes/wrist_camera/d435.dae"/></geometry>
+      </visual>
+      <collision name="d435_body">
+        <origin xyz="-0.0082275 -0.0175 0"/>
+        <geometry><box size="0.025055 0.09 0.025"/></geometry>
+      </collision>
+      <!-- Upstream nominal 0.075 kg; uniform-box inertia at the body center. -->
+      <inertial><origin xyz="-0.0082275 -0.0175 0"/><mass value="0.075"/>
+        <inertia ixx="0.00005453125" ixy="0" ixz="0" iyy="0.00000782970640625" iyz="0" izz="0.00005454845640625"/>
+      </inertial>
+    </link>
+    <joint name="d435_depth_optical_joint" type="fixed">
+      <parent link="d435_link"/><child link="d435_depth_optical_frame"/>
+      <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966"/>
+    </joint>
+    <link name="d435_depth_optical_frame"/>
+    <joint name="d435_infra1_optical_joint" type="fixed"><parent link="d435_depth_optical_frame"/><child link="d435_infra1_optical_frame"/></joint>
+    <link name="d435_infra1_optical_frame"/>
+    <joint name="d435_infra2_optical_joint" type="fixed"><parent link="d435_depth_optical_frame"/><child link="d435_infra2_optical_frame"/><origin xyz="0.05 0 0"/></joint>
+    <link name="d435_infra2_optical_frame"/>
+    <joint name="d435_color_optical_joint" type="fixed">
+      <parent link="d435_depth_optical_frame"/><child link="d435_color_optical_frame"/>
+      <origin xyz="-0.014769002305080168 -0.00013776453845520416 -0.0005822859683668938" rpy="0.00275681 -0.00795477 0.01154526"/>
+    </joint>
+    <link name="d435_color_optical_frame"/>
+    </xacro:if>
+  </xacro:macro>
+</robot>

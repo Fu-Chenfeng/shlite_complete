@@ -70,22 +70,49 @@ Saved runs are included under [`trajectories/`](trajectories/).
 
 **Custom trajectory** opens a task sequence editor after simulation starts. Add or
 remove tasks with **+ / −**, capture RViz states, and double-click tasks to edit
-arm/hand angles or read recorded goals. **Import from file** loads CSV/JSON goals;
+arm/hand angles or read recorded goals. New tasks reuse the default pose captured
+when the editor opens; **Use current state** reads a fresh pose when needed.
+Tasks support **Arm then hand**, **Hand then arm**, **Hand only**, and **Arm only**.
+The unused group's controls are disabled in either single-group mode.
+**Import from file** loads CSV/JSON goals;
 **Save state** in the task editor exports the edited goal for reuse. Six
 REAL_ROBOT_FF path starts are included under `assets/states/real_robot_ff/`.
-The task-list **Import from file** button beside **−** loads the six complete,
+Select an imported or captured recording and click **Delete state** below the
+state list to remove it from the current workflow.
+Use **Ctrl/Shift** to select multiple states and drag them into the task list.
+Each becomes a separate task in state-list order; drop between tasks or into a loop.
+The task-list **Import motion** button beside **−** loads the six complete,
 finger-only paths in `assets/hand_trajectories/real_robot_ff/`.
 **Add loop** groups subtasks with a repeat count; select a loop to add or import
 its subtasks, and double-click it to edit the count.
+Drag tasks to change their order or move them into loops. **Ctrl/Shift-select**
+multiple tasks and press **−** to delete them together. State import opens
+`assets/states/` by default.
 **Save sequence / Load sequence** preserve editable workflows as JSON under
 `sequences/`. Imported finger tasks also have a duration field; 0 keeps
 automatic timing, while a positive value requests seconds within the motion limits.
+The revised [2026-12-10 pose set](assets/calibration/20261210/README.md)
+provides ten separate states with Cartesian flange goals per method and tool under
+`assets/states/calibration_20261210/`, plus one ten-waypoint trajectory per set
+under `assets/hand_trajectories/calibration_20261210/`.
+The simulation panel's **Import JSON** opens a file browser for FF pose JSON.
+It saves separate states under `assets/states/<filename>/` and finger-only
+trajectories under `assets/hand_trajectories/<filename>/` (without `.json`).
+Tool, method and calibration/evaluation subfolders keep the pose sets separate.
+An adjacent `initial_pose.json` supplies the arm reference using the current
+tool placement; without it the saved states contain fingers only. Import works
+with simulation stopped and preserves existing files on repeat imports.
 Plan, execute and save with a default name
 of `custom_YYYY-MM-DD_HH-MM-SS`; see the [custom trajectory workflow](contents.md#custom-trajectories).
 
 **5 views + home** plans, executes and saves a wrist-camera tour around the object
 in simulation. Adjust `camera_scan` in `config.yaml`; see the
 [camera tour workflow](contents.md#five-view-camera-tour). Image capture is not connected yet.
+
+The printed wrist-camera frame and D435 assembly are disabled in simulation
+and execution robot models, including their visuals and collision geometry.
+Their source meshes and camera-tour calibration remain available. Restart an
+existing session to load the updated robot model.
 
 For real hardware, first configure the NUC/UR5 connections and clock synchronization
 using [NEW_MACHINE.md](docs/NEW_MACHINE.md) and the

@@ -27,4 +27,5 @@
   </include>
   <param name="/move_group/trajectory_execution/allowed_start_tolerance" value="0.03" type="double"/>
   <node name="camera_view_scene" pkg="sr_robot_launch" type="project_camera_visualization.py" output="screen"/>
+  <node name="wrist_camera_contacts" pkg="sr_robot_launch" type="project_wrist_camera.py" output="screen"/>
 </launch>

@@ -13,6 +13,17 @@ from hand_trajectory_file import HAND_PATH_VERSION, trajectory_task
 
 
 class SequenceFileTest(unittest.TestCase):
+    def test_single_group_modes_roundtrip_without_adding_inactive_goals(self):
+        seq = Sequence(self.state)
+        seq.add().update(order='hand', arm={})
+        seq.add(self.state).update(order='arm', hand={})
+        document = seq.editor_document('single_groups')
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/'single_groups.json'
+            write_sequence(path, document, self.state, self.bounds)
+            loaded = read_sequence(path, self.state, self.bounds)
+            self.assertEqual(loaded['tasks'], document['tasks'])
+
     def setUp(self):
         self.state = {'source': 'rviz', 'arm': {'a': .1}, 'hand': {'h': .2},
                       'arm_pose': {'frame': 'world', 'link': 'ra_flange',

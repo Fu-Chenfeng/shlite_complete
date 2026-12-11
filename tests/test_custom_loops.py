@@ -30,6 +30,45 @@ def document(tasks):
 
 
 class CustomLoopsTest(unittest.TestCase):
+    def test_move_multiple_tasks_preserves_order_and_adjusts_insertion_index(self):
+        seq = Sequence(state())
+        seq.tasks = [task(n) for n in ('A', 'B', 'C', 'D')]
+        moved = seq.move_tasks([(2,), (0,)], index=4)
+        self.assertEqual([t['name'] for t in seq.tasks], ['B', 'D', 'A', 'C'])
+        self.assertEqual([t['name'] for t in moved], ['A', 'C'])
+        seq.move_tasks([(2,), (3,)], index=0)
+        self.assertEqual([t['name'] for t in seq.tasks], ['A', 'C', 'B', 'D'])
+        before = copy.deepcopy(seq.tasks)
+        seq.move_tasks([(0,)], index=1)
+        self.assertEqual(seq.tasks, before)
+
+    def test_move_tasks_between_loops_and_root_without_copying_or_cycles(self):
+        seq = Sequence(state())
+        seq.tasks = [loop('Loop', 2, [task('A'), task('B')]), task('C')]
+        a = seq.tasks[0]['tasks'][0]
+        seq.move_tasks([(0, 0), (1,)], parent=(0,), index=2)
+        self.assertEqual([t['name'] for t in seq.tasks[0]['tasks']], ['B', 'A', 'C'])
+        self.assertIs(seq.tasks[0]['tasks'][1], a)
+        before = copy.deepcopy(seq.tasks)
+        with self.assertRaises(ValueError):
+            seq.move_tasks([(0,), (0, 1)], parent=(0,))
+        self.assertEqual(seq.tasks, before)
+        seq.move_tasks([(0, 1), (0, 2)], index=0)
+        self.assertEqual([t['name'] for t in seq.tasks], ['A', 'C', 'Loop'])
+        self.assertEqual([t['name'] for t in seq.tasks[-1]['tasks']], ['B'])
+        seq.document('reordered')
+
+    def test_bulk_delete_handles_selected_parent_and_descendants_once(self):
+        seq = Sequence(state())
+        seq.tasks = [task('Before'), loop('Loop', 2, [task('A'), task('B')]), task('After')]
+        removed = seq.remove_tasks([(1, 0), (2,), (1,), (1, 1)])
+        self.assertEqual([t['name'] for t in removed], ['Loop', 'After'])
+        self.assertEqual([t['name'] for t in seq.tasks], ['Before'])
+        before = copy.deepcopy(seq.tasks)
+        with self.assertRaises(ValueError):
+            seq.remove_tasks([(0,), (5,)])
+        self.assertEqual(seq.tasks, before)
+
     def test_nested_repetitions_execute_in_order_with_unique_files(self):
         seq = document([task('Before'), loop('Outer', 2, [task('A'), loop('Inner', 3, [task('B')])]), task('After')])
         validate_sequence(seq)

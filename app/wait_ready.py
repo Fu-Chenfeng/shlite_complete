@@ -33,6 +33,10 @@ def main():
     else:
         rospy.wait_for_service('/get_planning_scene', timeout=remaining())
         rospy.wait_for_message('/joint_states', JointState, timeout=remaining())
+        if args.phase == 'sim' and 'wrist_camera_mount' in rospy.get_param('/robot_description', ''):
+            while not rospy.get_param('/wrist_camera/ready', False):
+                remaining()
+                rospy.sleep(0.1)
         if args.phase == 'real':
             service = '/ur5_driver/controller_manager/list_controllers'
             rospy.wait_for_service(service, timeout=remaining())

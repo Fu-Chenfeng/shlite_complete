@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import gi
 gi.require_version('Gtk', '3.0')
@@ -64,8 +64,33 @@ with tempfile.TemporaryDirectory() as folder:
         assert panel.pickup_button.get_label() == 'Pick up trajectory'
         assert panel.custom_button.get_sensitive()
         session.ready = False
+        session.cancel.set()
         panel.refresh()
         assert not panel.custom_button.get_sensitive()
+        assert panel.import_json_button.get_sensitive(), 'File import must work while simulation is stopped'
+        assert panel.import_json_button.get_label() == 'Import JSON'
+        chooser = Mock()
+        chooser.run.return_value = Gtk.ResponseType.OK
+        chooser.get_filename.return_value = str(next((ROOT/'assets/calibration/20261210/source/data/push_lite_3').glob('ff_*.json')))
+        with patch.object(Gtk, 'FileChooserDialog', return_value=chooser):
+            panel.import_json_button.clicked()
+        chooser.run.assert_called_once()
+        chooser.destroy.assert_called_once()
+        GLib.timeout_add(200, guarded(check_import))
+        return False
+    def check_import():
+        panel = window()
+        assert not panel.busy
+        states = list((root/'assets/states').rglob('*.json'))
+        motions = list((root/'assets/hand_trajectories').rglob('*.json'))
+        assert len(states) == 20 and len(motions) == 2
+        filename = next((ROOT/'assets/calibration/20261210/source/data/push_lite_3').glob('ff_*.json')).stem
+        assert (root/'assets/states'/filename).is_dir()
+        assert (root/'assets/hand_trajectories'/filename).is_dir()
+        assert not (root/'assets/imports').exists()
+        assert 'Imported 20 states and 2 finger trajectories' in panel.status.get_text()
+        session.capture_state.assert_not_called()
+        session.cancel.clear()
         session.ready = True
         panel.refresh()
         panel.custom_button.clicked()
@@ -113,4 +138,4 @@ with tempfile.TemporaryDirectory() as folder:
     control_panel.main('sim')
     if errors:
         raise errors[0]
-    print('GTK check passed: custom editor and camera dispatch; Reset stays enabled; dropdown reaches replay checks.')
+    print('GTK check passed: JSON chooser and offline conversion; custom editor and camera dispatch; Reset and replay controls.')

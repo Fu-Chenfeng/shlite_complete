@@ -13,3 +13,7 @@ Files carrying upstream copyright or license notices retain their original terms
   dependencies with their own licenses. Their source and container image contents
   are not relicensed by this project's MIT license. Image archives are not stored
   in this Git repository.
+- `assets/meshes/wrist_camera/d435.dae` is the original RealSense D435 visual
+  mesh from `realsenseai/realsense-ros`, used under Apache-2.0. Its license is
+  included as `assets/meshes/wrist_camera/LICENSE.realsense-ros`; source URL and
+  hashes are recorded alongside it in `provenance.json`.

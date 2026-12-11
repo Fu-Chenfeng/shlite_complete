@@ -1,0 +1,17 @@
+{
+  "source_design": "output/camera-clamp-preview/revision-2/candidate-compact-level-40-p10",
+  "camera_source": "https://github.com/realsenseai/realsense-ros/blob/ros2-development/realsense2_description/meshes/d435.dae",
+  "camera_license": "Apache-2.0; see LICENSE.realsense-ros",
+  "mesh_units": "metres; frame meshes already expressed in rh_forearm",
+  "fixed_camera_parent": "rh_forearm",
+  "sensor_status": "Physical visual/collision model and optical TF frames; no image sensor plugin",
+  "inertia": "Camera nominal upstream mass 0.075 kg and box inertia; printed mount mass/inertia are simulation approximations.",
+  "sha256": {
+    "locator_strip.stl": "ff1b19ec16e3ec54489418fe0ef16a50030602b310ce3af830792d1c6d15ffe0",
+    "d435.dae": "42f3b66f47a1f8f425a2e4dc07c1d9c283183167d8441f520a15623d98f9bf78",
+    "collar_left.stl": "a277855a628e31873b5e9348ddeeed23ed486e091dbf2c720e07e5fb1fb6298b",
+    "support.stl": "b2c6b798775371917f7e20c1cd4fa3e7895e0ef8788f7dcfe531a1a5905983be",
+    "collar_right.stl": "b250787ac9606e28f06918de3bcd4cf06c41b93d16082f2305f96097f7bcf6cc",
+    "M5_fasteners.stl": "230934b4c143a0d88548ce99d4da8199c0cabd54dbcb23b8d648c1cf49c86067"
+  }
+}

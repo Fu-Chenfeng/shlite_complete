@@ -21,6 +21,53 @@ def state():
 
 
 class CustomSequenceTest(unittest.TestCase):
+    def test_state_batch_creates_independent_named_tasks_in_order(self):
+        seq = Sequence(state())
+        first = dict(state(), name='First')
+        second = dict(state(), name='Second', arm={}, arm_goal_mode='pose', arm_pose={
+            'frame': 'world', 'link': 'ra_flange', 'position': [.3, -.3, .4], 'rpy': [.1, .2, .3]})
+        third = {'name': 'Fingers', 'hand_only': True, 'arm': {}, 'hand': {'hand_joint': .7}}
+        seq.add()
+        added = seq.add_states([first, second, third], index=0)
+        self.assertEqual([t['name'] for t in seq.tasks], ['First', 'Second', 'Fingers', 'Task 1'])
+        self.assertEqual([t['order'] for t in added], ['arm_hand', 'arm_hand', 'hand'])
+        self.assertEqual(added[1]['arm'], seq.initial['arm'])
+        self.assertEqual(added[1]['arm_pose'], second['arm_pose'])
+        self.assertEqual(added[2]['arm'], {})
+        validate_sequence(seq.document('state_batch'))
+        added[0]['hand']['hand_joint'] = 0
+        added[1]['arm_pose']['position'][0] = 1
+        self.assertEqual(first['hand']['hand_joint'], .2)
+        self.assertEqual(second['arm_pose']['position'][0], .3)
+
+    def test_state_batch_is_atomic_and_supports_insertion_inside_loops(self):
+        seq = Sequence(state())
+        loop = seq.add_loop()
+        bounds = state()['bounds']
+        bad = state()
+        bad['hand']['hand_joint'] = 9
+        with self.assertRaises(ValueError):
+            seq.add_states([state(), bad], tasks=loop['tasks'], bounds=bounds)
+        self.assertEqual(loop['tasks'], [])
+        seq.add_states([dict(state(), name='Later')], tasks=loop['tasks'], bounds=bounds)
+        seq.add_states([dict(state(), name='Earlier')], tasks=loop['tasks'], index=0, bounds=bounds)
+        self.assertEqual([t['name'] for t in loop['tasks']], ['Earlier', 'Later'])
+        seq.document('loop_batch')
+
+    def test_four_motion_modes_generate_only_the_selected_group_actions(self):
+        seq = Sequence(state())
+        for order in ('arm_hand', 'hand_arm', 'hand', 'arm'):
+            seq.add().update(order=order)
+        document = seq.document('four_modes')
+        self.assertEqual([[a['group'] for a in s['actions']] for s in stages(document)],
+                         [['arm', 'hand'], ['hand', 'arm'], ['hand'], ['arm']])
+        document['tasks'][2]['arm'] = {}
+        document['tasks'][3]['hand'] = {}
+        validate_sequence(document)
+        document['tasks'][3]['arm'] = {}
+        with self.assertRaises(ValueError):
+            validate_sequence(document)
+
     def test_new_tasks_inherit_previous_angles_without_aliasing(self):
         seq = Sequence(state())
         first = seq.add()

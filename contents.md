@@ -136,16 +136,18 @@ The default **tofu** world is `assets/worlds/open.world`, copied from your usual
 Start simulation, wait for readiness, then click **Custom trajectory**.
 
 1. On the left, **+** appends a task and **−** deletes the selected task. A new
-   task reads the current live simulation state as its default.
-   **Import from file**, beside −, appends complete finger trajectories as
+   task copies the default pose captured when the editor opened, without another live-state read.
+   **Import motion**, beside −, appends complete finger trajectories as
    hand-only tasks. Choose from the six files in
    `assets/hand_trajectories/real_robot_ff/`. These preserve all waypoints and
    do not command an arm or wrist pose. Double-click one to inspect its points.
    **Add loop** creates an expandable loop row. Double-click it to set its
-   name and repeat count. Select the loop, then use **+**, **Import from file**,
+   name and repeat count. Select the loop, then use **+**, **Import motion**,
    or **Add loop** to add subtasks inside it. Selecting an existing subtask
-   adds new items to that same loop. **Move into loop**, **Move out**, and the
-   **↑ / ↓** buttons organize existing tasks and loops.
+   adds new items to that same loop. Drag tasks to reorder them or move them
+   inside/outside loops. Ctrl/Shift-select multiple tasks to move a group or
+   press **−** to delete the selection. Selecting a loop and its children
+   deletes the loop once. **Move into loop** and **Move out** remain available.
    **Save sequence** writes the editable task tree to JSON without planning
    or moving. **Load sequence** restores its tasks, loops, recorded states,
    embedded finger paths, and durations, replacing the current editor contents
@@ -160,6 +162,13 @@ Start simulation, wait for readiness, then click **Custom trajectory**.
    JSON state files into the same recorded-state list. Select a recording to
    inspect its angles or Cartesian arm goal. Files are validated against the
    current robot's joint names and limits before any recordings are added.
+   **Ctrl/Shift-select** multiple recordings and drag them to the task list to
+   create one task per state, in state-list order. Drop between existing tasks
+   to insert there, inside a loop row to append subtasks, or on blank space to
+   append to the root sequence. Full states create arm-then-hand tasks, preserving
+   joint or Cartesian arm goals; finger-only states create hand-only tasks.
+   The source recordings remain available. Select recordings and use
+   **Delete state** to remove them from the recorded-state list.
 3. Double-click a task to open its editor. Use **Specify arm goal using** to
    choose **Arm joint angles** or **End-of-arm position and orientation**.
    Pose targets describe the arm flange (`ra_flange`) in the **world** frame:
@@ -171,10 +180,18 @@ Start simulation, wait for readiness, then click **Custom trajectory**.
    Edit any angle manually and click **Apply**. **Save state**, beside Use
    current state, exports the edited goal to CSV or JSON and adds it to the
    recorded-state list for reuse. Saving a state does not apply the task or
-   execute motion. Choose whether the task moves the arm before the hand or
-   the hand before the arm.
+   execute motion. Choose **Move arm, then hand**, **Move hand, then arm**,
+   **Hand only**, or **Arm only**. Single-group modes keep the other group
+   in place and disable its editing controls. Entered goals are retained when
+   switching modes, and the selected mode is preserved by sequence save/load.
 4. Set the trajectory name, then click **Plan, execute & save**. The entire
    sequence is planned from consecutive endpoints before execution starts.
+   Cartesian arm goals explicitly try multiple IK starting guesses using
+   `planning.approach_ik_attempts` and `planning.approach_ik_timeout` (64 and
+   0.1 seconds by default). Distinct solutions are checked for whole-robot
+   collisions with the preceding task's finger pose. The planner then tries
+   joint paths to the valid solutions and verifies the final Cartesian pose.
+   The terminal reports seed progress, candidate attempts, and successful plans.
    Immediately before each movement, its path is replanned from the live
    robot state to the validated joint endpoint. Execution retains the
    0.03 rad start-state tolerance; the refreshed paths are saved in the run.
@@ -271,7 +288,8 @@ the edited Cartesian target.
 
 Six [REAL_ROBOT_FF start files](assets/states/real_robot_ff/README.md) are
 included: two named paths per tool, sharing three distinct start poses.
-Import defaults to that folder. They preserve the original world wrist
+State import defaults to `assets/states/`; open its `real_robot_ff/` subfolder
+to select these files. They preserve the original world wrist
 poses as converted flange goals, along with the hand angles. MoveIt resolves
 the arm angles during planning; a source pose may need frame registration
 to fit the current robot workspace. These CSV files are starting goals,
@@ -323,11 +341,16 @@ Reset and shutdown remain available during the task.
 preserving the optical center and viewing direction. Set it to `0` for the
 original DefMapSim image orientation. Camera calibration
 is relative to **ra_flange**: `mount_translation` is the depth optical center;
-`mount_forward` and `mount_up` define its viewing direction and roll. The default
-assumes the optical center at `[-0.02, -0.08, 0]` m in flange coordinates,
-with the camera facing along the hand. This moves the previous mount 2 cm
-toward the wrist and 2 cm farther to the side, preserving the exact 0.4 m
-camera targets and 180° image roll. The
+`mount_forward` and `mount_up` define its viewing direction and roll. The compact
+D435 assembly has its optical center at `[-0.04, -0.0351122355, 0.09]` m in flange
+coordinates and uses `roll_degrees: 0` for DefMapSim orientation. Its case is
+level left/right with 10° downward pitch relative to the rigid hand adapter.
+The printed collar, locating strip, support and M5×12 fasteners are fixed to
+`rh_forearm`; the physical camera is `d435_link`, with
+`d435_depth_optical_frame` at the calibrated left-IR viewpoint. Geometry is
+bundled under `assets/meshes/wrist_camera/`. The assembly is currently disabled
+in simulation and execution, so its geometry and optical TF links are omitted
+from Gazebo, RViz and MoveIt; the camera-tour calibration is retained. The
 `object_center_local` default is the tofu model's convex-hull center in metres;
 change it when changing the model. The world-space target includes the object's
 pose and `grasp_z_offset`. `reference_offset_right` reproduces DefMapSim's calibrated
@@ -348,9 +371,9 @@ on reset.
 Runs are stored as `trajectories/camera_views`, `camera_views_001`, and so on,
 with arm/hand trajectory files and `camera_scan.json` containing the ordered
 motions, camera poses and settings. They are marked separately in the saved-run
-list and are not passed to the five-stage grasp replay. This feature positions
-the assumed camera; **it does not yet render or record depth images**, and no
-camera/bracket collision geometry has been added.
+list and are not passed to the five-stage grasp replay. The attached camera and
+frame have collision geometry; only their mating contacts are allowed.
+**The live simulation does not yet render or record depth images.**
 
 Optional terminal equivalents:
 

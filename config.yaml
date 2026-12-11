@@ -31,16 +31,16 @@ camera_scan:
   distance: 0.4
   elevation_degrees: 30.0
   orbit_yaw_degrees: 0.0
-  roll_degrees: 180.0  # Turn each camera view upside down while keeping its aim.
+  roll_degrees: 0.0  # Match the mounted D435 and DefMapSim image orientation.
   reference_offset_right: 0.035  # Reference is 3.5 cm right of depth optical center.
   # tofuprintfinal convex-hull center in mesh-local metres; update for another model.
   object_center_local: [-0.0004370113, -0.000512874, 0.0014823601]
-  # Assumed depth optical frame relative to ra_flange; replace with camera calibration.
-  # Move the mount, keeping the exact 0.4 m optical targets unchanged.
-  # 2 cm toward the wrist (-X), 8 cm to the side (-Y), in flange coordinates.
-  mount_translation: [-0.02, -0.08, 0.0]
-  mount_forward: [0.9949708551, 0.0, 0.1001648512]
-  mount_up: [0.0, 0.0, 1.0]
+  # Compact printed mount: d435_depth_optical_frame relative to ra_flange.
+  # Camera level left/right, 10-degree downward pitch; 0.4 m views unchanged.
+  # Geometry is bundled in config/wrist_camera.urdf.xacro and assets/meshes/wrist_camera.
+  mount_translation: [-0.04, -0.03511223550686019, 0.09]
+  mount_forward: [0.984807753012208, 0.0, 0.17364817766693033]
+  mount_up: [0.17364817766693033, 0.0, -0.984807753012208]
   # Close to this fist before any camera arm motion; keep it through return home.
   # Independent of grasp.joint_angles; distal finger coupling is J1 = 0.8 * J2.
   fist_joint_angles:
@@ -60,10 +60,10 @@ camera_scan:
     rh_THJ2: 0.6981317007977318
     rh_THJ4: 1.22
     rh_THJ5: 0.05
-  ik_attempts: 64
-  ik_timeout: 0.05
-  planning_time: 5.0
-  max_path_attempts: 40
+  ik_attempts: 96
+  ik_timeout: 0.04
+  planning_time: 4.0
+  max_path_attempts: 120
   pause_at_view: 1.0
 trajectories:
   # GraspIt runs use the input filename stem (grasps, grasps_001, ...).
@@ -176,7 +176,7 @@ planning:
   # Stage 1: adjust this fraction from 0.0 to 1.0 (0.6 = 60%, 0.8 = 80%).
   # Applies to remaining joints; thumb base THJ5/THJ4 and finger J4 always reach 100%.
   approach_hand_fraction: 0.55
-  # Search different arm configurations for the same palm position and orientation.
+  # IK starting guesses for pickup approaches and custom Cartesian arm tasks.
   approach_ik_attempts: 64
   approach_ik_timeout: 0.1  # Seconds per starting guess.
   arm_velocity: 0.08

@@ -13,6 +13,10 @@ from custom_sequence_file import read_sequence, write_sequence
 
 
 def create_editor(panel, Gtk, GLib):
+    from gi.repository import Gdk
+    state_drag_target = 'application/x-shlite-recorded-states'
+    task_drag_target = 'application/x-shlite-task-rows'
+
     class Editor(Gtk.Window):
         def __init__(self):
             super().__init__(title='Custom trajectory', transient_for=panel)
@@ -37,25 +41,24 @@ def create_editor(panel, Gtk, GLib):
             left, right = [Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10) for _ in range(2)]
             columns.pack1(left, True, False)
             columns.pack2(right, True, False)
-            left.pack_start(Gtk.Label(label='Task sequence — double-click a task to edit', xalign=0), False, False, 0)
+            left.pack_start(Gtk.Label(label='Tasks — drag to reorder; Ctrl/Shift-select; double-click to edit', xalign=0), False, False, 0)
             self.tasks = Gtk.TreeStore(str)
             self.task_view = Gtk.TreeView(model=self.tasks)
+            self.task_view.get_selection().set_mode(Gtk.SelectionMode.MULTIPLE)
             self.task_view.append_column(Gtk.TreeViewColumn('Tasks', Gtk.CellRendererText(), text=0))
             self.task_view.connect('row-activated', self.edit_task)
             self.scrolled(left, self.task_view)
             controls = Gtk.Box(spacing=8)
             self.add_button = self.button('+', self.add_task, controls)
-            self.add_button.set_tooltip_text('Append a task using the current live simulation state.')
+            self.add_button.set_tooltip_text('Append a task using the default pose captured when this editor opened.')
             self.remove_button = self.button('−', self.remove_task, controls)
-            self.remove_button.set_tooltip_text('Delete the selected task.')
-            self.import_tasks_button = self.button('Import from file', self.import_tasks, controls)
+            self.remove_button.set_tooltip_text('Delete the selected tasks and loops.')
+            self.import_tasks_button = self.button('Import motion', self.import_tasks, controls)
             self.import_tasks_button.set_tooltip_text('Append complete finger trajectories as hand-only tasks.')
             self.loop_button = self.button('Add loop', self.add_loop, controls)
             self.loop_button.set_tooltip_text('Add a loop. Select its row to add or import subtasks; double-click to set repetitions.')
             left.pack_start(controls, False, False, 0)
             nesting = Gtk.Box(spacing=8)
-            self.up_button = self.button('↑', lambda _: self.move_task(-1), nesting)
-            self.down_button = self.button('↓', lambda _: self.move_task(1), nesting)
             self.move_in_button = self.button('Move into loop', self.move_into_loop, nesting)
             self.move_out_button = self.button('Move out', self.move_out, nesting)
             left.pack_start(nesting, False, False, 0)
@@ -65,7 +68,7 @@ def create_editor(panel, Gtk, GLib):
             self.sequence_load_button = self.button('Load sequence', self.load_sequence_file, sequence_files)
             self.sequence_load_button.set_tooltip_text('Replace the current task list and recorded states with a saved JSON sequence.')
             left.pack_start(sequence_files, False, False, 0)
-            right.pack_start(Gtk.Label(label='Recorded robot states', xalign=0), False, False, 0)
+            right.pack_start(Gtk.Label(label='Recorded states — Ctrl/Shift-select and drag into Tasks', xalign=0), False, False, 0)
             captures = Gtk.Box(spacing=8)
             self.capture_button = self.button('Capture RViz state', lambda _: self.capture('rviz'), captures)
             self.current_button = self.button('Capture live state', lambda _: self.capture('current'), captures)
@@ -75,8 +78,34 @@ def create_editor(panel, Gtk, GLib):
             self.recordings = Gtk.ListStore(str)
             self.state_view = Gtk.TreeView(model=self.recordings)
             self.state_view.append_column(Gtk.TreeViewColumn('States', Gtk.CellRendererText(), text=0))
+            self.state_view.get_selection().set_mode(Gtk.SelectionMode.MULTIPLE)
             self.state_view.get_selection().connect('changed', self.show_state)
+            self._row_drag = {}
+            self._pending_drop = None
+            for view in (self.state_view, self.task_view):
+                self._row_drag[view] = {'preserve': False, 'active': False, 'pressed': None}
+                view.get_selection().set_select_function(lambda *_, v=view: not self._row_drag[v]['preserve'])
+                view.connect('button-press-event', self.state_button_press)
+                view.connect('button-release-event', self.state_button_release)
+                view.connect('drag-begin', self.state_drag_begin)
+                view.connect('drag-end', self.state_drag_end)
+            targets = [Gtk.TargetEntry.new(state_drag_target, Gtk.TargetFlags.SAME_APP, 1)]
+            task_targets = [Gtk.TargetEntry.new(task_drag_target, Gtk.TargetFlags.SAME_APP, 2)]
+            self.state_view.enable_model_drag_source(Gdk.ModifierType.BUTTON1_MASK, targets, Gdk.DragAction.COPY)
+            self.state_view.connect('drag-data-get', self.drag_states_get)
+            self.task_view.drag_source_set(Gdk.ModifierType.BUTTON1_MASK, task_targets, Gdk.DragAction.MOVE)
+            self.task_view.connect('drag-data-get', self.drag_task_rows_get)
+            self.task_view.drag_dest_set(Gtk.DestDefaults.MOTION | Gtk.DestDefaults.HIGHLIGHT,
+                                         targets+task_targets, Gdk.DragAction.COPY | Gdk.DragAction.MOVE)
+            self.task_view.connect('drag-motion', self.drag_states_motion)
+            self.task_view.connect('drag-drop', self.drag_rows_drop)
+            self.task_view.connect('drag-leave', lambda view, *_: view.set_drag_dest_row(None, Gtk.TreeViewDropPosition.AFTER))
+            self.task_view.connect('drag-data-received', self.drag_states_received)
             self.scrolled(right, self.state_view)
+            state_controls = Gtk.Box(spacing=8)
+            self.delete_state_button = self.button('Delete state', self.delete_state, state_controls)
+            self.delete_state_button.set_tooltip_text('Remove the selected recorded state from this list.')
+            right.pack_start(state_controls, False, False, 0)
             self.details = Gtk.Label(xalign=0, selectable=True)
             self.details.set_line_wrap(True)
             self.details.set_text('Set the goal pose in RViz, then capture it here.\nSelect a recording in the task window to read its hand or arm goal.')
@@ -109,8 +138,11 @@ def create_editor(panel, Gtk, GLib):
             for button in (self.capture_button, self.current_button, self.import_button):
                 button.set_sensitive(ready)
             self.import_button.set_sensitive(ready and self.sequence is not None)
+            self.delete_state_button.set_sensitive(ready and self.sequence is not None
+                                                   and self.selected(self.state_view) is not None)
+            self.delete_state_button.set_label('Delete states' if len(self.selected_state_indices()) > 1 else 'Delete state')
             for button in (self.add_button, self.remove_button, self.import_tasks_button, self.loop_button,
-                           self.up_button, self.down_button, self.move_in_button, self.move_out_button,
+                           self.move_in_button, self.move_out_button,
                            self.plan_button, self.save_button):
                 button.set_sensitive(ready and self.sequence is not None)
             for button in (self.plan_button, self.save_button):
@@ -132,19 +164,19 @@ def create_editor(panel, Gtk, GLib):
                     recording = self.sequence.capture(state)
                     self.recordings.append([recording['name'] + ' — ' + source])
                     self.state_view.set_cursor(len(self.sequence.recordings) - 1)
-                self.status.set_text('State captured.' if not initial else 'Add tasks with +. Each new task defaults to the current simulation state.')
+                self.status.set_text('State captured.' if not initial else 'Add tasks with +. New tasks use the default pose captured when this editor opened.')
                 self.refresh()
             panel.work(lambda: panel.session.capture_state(source), received)
 
         def choose_files(self, save=False, name=None, parent=None, trajectories=False):
             chooser = Gtk.FileChooserDialog(
-                title='Save state' if save else 'Import hand trajectories' if trajectories else 'Import robot states',
+                title='Save state' if save else 'Import motion' if trajectories else 'Import robot states',
                 transient_for=parent or self, modal=True,
                 action=Gtk.FileChooserAction.SAVE if save else Gtk.FileChooserAction.OPEN)
             chooser.add_buttons('Cancel', Gtk.ResponseType.CANCEL,
                                 'Save' if save else 'Import', Gtk.ResponseType.OK)
             chooser.set_select_multiple(not save)
-            folder = ROOT / ('assets/hand_trajectories/real_robot_ff' if trajectories else 'assets/states/real_robot_ff')
+            folder = ROOT / ('assets/hand_trajectories/real_robot_ff' if trajectories else 'assets/states')
             if folder.is_dir():
                 chooser.set_current_folder(str(folder))
             file_filter = Gtk.FileFilter()
@@ -167,6 +199,23 @@ def create_editor(panel, Gtk, GLib):
             self.recordings.append([recording['name'] + ' — ' + recording['source']])
             self.state_view.set_cursor(len(self.sequence.recordings) - 1)
             return recording
+
+        def delete_state(self, _):
+            if self.sequence is None or panel.busy or panel.stopping or panel.resetting or not panel.session.ready:
+                return
+            indices = self.selected_state_indices()
+            if not indices:
+                return
+            self.state_view.get_selection().unselect_all()
+            for index in reversed(indices):
+                self.sequence.recordings.pop(index)
+                self.recordings.remove(self.recordings.get_iter(Gtk.TreePath.new_from_indices([index])))
+            if self.sequence.recordings:
+                self.state_view.set_cursor(min(indices[0], len(self.sequence.recordings)-1))
+            else:
+                self.details.set_text('No recorded states. Capture a state or import from file.')
+            self.status.set_text('Deleted %d recorded state(s).' % len(indices))
+            self.refresh()
 
         def choose_sequence_file(self, save=False):
             chooser = Gtk.FileChooserDialog(title='Save task sequence' if save else 'Load task sequence',
@@ -243,16 +292,11 @@ def create_editor(panel, Gtk, GLib):
                 self.status.set_text('Import failed: ' + str(exc))
 
         def add_task(self, _):
-            if self.sequence is None:
+            if self.sequence is None or panel.busy or panel.stopping or panel.resetting or not panel.session.ready:
                 return
             destination = self.insertion_tasks()
-            def received(state):
-                if self.closed:
-                    return
-                self.bounds = state['bounds']
-                item = self.sequence.add(state, tasks=destination)
-                self.refresh_tasks(self.find_task_path(item))
-            panel.work(lambda: panel.session.capture_state('current'), received)
+            item = self.sequence.add(self.sequence.initial, tasks=destination)
+            self.refresh_tasks(self.find_task_path(item))
 
         def import_tasks(self, _):
             if self.sequence is None:
@@ -270,26 +314,168 @@ def create_editor(panel, Gtk, GLib):
                 self.status.set_text('Task import failed: ' + str(exc))
 
         def selected(self, view):
-            model, iterator = view.get_selection().get_selected()
-            return model.get_path(iterator).get_indices()[0] if iterator is not None else None
+            _, paths = view.get_selection().get_selected_rows()
+            if not paths:
+                return None
+            cursor, _ = view.get_cursor()
+            return (cursor if cursor is not None and cursor in paths else paths[0]).get_indices()[0]
+
+        def selected_state_indices(self):
+            _, paths = self.state_view.get_selection().get_selected_rows()
+            return sorted(path.get_indices()[0] for path in paths)
+
+        def can_drop_states(self):
+            return (self.sequence is not None and panel.session.ready
+                    and not (panel.busy or panel.stopping or panel.resetting))
+
+        def state_button_press(self, view, event):
+            drag = self._row_drag[view]
+            drag['pressed'] = None
+            drag['preserve'] = False
+            if event.button == 1 and not event.state & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.SHIFT_MASK):
+                hit = view.get_path_at_pos(int(event.x), int(event.y))
+                if hit and view.get_selection().count_selected_rows() > 1 and view.get_selection().path_is_selected(hit[0]):
+                    # TreeView normally clears the other rows on press, before
+                    # it knows that the click is beginning a multi-row drag.
+                    drag['pressed'] = hit[0]
+                    drag['preserve'] = True
+            return False
+
+        def state_button_release(self, view, event):
+            drag = self._row_drag[view]
+            drag['preserve'] = False
+            if event.button == 1 and drag['pressed'] is not None and not drag['active']:
+                view.set_cursor(drag['pressed'])
+            drag['pressed'] = None
+            return False
+
+        def state_drag_begin(self, view, *_):
+            self._row_drag[view]['active'] = True
+
+        def state_drag_end(self, view, *_):
+            self._row_drag[view].update(preserve=False, active=False, pressed=None)
+
+        def drag_states_get(self, view, context, data, info, timestamp):
+            if not self.can_drop_states():
+                return
+            states = [self.sequence.recordings[i] for i in self.selected_state_indices()]
+            data.set(data.get_target(), 8, json.dumps({'states': states}, allow_nan=False).encode('utf-8'))
+
+        def drag_task_rows_get(self, view, context, data, info, timestamp):
+            if not self.can_drop_states():
+                return
+            paths = self.sequence.selected_task_roots(self.selected_task_paths())
+            rows = []
+            for path in paths:
+                items, index = self.task_location(path)
+                rows.append({'path': path, 'identity': id(items[index])})
+            data.set(data.get_target(), 8, json.dumps({'tasks': rows}).encode('utf-8'))
+
+        def drop_location(self, view, x, y):
+            destination = view.get_dest_row_at_pos(x, y)
+            if not destination:
+                return (), len(self.sequence.tasks)
+            tree_path, position = destination
+            path = tuple(tree_path.get_indices())
+            items, index = self.task_location(path)
+            if is_loop(items[index]) and position in (Gtk.TreeViewDropPosition.INTO_OR_BEFORE,
+                                                      Gtk.TreeViewDropPosition.INTO_OR_AFTER):
+                return path, len(items[index]['tasks'])
+            if position in (Gtk.TreeViewDropPosition.AFTER, Gtk.TreeViewDropPosition.INTO_OR_AFTER):
+                index += 1
+            return path[:-1], index
+
+        def drag_states_motion(self, view, context, x, y, timestamp):
+            source = Gtk.drag_get_source_widget(context)
+            if not self.can_drop_states() or source not in (self.state_view, self.task_view):
+                Gdk.drag_status(context, Gdk.DragAction(0), timestamp)
+                return True
+            destination = view.get_dest_row_at_pos(x, y)
+            view.set_drag_dest_row(*(destination or (None, Gtk.TreeViewDropPosition.AFTER)))
+            Gdk.drag_status(context, Gdk.DragAction.MOVE if source is self.task_view else Gdk.DragAction.COPY, timestamp)
+            return True
+
+        def drag_rows_drop(self, view, context, x, y, timestamp):
+            source = Gtk.drag_get_source_widget(context)
+            if not self.can_drop_states() or source not in (self.state_view, self.task_view):
+                Gtk.drag_finish(context, False, False, timestamp)
+                return True
+            target = task_drag_target if source is self.task_view else state_drag_target
+            self._pending_drop = (context, x, y, timestamp)
+            view.drag_get_data(context, Gdk.Atom.intern(target, False), timestamp)
+            return True
+
+        def drag_states_received(self, view, context, x, y, data, info, timestamp):
+            # GTK can request data while checking hover targets. Only commit
+            # data explicitly requested by the mouse-release drop handler.
+            pending = self._pending_drop
+            if pending is None or pending[0] is not context:
+                return
+            self._pending_drop = None
+            _, x, y, timestamp = pending
+            success = False
+            try:
+                if not self.can_drop_states():
+                    raise ValueError('Wait until the session is ready to add tasks')
+                source = Gtk.drag_get_source_widget(context)
+                if source not in (self.state_view, self.task_view):
+                    raise ValueError('Drag recorded states or tasks from this editor')
+                raw = data.get_data()
+                if not raw:
+                    raise ValueError('No rows in this drag')
+                payload = json.loads(raw.decode('utf-8'))
+                parent, index = self.drop_location(view, x, y)
+                if source is self.task_view:
+                    paths = []
+                    for row in payload['tasks']:
+                        items, position = self.task_location(row['path'])
+                        if id(items[position]) != row['identity']:
+                            raise ValueError('Task list changed during the drag; try again')
+                        paths.append(row['path'])
+                    self._row_drag[self.task_view]['preserve'] = False
+                    added = self.sequence.move_tasks(paths, parent=parent, index=index)
+                    message = 'Moved %d task(s).' % len(added)
+                else:
+                    items = self.sequence.tasks
+                    if parent:
+                        parents, position = self.task_location(parent)
+                        items = parents[position]['tasks']
+                    added = self.sequence.add_states(payload['states'], tasks=items, index=index, bounds=self.bounds)
+                    message = 'Added %d task(s) from recorded states, in state-list order.' % len(added)
+                self.refresh_tasks(self.find_task_path(added[0]))
+                selection = self.task_view.get_selection()
+                selection.unselect_all()
+                for item in added:
+                    selection.select_path(Gtk.TreePath.new_from_indices(self.find_task_path(item)))
+                self.status.set_text(message)
+                success = True
+            except (ValueError, KeyError, TypeError, UnicodeError) as exc:
+                self.status.set_text('Cannot drop here: ' + str(exc))
+            finally:
+                view.set_drag_dest_row(None, Gtk.TreeViewDropPosition.AFTER)
+                Gtk.drag_finish(context, success, False, timestamp)
 
         def remove_task(self, _):
-            path = self.selected_task_path()
-            if path is not None:
-                items, index = self.task_location(path)
-                del items[index]
-                self.refresh_tasks(path[:-1]+(max(0, index-1),))
+            if not self.can_drop_states():
+                return
+            paths = self.sequence.selected_task_roots(self.selected_task_paths())
+            if paths:
+                self.sequence.remove_tasks(paths)
+                self.refresh_tasks(paths[0][:-1]+(max(0, paths[0][-1]-1),))
+
+        def selected_task_paths(self):
+            _, paths = self.task_view.get_selection().get_selected_rows()
+            return sorted(tuple(path.get_indices()) for path in paths)
 
         def selected_task_path(self):
-            model, iterator = self.task_view.get_selection().get_selected()
-            return tuple(model.get_path(iterator).get_indices()) if iterator is not None else None
+            paths = self.selected_task_paths()
+            cursor, _ = self.task_view.get_cursor()
+            cursor = tuple(cursor.get_indices()) if cursor is not None else None
+            return cursor if cursor in paths else paths[0] if paths else None
 
         def task_location(self, path):
             path = (path,) if isinstance(path, int) else tuple(path)
-            items = self.sequence.tasks
-            for index in path[:-1]:
-                items = items[index]['tasks']
-            return items, path[-1]
+            return self.sequence.task_location(path)
 
         def task_rows(self, items=None, parent=()):
             items = self.sequence.tasks if items is None else items
@@ -314,17 +500,7 @@ def create_editor(panel, Gtk, GLib):
                 return
             item = self.sequence.add_loop(tasks=self.insertion_tasks())
             self.refresh_tasks(self.find_task_path(item))
-            self.status.set_text('Loop added. Double-click to set repetitions. Select the loop and use + or Import from file to add subtasks.')
-
-        def move_task(self, direction):
-            path = self.selected_task_path()
-            if path is None:
-                return
-            items, index = self.task_location(path)
-            other = index+direction
-            if 0 <= other < len(items):
-                items[index], items[other] = items[other], items[index]
-                self.refresh_tasks(path[:-1]+(other,))
+            self.status.set_text('Loop added. Double-click to set repetitions. Drag tasks inside, or select the loop and use + or Import motion.')
 
         def move_out(self, _):
             path = self.selected_task_path()
@@ -380,11 +556,14 @@ def create_editor(panel, Gtk, GLib):
             self.refresh()
 
         def show_state(self, _):
+            self.refresh()
             index = self.selected(self.state_view)
             if index is None or self.sequence is None:
                 return
             state = self.sequence.recordings[index]
             lines = [state['name'] + ' — angles in degrees']
+            if len(self.selected_state_indices()) > 1:
+                lines.insert(0, '%d states selected. Drag to Tasks to add them in list order.' % len(self.selected_state_indices()))
             for group in ('arm', 'hand'):
                 lines.append(group.capitalize())
                 lines.extend('%s: %.3f°' % (name, math.degrees(value)) for name, value in state.get(group, {}).items())
@@ -418,6 +597,8 @@ def create_editor(panel, Gtk, GLib):
             order = Gtk.ComboBoxText()
             order.append('arm_hand', 'Move arm, then hand')
             order.append('hand_arm', 'Move hand, then arm')
+            order.append('hand', 'Hand only')
+            order.append('arm', 'Arm only')
             order.set_active_id(original['order'])
             body.pack_start(order, False, False, 0)
             states = Gtk.ComboBoxText()
@@ -437,16 +618,18 @@ def create_editor(panel, Gtk, GLib):
             columns = Gtk.Box(spacing=20)
             body.pack_start(columns, True, True, 0)
             fields = {'arm': {}, 'hand': {}}
+            group_boxes = {}
             read_buttons = []
             arm_stack = Gtk.Stack()
             for group in ('arm', 'hand'):
                 box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+                group_boxes[group] = box
                 columns.pack_start(box, True, True, 0)
                 button = self.button('Read %s goal' % group, lambda _, g=group: read(g), box)
                 button.set_sensitive(bool(self.sequence.recordings))
                 read_buttons.append(button)
                 grid = Gtk.Grid(column_spacing=12, row_spacing=6)
-                for row, (name, value) in enumerate(original[group].items()):
+                for row, (name, value) in enumerate((original[group] or self.sequence.initial[group]).items()):
                     field = Gtk.Entry(text='%.10f' % math.degrees(value))
                     field.set_width_chars(14)
                     lo, hi = self.bounds[name]
@@ -476,8 +659,15 @@ def create_editor(panel, Gtk, GLib):
             body.pack_start(error, False, False, 0)
             def show_mode(*_):
                 arm_stack.set_visible_child_name(mode.get_active_id())
-                error.set_text('Joint angles and roll/pitch/yaw are in degrees; XYZ is in metres in the world frame.')
+                active = order.get_active_id().split('_')
+                for group, box in group_boxes.items():
+                    box.set_sensitive(group in active)
+                mode.set_sensitive('arm' in active)
+                error.set_text('Hand only: the arm stays in place.' if active == ['hand'] else
+                               'Arm only: the hand stays in place.' if active == ['arm'] else
+                               'Joint angles and roll/pitch/yaw are in degrees; XYZ is in metres in the world frame.')
             mode.connect('changed', show_mode)
+            order.connect('changed', show_mode)
             def fill_arm_pose(state):
                 if 'arm_pose' in state:
                     values = state['arm_pose']['position'] + [math.degrees(v) for v in state['arm_pose']['rpy']]
@@ -489,6 +679,9 @@ def create_editor(panel, Gtk, GLib):
                     error.set_text('Capture and select a recorded state first.')
                     return
                 recording = self.sequence.recordings[int(selection)]
+                if group == 'arm' and recording.get('hand_only'):
+                    error.set_text('This state contains finger joints only. Use Read hand goal.')
+                    return
                 if group == 'arm':
                     if recording.get('arm_goal_mode') == 'pose':
                         mode.set_active_id('pose')
@@ -514,10 +707,17 @@ def create_editor(panel, Gtk, GLib):
             def edited_task():
                 task = copy.deepcopy(original)
                 task.update(name=title.get_text().strip(), order=order.get_active_id())
-                task['arm_goal_mode'] = mode.get_active_id()
+                active = task['order'].split('_')
+                task.setdefault('arm_goal_mode', 'joints')
+                if 'arm' in active:
+                    task['arm_goal_mode'] = mode.get_active_id()
                 if not task['name']:
                     raise ValueError('Enter a task name.')
                 for group, entries in fields.items():
+                    if not task[group]:
+                        task[group] = copy.deepcopy(self.sequence.initial[group])
+                    if group not in active:
+                        continue
                     if group == 'arm' and task['arm_goal_mode'] == 'pose':
                         continue
                     for name, field in entries.items():
@@ -526,7 +726,7 @@ def create_editor(panel, Gtk, GLib):
                         if not math.isfinite(angle) or angle < lo - 1e-9 or angle > hi + 1e-9:
                             raise ValueError('%s must be between %.3f° and %.3f°.' % (name, math.degrees(lo), math.degrees(hi)))
                         task[group][name] = max(lo, min(hi, angle))
-                if task['arm_goal_mode'] == 'pose':
+                if 'arm' in active and task['arm_goal_mode'] == 'pose':
                     values = [float(field.get_text()) for field in pose_fields]
                     task['arm_pose'] = validate_arm_pose({'frame': 'world', 'link': ARM_TIP_LINK,
                                                         'position': values[:3],

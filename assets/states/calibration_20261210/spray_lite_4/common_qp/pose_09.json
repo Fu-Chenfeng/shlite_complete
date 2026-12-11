@@ -1,0 +1,52 @@
+{
+  "version": "robot_state_v1",
+  "unit": "rad",
+  "name": "spray_lite_4_common_qp_pose_09",
+  "arm_goal_mode": "pose",
+  "arm": {},
+  "arm_pose": {
+    "frame": "world",
+    "link": "ra_flange",
+    "position": [
+      0.3,
+      -0.3,
+      0.09676852266731754
+    ],
+    "rpy": [
+      -1.5695030462785424,
+      -0.004025347564117309,
+      0.6968326507650542
+    ]
+  },
+  "hand": {
+    "rh_THJ5": 0.23095816635600985,
+    "rh_THJ4": 1.135760770142584,
+    "rh_THJ2": 0.21088439496537673,
+    "rh_THJ1": 0.6272009795429365,
+    "rh_FFJ4": -0.11786202691446471,
+    "rh_FFJ3": 1.2528938966432805,
+    "rh_FFJ2": 0.357802349012082,
+    "rh_FFJ1": 0.357802349012082,
+    "rh_MFJ4": 0.32525058649480343,
+    "rh_MFJ3": 0.7953103803566164,
+    "rh_MFJ2": 1.0732989615222652,
+    "rh_MFJ1": 1.0732989615222652,
+    "rh_RFJ4": -0.18688941377510007,
+    "rh_RFJ3": 0.6915099439735574,
+    "rh_RFJ2": 0.2928926348686218,
+    "rh_RFJ1": 0.2928926348686218
+  },
+  "provenance": {
+    "tool": "spray_lite_4",
+    "method": "common_qp",
+    "calibration_poses_index": 8,
+    "poses_file": "data/spray_lite_4/ff_ros_poses_zero_margin_reference_j2_20261210T034609303Z_603854c.json",
+    "poses_sha256": "8bf6c8b073fa9c1154e8b2ddd794d3a83908972fcf81f0201e5b7edb88f7adcc",
+    "synergies_sha256": "89e1013299ce345bb6ed638626ba05d7bc82f00c1cdceb8b66a9cb112a8acfab",
+    "coupled_distal": {
+      "rh_FFJ2": "rh_FFJ1",
+      "rh_MFJ2": "rh_MFJ1",
+      "rh_RFJ2": "rh_RFJ1"
+    }
+  }
+}

@@ -25,14 +25,17 @@ def editor_document(raw, reference=None, bounds=None):
             if 'arm_pose' in task:
                 validate_arm_pose(task['arm_pose'])
             if reference is not None:
-                # Validate the hand-only case without adding an arm goal to it.
+                # Validate active groups without changing unused stored goals.
                 state = copy.deepcopy(task)
-                if task['order'] == 'hand':
-                    state['arm'] = reference['arm']
+                active = task['order'].split('_')
+                for group in ('arm', 'hand'):
+                    if group not in active:
+                        state[group] = reference[group]
+                if 'arm' not in active:
+                    state['arm_goal_mode'] = 'joints'
                 checked = validate_state(state, reference, bounds)
-                if task['order'] != 'hand':
-                    task['arm'] = checked['arm']
-                task['hand'] = checked['hand']
+                for group in active:
+                    task[group] = checked[group]
             if 'hand_path' in task:
                 path = validate_hand_trajectory(task['hand_path'], task['hand'], bounds)
                 task['hand_path'] = path

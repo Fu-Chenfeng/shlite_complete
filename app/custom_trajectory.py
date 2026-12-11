@@ -110,18 +110,19 @@ def validate_sequence(sequence, allow_empty=False):
     for index, task in enumerate(leaves, 1):
         if not isinstance(task, dict) or not isinstance(task.get('name'), str) or not task['name'].strip():
             raise ValueError('Task %d needs a name' % index)
-        if task.get('order') not in ('arm_hand', 'hand_arm', 'hand'):
+        if task.get('order') not in ('arm_hand', 'hand_arm', 'hand', 'arm'):
             raise ValueError('Task %d needs an arm/hand motion order' % index)
+        active = task['order'].split('_')
         if task.get('arm_goal_mode', 'joints') not in ('joints', 'pose'):
             raise ValueError('Unknown arm goal mode')
-        if task.get('arm_goal_mode') == 'pose':
+        if 'arm' in active and task.get('arm_goal_mode') == 'pose':
             validate_arm_pose(task.get('arm_pose'))
-        if task.get('order') == 'hand' and (task.get('arm') or task.get('arm_pose') or task.get('arm_goal_mode', 'joints') != 'joints'):
+        if task.get('order') == 'hand' and 'hand_path' in task and (task.get('arm') or task.get('arm_pose') or task.get('arm_goal_mode', 'joints') != 'joints'):
             raise ValueError('Hand-only tasks must not contain an arm or wrist goal')
         names = {}
         for group in ('arm', 'hand'):
             joints = task.get(group)
-            if not isinstance(joints, dict) or (not joints and (group == 'hand' or task['order'] != 'hand')):
+            if not isinstance(joints, dict) or (not joints and group in active):
                 raise ValueError('Task %d needs complete %s joint angles' % (index, group))
             for joint, angle in joints.items():
                 if (not isinstance(joint, str) or not joint or isinstance(angle, bool)
@@ -185,6 +186,60 @@ class Sequence:
         self.tasks = []
         self.recordings = []
 
+    def task_location(self, path):
+        path = tuple(path)
+        if not path or any(type(i) is not int or i < 0 for i in path):
+            raise ValueError('Invalid task path')
+        items = self.tasks
+        for index in path[:-1]:
+            if index >= len(items) or not is_loop(items[index]):
+                raise ValueError('Invalid loop path')
+            items = items[index]['tasks']
+        if path[-1] >= len(items):
+            raise ValueError('Task no longer exists')
+        return items, path[-1]
+
+    def selected_task_roots(self, paths):
+        roots = []
+        for path in sorted(set(tuple(p) for p in paths)):
+            self.task_location(path)
+            if not any(path[:len(parent)] == parent for parent in roots):
+                roots.append(path)
+        return roots
+
+    def remove_tasks(self, paths):
+        roots = self.selected_task_roots(paths)
+        locations = [(*self.task_location(path), path) for path in roots]
+        removed = [items[index] for items, index, _ in locations]
+        for items, index, _ in reversed(locations):
+            items.pop(index)
+        return removed
+
+    def move_tasks(self, paths, parent=(), index=None):
+        roots = self.selected_task_roots(paths)
+        if not roots:
+            raise ValueError('Select at least one task to move')
+        parent = tuple(parent)
+        if any(parent[:len(path)] == path for path in roots):
+            raise ValueError('A task or loop cannot be moved inside itself')
+        if parent:
+            items, position = self.task_location(parent)
+            if not is_loop(items[position]):
+                raise ValueError('Drop inside a loop or between tasks')
+            destination = items[position]['tasks']
+        else:
+            destination = self.tasks
+        index = len(destination) if index is None else index
+        if type(index) is not int or not 0 <= index <= len(destination):
+            raise ValueError('Invalid task insertion position')
+        locations = [self.task_location(path) for path in roots]
+        moved = [items[position] for items, position in locations]
+        index -= sum(items is destination and position < index for items, position in locations)
+        for items, position in reversed(locations):
+            items.pop(position)
+        destination[index:index] = moved
+        return moved
+
     def add(self, state=None, tasks=None):
         destination = self.tasks if tasks is None else tasks
         previous = state if state is not None else (destination[-1] if destination else self.initial)
@@ -203,6 +258,30 @@ class Sequence:
         loop = {'type': 'loop', 'name': 'Loop %d' % (len(destination)+1), 'repeat': 2, 'tasks': []}
         destination.append(loop)
         return loop
+
+    def add_states(self, states, tasks=None, index=None, bounds=None):
+        """Insert independent tasks after validating the entire state selection."""
+        from robot_state_file import validate_state
+        if not isinstance(states, list) or not states:
+            raise ValueError('Select at least one recorded state')
+        destination = self.tasks if tasks is None else tasks
+        index = len(destination) if index is None else index
+        if type(index) is not int or not 0 <= index <= len(destination):
+            raise ValueError('Invalid task insertion position')
+        added = []
+        for recorded in states:
+            state = validate_state(recorded, self.initial, bounds)
+            hand_only = state.get('hand_only', False)
+            task = {'name': state.get('name', 'State %d' % (len(added)+1)),
+                    'order': 'hand' if hand_only else 'arm_hand',
+                    'arm_goal_mode': state['arm_goal_mode'],
+                    'arm': {} if hand_only else copy.deepcopy(state['arm'] or self.initial['arm']),
+                    'hand': copy.deepcopy(state['hand'])}
+            if not hand_only and 'arm_pose' in recorded:
+                task['arm_pose'] = copy.deepcopy(validate_arm_pose(recorded['arm_pose']))
+            added.append(task)
+        destination[index:index] = added
+        return added
 
     def capture(self, state):
         recorded = copy.deepcopy(state)

@@ -1,0 +1,155 @@
+{
+  "angle_degrees": 10,
+  "radial_mm": 90,
+  "axial_mm": -40,
+  "lateral_mm": 35.11223550686019,
+  "forearm_from_optical_mm": [
+    [
+      -1.0,
+      0.0,
+      0.0,
+      35.11223550686019
+    ],
+    [
+      0.0,
+      -0.984807753012208,
+      -0.17364817766693033,
+      -90.0
+    ],
+    [
+      0.0,
+      -0.17364817766693033,
+      0.984807753012208,
+      -40.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "camera_scan_overrides": {
+    "mount_translation": [
+      -0.04,
+      -0.03511223550686019,
+      0.09
+    ],
+    "mount_forward": [
+      0.984807753012208,
+      0.0,
+      0.17364817766693033
+    ],
+    "mount_up": [
+      0.17364817766693033,
+      -0.0,
+      -0.984807753012208
+    ],
+    "roll_degrees": 0.0
+  },
+  "M5_length_mm": 12,
+  "M5_hole_centers_forearm_mm": [
+    [
+      -78,
+      0,
+      19.5
+    ],
+    [
+      78,
+      0,
+      19.5
+    ]
+  ],
+  "collar_z_mm": [
+    6,
+    31
+  ],
+  "depth_axis_lateral_offset_mm": 35.11223550686019,
+  "camera_mount_socket": "1/4-20 UNC; screw selected separately",
+  "status": "candidate_not_validated",
+  "side_ears": true,
+  "optical_yaw_degrees": 0,
+  "slim_back_wall": true,
+  "lower_locating_lip": true,
+  "axial_location": {
+    "positive_Z": "3 mm lower lip under existing base plate; nominal 0.4 mm clearance",
+    "negative_Z": "16 mm-wide conformal strip on upper housing taper",
+    "strip_top_mm": 135,
+    "normal_fit_allowance_mm": 0.4,
+    "fit_status": "requires measurement and print tolerance confirmation"
+  },
+  "learning_crop_alignment": {
+    "crop_xywh": [
+      255,
+      96,
+      300,
+      300
+    ],
+    "crop_center_aligned_pixels": [
+      404.5,
+      245.5
+    ],
+    "optical_yaw_degrees": 0,
+    "depth_optical_lateral_mm": 35.11223550686019,
+    "depth_from_color": [
+      [
+        0.9999017227929016,
+        -0.011566886830446854,
+        -0.007922293806828604,
+        -0.014769002305080168
+      ],
+      [
+        0.011544637179701106,
+        0.9999292937286107,
+        -0.002848461352039542,
+        -0.00013776453845520416
+      ],
+      [
+        0.007954681600220007,
+        0.0027567213590074416,
+        0.9999645870382193,
+        -0.0005822859683668938
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "color_crop_ray": [
+      0.13259808947868337,
+      0.0011759001390973958,
+      1.0
+    ],
+    "alignment": "crop-center ray crosses wrist X=0 at depth optical Z=0.4 m; camera width stays parallel to wrist X",
+    "native_size": [
+      848,
+      480
+    ],
+    "aligned_size": [
+      640,
+      480
+    ],
+    "resize": false,
+    "production_configuration_modified": false,
+    "alignment_depth_optical_z_m": 0.4,
+    "reference_color_distance_m": 0.40017306728908186,
+    "camera_orientation": "pitch only; zero lateral cant"
+  },
+  "horizontal_camera_axis_forearm": [
+    -1.0,
+    0.0,
+    0.0
+  ],
+  "compact_revision": {
+    "source_candidate": "candidate-level-pitch-20",
+    "previous_optical_axial_mm": -80,
+    "camera_shift_toward_collar_mm": 40,
+    "camera_orientation_changed": true,
+    "pitch_before_degrees": 20,
+    "pitch_after_degrees": 10,
+    "sideways_camera_orientation_changed": false,
+    "collar_changed": false
+  }
+}

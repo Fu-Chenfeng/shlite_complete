@@ -88,6 +88,30 @@ the task and applies the configured hand collision rule. Restart after scene or 
 changes. `open_no_collision.world` is also accepted as a base world, but object
 collision geometry follows `collision_mesh` and `collision_size`.
 
+## Simulated wrist camera
+
+The compact D435 and printed frame are disabled by default in simulation and
+execution robot descriptions: their visuals, collisions and optical TF links
+are omitted. Restart an existing session after this robot-model change.
+`config/wrist_camera.urdf.xacro` retains the optional assembly and defines the
+fixed attachment to `rh_forearm`; its meshes and approved mount parameters are
+under `assets/meshes/wrist_camera/`. The camera width stays level left/right,
+with 10° downward pitch. `camera_scan` now uses the same flange-to-depth-optical
+transform and zero image roll. Keep these settings consistent when redesigning
+the mount; source assets do not depend on the exploratory `output/` directory.
+
+When explicitly enabled with `enabled="true"` on the `shlite_wrist_camera` macro,
+`wrist_camera_mount` and `d435_link` include collision geometry. The mount-to-hand
+and mount-to-camera mating pairs are allowed; fixture contacts with the rest of
+the robot and the object/table remain checked during planning. The readiness
+probe waits for these rules only when the assembly is present. Mount mass and
+inertia are approximate; camera mass follows the upstream nominal value.
+
+When enabled, the optical TF frames are available for future RGB/depth integration. The
+attachment itself does not start an image sensor plugin or record depth. Reset
+or restart simulation after robot-model changes. The real-control container
+does not install this assembly.
+
 ## Five-stage grasp task
 
 `robot.initial_z` is the single UR5 mounting height in metres above world Z=0
@@ -200,6 +224,13 @@ stops the task. No IK result bypasses path collision checking. Search failure
 reports observed contacts, rather than claiming that every configuration is
 impossible. Stage 4 plans the lift again from the measured state to account for
 tracking differences. Saved trajectories and replay retain the selected arm path.
+Custom Cartesian arm tasks reuse the same IK attempt count and timeout. Their
+collision checks retain the preceding planned arm/hand state, then rank valid
+IK solutions by joint distance. Candidate paths get up to 5 seconds each within
+the shared `planning.planning_time` path-search budget; failed candidates are
+skipped or retried. The final FK pose must meet MoveIt's Cartesian tolerances.
+Terminal output reports seed counts, valid solutions and path results. Ordinary
+joint-goal tasks and finger-only imported motions retain their existing behavior.
 Stage 5 opens the hand only
 after the arm has successfully returned home.
 

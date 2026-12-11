@@ -18,6 +18,7 @@ from joint_targets import target_for_group
 from project_config import load_config
 from trajectory_store import archive_root, create_run, finish_run
 from hand_trajectory_file import validate_hand_trajectory, sequence_hand_paths, require_waypoints, path_for_task, duration_matches
+from custom_pose_motion import plan_pose_goal
 
 EXECUTION_START_TOLERANCE = 0.03
 LIVE_PLAN_ATTEMPTS = 5
@@ -107,7 +108,7 @@ def plan_sequence(robot, groups, sequence, options=None):
                 {name: robot.get_joint(name).bounds() for name in names})
             task['hand'] = dict(zip(task['hand_path']['joint_names'], task['hand_path']['points'][-1]['positions']))
         for backend, group in groups.items():
-            if backend == 'arm' and task['order'] == 'hand':
+            if backend not in task['order'].split('_'):
                 continue
             target_for_group(robot, group, task[backend])
     state = robot.get_current_state()
@@ -127,28 +128,21 @@ def plan_sequence(robot, groups, sequence, options=None):
                 planned.append((action, trajectory, task[backend]))
                 state = endpoint(state, trajectory)
                 continue
+            rospy.loginfo('Planning %s: %s', stage['name'], backend)
             if backend == 'arm' and task.get('arm_goal_mode') == 'pose':
-                from geometry_msgs.msg import PoseStamped
-                from tf.transformations import quaternion_from_euler
-                goal = task['arm_pose']
-                pose = PoseStamped()
-                pose.header.frame_id = goal['frame']
-                pose.pose.position.x, pose.pose.position.y, pose.pose.position.z = goal['position']
-                q = quaternion_from_euler(*goal['rpy'])
-                pose.pose.orientation.x, pose.pose.orientation.y, pose.pose.orientation.z, pose.pose.orientation.w = q
-                group.set_pose_target(pose, goal['link'])
+                trajectory = plan_pose_goal(robot, group, task['arm_pose'], state, options or {}, task['name'])
             else:
                 group.set_joint_value_target(task[backend])
-            rospy.loginfo('Planning %s: %s', stage['name'], backend)
-            result = group.plan()
-            if isinstance(result, tuple) and not result[0]:
-                raise RuntimeError('Planning failed for %s (%s); no motion started' % (task['name'], backend))
-            trajectory = result[1] if isinstance(result, tuple) else result
+                result = group.plan()
+                if isinstance(result, tuple) and not result[0]:
+                    raise RuntimeError('Planning failed for %s (%s); no motion started' % (task['name'], backend))
+                trajectory = result[1] if isinstance(result, tuple) else result
             if not trajectory or not trajectory.joint_trajectory.points:
                 raise RuntimeError('Empty plan for %s (%s); no motion started' % (task['name'], backend))
             if backend == 'arm' and task.get('arm_goal_mode') == 'pose':
                 jt = trajectory.joint_trajectory
                 task['arm'] = target_for_group(robot, group, dict(zip(jt.joint_names, jt.points[-1].positions)))
+            rospy.loginfo('Planned %s: %s (%d points)', task['name'], backend, len(trajectory.joint_trajectory.points))
             planned.append((action, trajectory, task[backend]))
             state = endpoint(state, trajectory)
     return planned
