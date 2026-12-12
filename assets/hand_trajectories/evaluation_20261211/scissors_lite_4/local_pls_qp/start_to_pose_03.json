@@ -1,0 +1,82 @@
+{
+  "version": "hand_trajectory_v1",
+  "unit": "rad",
+  "name": "scissors_lite_4_local_pls_qp_evaluation_start_to_pose_03",
+  "joint_names": [
+    "rh_THJ5",
+    "rh_THJ4",
+    "rh_THJ2",
+    "rh_THJ1",
+    "rh_FFJ4",
+    "rh_FFJ3",
+    "rh_FFJ2",
+    "rh_FFJ1",
+    "rh_MFJ4",
+    "rh_MFJ3",
+    "rh_MFJ2",
+    "rh_MFJ1",
+    "rh_RFJ4",
+    "rh_RFJ3",
+    "rh_RFJ2",
+    "rh_RFJ1"
+  ],
+  "points": [
+    {
+      "positions": [
+        0.27341020352368234,
+        1.22173,
+        -0.5386076326747236,
+        -0.19871094932596325,
+        0.025295428361298517,
+        1.4904907723427703,
+        0.04209630138423052,
+        0.04209630138423052,
+        0.043552231072204406,
+        1.5708,
+        0.09282829672711668,
+        0.09282829672711668,
+        0.07056119564281746,
+        -0.16256735241682635,
+        0.1408141072703095,
+        0.1408141072703095
+      ]
+    },
+    {
+      "positions": [
+        0.33346461516493336,
+        1.179977688539122,
+        -0.6760743607903227,
+        0.19093717856845047,
+        -0.2146887993010617,
+        1.2177991370039436,
+        0.1659298955688496,
+        0.1659298955688496,
+        -0.06936637654634929,
+        1.388002341164424,
+        0.08326071997837657,
+        0.08326071997837657,
+        -0.09515767857256478,
+        -0.12122069063285888,
+        0.4738466867486095,
+        0.4738466867486095
+      ]
+    }
+  ],
+  "source": {
+    "tool": "scissors_lite_4",
+    "method": "local_pls_qp",
+    "poses_file": "assets/evaluation/20261211/source/scissors_lite_4_ff_ros_poses_zero_margin_reference_j2_evaluation_20261211T073152088Z_12cf738a.json",
+    "poses_sha256": "21bfb087472baa48af23897d6bb35342568ef6f5225b032b2d36181147c61a07",
+    "coupled_distal": {
+      "rh_FFJ2": "rh_FFJ1",
+      "rh_MFJ2": "rh_MFJ1",
+      "rh_RFJ2": "rh_RFJ1"
+    },
+    "arm_pose_file": "assets/states/calibration_20261210/scissors_lite_4/local_pls_qp/pose_01.json",
+    "start_field": "initial_pose",
+    "start_file": "assets/states/evaluation_20261211/scissors_lite_4/local_pls_qp/start.json",
+    "state_file": "assets/states/evaluation_20261211/scissors_lite_4/local_pls_qp/pose_03.json",
+    "evaluation_poses_index": 6,
+    "timing": "untimed"
+  }
+}

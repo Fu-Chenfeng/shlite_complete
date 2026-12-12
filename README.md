@@ -93,8 +93,11 @@ multiple tasks and press **−** to delete them together. State import opens
 automatic timing, while a positive value requests seconds within the motion limits.
 The revised [2026-12-10 pose set](assets/calibration/20261210/README.md)
 provides ten separate states with Cartesian flange goals per method and tool under
-`assets/states/calibration_20261210/`, plus one ten-waypoint trajectory per set
+`assets/states/calibration_20261210/`, plus ten independent start-to-pose trajectories per set
 under `assets/hand_trajectories/calibration_20261210/`.
+The [2026-12-11 evaluation set](assets/evaluation/20261211/README.md) provides
+three embedded start states, 27 target states and 27 independent start-to-pose
+hand trajectories under the corresponding `evaluation_20261211/` folders.
 The simulation panel's **Import JSON** opens a file browser for FF pose JSON.
 It saves separate states under `assets/states/<filename>/` and finger-only
 trajectories under `assets/hand_trajectories/<filename>/` (without `.json`).

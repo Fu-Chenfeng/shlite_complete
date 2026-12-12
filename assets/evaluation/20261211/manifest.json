@@ -1,0 +1,93 @@
+{
+  "batch": "evaluation_20261211",
+  "start_source": "embedded initial_pose",
+  "start_states": 3,
+  "target_states": 27,
+  "trajectories": 27,
+  "tools": {
+    "push_lite_3": {
+      "method": "local_pls_qp",
+      "start": "assets/states/evaluation_20261211/push_lite_3/local_pls_qp/start.json",
+      "states": [
+        "assets/states/evaluation_20261211/push_lite_3/local_pls_qp/pose_01.json",
+        "assets/states/evaluation_20261211/push_lite_3/local_pls_qp/pose_02.json",
+        "assets/states/evaluation_20261211/push_lite_3/local_pls_qp/pose_03.json",
+        "assets/states/evaluation_20261211/push_lite_3/local_pls_qp/pose_04.json",
+        "assets/states/evaluation_20261211/push_lite_3/local_pls_qp/pose_05.json",
+        "assets/states/evaluation_20261211/push_lite_3/local_pls_qp/pose_06.json",
+        "assets/states/evaluation_20261211/push_lite_3/local_pls_qp/pose_07.json",
+        "assets/states/evaluation_20261211/push_lite_3/local_pls_qp/pose_08.json",
+        "assets/states/evaluation_20261211/push_lite_3/local_pls_qp/pose_09.json"
+      ],
+      "trajectories": [
+        "assets/hand_trajectories/evaluation_20261211/push_lite_3/local_pls_qp/start_to_pose_01.json",
+        "assets/hand_trajectories/evaluation_20261211/push_lite_3/local_pls_qp/start_to_pose_02.json",
+        "assets/hand_trajectories/evaluation_20261211/push_lite_3/local_pls_qp/start_to_pose_03.json",
+        "assets/hand_trajectories/evaluation_20261211/push_lite_3/local_pls_qp/start_to_pose_04.json",
+        "assets/hand_trajectories/evaluation_20261211/push_lite_3/local_pls_qp/start_to_pose_05.json",
+        "assets/hand_trajectories/evaluation_20261211/push_lite_3/local_pls_qp/start_to_pose_06.json",
+        "assets/hand_trajectories/evaluation_20261211/push_lite_3/local_pls_qp/start_to_pose_07.json",
+        "assets/hand_trajectories/evaluation_20261211/push_lite_3/local_pls_qp/start_to_pose_08.json",
+        "assets/hand_trajectories/evaluation_20261211/push_lite_3/local_pls_qp/start_to_pose_09.json"
+      ],
+      "waypoints_per_trajectory": 2,
+      "arm_pose_file": "assets/states/calibration_20261210/push_lite_3/local_pls_qp/pose_01.json"
+    },
+    "scissors_lite_4": {
+      "method": "local_pls_qp",
+      "start": "assets/states/evaluation_20261211/scissors_lite_4/local_pls_qp/start.json",
+      "states": [
+        "assets/states/evaluation_20261211/scissors_lite_4/local_pls_qp/pose_01.json",
+        "assets/states/evaluation_20261211/scissors_lite_4/local_pls_qp/pose_02.json",
+        "assets/states/evaluation_20261211/scissors_lite_4/local_pls_qp/pose_03.json",
+        "assets/states/evaluation_20261211/scissors_lite_4/local_pls_qp/pose_04.json",
+        "assets/states/evaluation_20261211/scissors_lite_4/local_pls_qp/pose_05.json",
+        "assets/states/evaluation_20261211/scissors_lite_4/local_pls_qp/pose_06.json",
+        "assets/states/evaluation_20261211/scissors_lite_4/local_pls_qp/pose_07.json",
+        "assets/states/evaluation_20261211/scissors_lite_4/local_pls_qp/pose_08.json",
+        "assets/states/evaluation_20261211/scissors_lite_4/local_pls_qp/pose_09.json"
+      ],
+      "trajectories": [
+        "assets/hand_trajectories/evaluation_20261211/scissors_lite_4/local_pls_qp/start_to_pose_01.json",
+        "assets/hand_trajectories/evaluation_20261211/scissors_lite_4/local_pls_qp/start_to_pose_02.json",
+        "assets/hand_trajectories/evaluation_20261211/scissors_lite_4/local_pls_qp/start_to_pose_03.json",
+        "assets/hand_trajectories/evaluation_20261211/scissors_lite_4/local_pls_qp/start_to_pose_04.json",
+        "assets/hand_trajectories/evaluation_20261211/scissors_lite_4/local_pls_qp/start_to_pose_05.json",
+        "assets/hand_trajectories/evaluation_20261211/scissors_lite_4/local_pls_qp/start_to_pose_06.json",
+        "assets/hand_trajectories/evaluation_20261211/scissors_lite_4/local_pls_qp/start_to_pose_07.json",
+        "assets/hand_trajectories/evaluation_20261211/scissors_lite_4/local_pls_qp/start_to_pose_08.json",
+        "assets/hand_trajectories/evaluation_20261211/scissors_lite_4/local_pls_qp/start_to_pose_09.json"
+      ],
+      "waypoints_per_trajectory": 2,
+      "arm_pose_file": "assets/states/calibration_20261210/scissors_lite_4/local_pls_qp/pose_01.json"
+    },
+    "spray_lite_4": {
+      "method": "local_pls_qp",
+      "start": "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/start.json",
+      "states": [
+        "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/pose_01.json",
+        "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/pose_02.json",
+        "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/pose_03.json",
+        "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/pose_04.json",
+        "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/pose_05.json",
+        "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/pose_06.json",
+        "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/pose_07.json",
+        "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/pose_08.json",
+        "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/pose_09.json"
+      ],
+      "trajectories": [
+        "assets/hand_trajectories/evaluation_20261211/spray_lite_4/local_pls_qp/start_to_pose_01.json",
+        "assets/hand_trajectories/evaluation_20261211/spray_lite_4/local_pls_qp/start_to_pose_02.json",
+        "assets/hand_trajectories/evaluation_20261211/spray_lite_4/local_pls_qp/start_to_pose_03.json",
+        "assets/hand_trajectories/evaluation_20261211/spray_lite_4/local_pls_qp/start_to_pose_04.json",
+        "assets/hand_trajectories/evaluation_20261211/spray_lite_4/local_pls_qp/start_to_pose_05.json",
+        "assets/hand_trajectories/evaluation_20261211/spray_lite_4/local_pls_qp/start_to_pose_06.json",
+        "assets/hand_trajectories/evaluation_20261211/spray_lite_4/local_pls_qp/start_to_pose_07.json",
+        "assets/hand_trajectories/evaluation_20261211/spray_lite_4/local_pls_qp/start_to_pose_08.json",
+        "assets/hand_trajectories/evaluation_20261211/spray_lite_4/local_pls_qp/start_to_pose_09.json"
+      ],
+      "waypoints_per_trajectory": 2,
+      "arm_pose_file": "assets/states/calibration_20261210/spray_lite_4/local_pls_qp/pose_01.json"
+    }
+  }
+}

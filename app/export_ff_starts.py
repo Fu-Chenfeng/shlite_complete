@@ -30,6 +30,9 @@ def start_state(initial, method):
     target = flange_pose({'translation': wrist['xyz_m'],
                           'orientation': unit(wrist['quaternion_xyzw'])},
                          BASE_TO_PALM_TRANSLATION, BASE_TO_PALM_ORIENTATION)
+    # Push Common and Local use the reference placement raised 2 cm in world Z.
+    if initial['task'] == 'push_lite_3':
+        target['z'] += 0.02
     hand = dict(zip(initial['sim_joint_names'], initial['initial_q_rad']))
     for finger in ('FF', 'MF', 'RF'):
         hand['rh_%sJ1' % finger] = hand['rh_%sJ2' % finger]

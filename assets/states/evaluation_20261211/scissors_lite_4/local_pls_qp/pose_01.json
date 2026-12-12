@@ -1,0 +1,53 @@
+{
+  "version": "robot_state_v1",
+  "unit": "rad",
+  "name": "scissors_lite_4_local_pls_qp_evaluation_pose_01",
+  "arm_goal_mode": "pose",
+  "arm": {},
+  "arm_pose": {
+    "frame": "world",
+    "link": "ra_flange",
+    "position": [
+      0.3,
+      -0.3,
+      0.45
+    ],
+    "rpy": [
+      8.636002062691949e-17,
+      0.8726646259971645,
+      1.572388971855236
+    ]
+  },
+  "hand": {
+    "rh_THJ5": 0.9485450846657691,
+    "rh_THJ4": 1.185131785890802,
+    "rh_THJ2": -0.6938130789597484,
+    "rh_THJ1": 0.4750741607909257,
+    "rh_FFJ4": -0.15547652671361392,
+    "rh_FFJ3": 1.1450024314554437,
+    "rh_FFJ2": 0.2707284952524622,
+    "rh_FFJ1": 0.2707284952524622,
+    "rh_MFJ4": -0.024528373418568054,
+    "rh_MFJ3": 1.3921358009527112,
+    "rh_MFJ2": 0.10386022992822783,
+    "rh_MFJ1": 0.10386022992822783,
+    "rh_RFJ4": -0.22788731018781433,
+    "rh_RFJ3": -0.03181028584846972,
+    "rh_RFJ2": 0.3659969294061139,
+    "rh_RFJ1": 0.3659969294061139
+  },
+  "provenance": {
+    "tool": "scissors_lite_4",
+    "method": "local_pls_qp",
+    "poses_file": "assets/evaluation/20261211/source/scissors_lite_4_ff_ros_poses_zero_margin_reference_j2_evaluation_20261211T073152088Z_12cf738a.json",
+    "poses_sha256": "21bfb087472baa48af23897d6bb35342568ef6f5225b032b2d36181147c61a07",
+    "coupled_distal": {
+      "rh_FFJ2": "rh_FFJ1",
+      "rh_MFJ2": "rh_MFJ1",
+      "rh_RFJ2": "rh_RFJ1"
+    },
+    "arm_pose_file": "assets/states/calibration_20261210/scissors_lite_4/local_pls_qp/pose_01.json",
+    "source_field": "evaluation_poses",
+    "evaluation_poses_index": 8
+  }
+}

@@ -87,6 +87,24 @@ def ensure_no_master(cfg, mode):
     raise UserError("A ROS master is already running at %s. Stop the previous session first." % uri(cfg, mode))
 
 
+def ensure_real_address(cfg):
+    """Verify ROS can reach a local callback on the advertised workstation IP."""
+    ip = cfg["PC_IP"]
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
+            listener.bind((ip, 0))
+            listener.listen(1)
+            with socket.create_connection((ip, listener.getsockname()[1]), timeout=3):
+                pass
+    except OSError as exc:
+        raise UserError(
+            "Workstation ROS address %s is not locally reachable (%s). "
+            "Connect/activate the robot Ethernet adapter and check 'ip -br -4 addr'. "
+            "network.pc_ip in config.yaml (or exported PC_IP) must be assigned to this workstation. "
+            "If assigned, check firewall rules for local TCP callbacks. "
+            "See docs/NEW_MACHINE.md, section 1." % (ip, exc)) from exc
+
+
 def ros_command(cfg, mode, argv, service=None, capture=False):
     service = service or ("sim" if mode == "sim" else "workstation")
     setup = "/opt/ros/noetic/setup.bash" if service == "ur5" else SHADOW_SETUP
@@ -176,6 +194,8 @@ def shutdown_real(cfg):
 
 def mode_command(cfg, mode, command, extra):
     service = "sim" if mode == "sim" else "workstation"
+    if mode == "real" and command in ("preflight", "up", "core"):
+        ensure_real_address(cfg)
     if command == "preflight":
         ensure_no_master(cfg, mode)
         # Surface Docker/socket errors before starting any background process.

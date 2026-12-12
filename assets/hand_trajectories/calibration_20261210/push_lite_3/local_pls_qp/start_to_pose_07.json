@@ -1,0 +1,81 @@
+{
+  "version": "hand_trajectory_v1",
+  "unit": "rad",
+  "name": "push_lite_3_local_pls_qp_start_to_pose_07",
+  "joint_names": [
+    "rh_THJ5",
+    "rh_THJ4",
+    "rh_THJ2",
+    "rh_THJ1",
+    "rh_FFJ4",
+    "rh_FFJ3",
+    "rh_FFJ2",
+    "rh_FFJ1",
+    "rh_MFJ4",
+    "rh_MFJ3",
+    "rh_MFJ2",
+    "rh_MFJ1",
+    "rh_RFJ4",
+    "rh_RFJ3",
+    "rh_RFJ2",
+    "rh_RFJ1"
+  ],
+  "points": [
+    {
+      "positions": [
+        -0.3861029999999996,
+        0.37915800000000055,
+        0.2870299999999996,
+        0.6131819999999992,
+        0.0,
+        0.7735949999999997,
+        0.979146,
+        0.979146,
+        0.0,
+        0.7833169999999999,
+        0.9916459999999995,
+        0.9916459999999995,
+        0.0,
+        0.7638729999999994,
+        0.979146,
+        0.979146
+      ]
+    },
+    {
+      "positions": [
+        -0.3220455477273831,
+        0.41074692510417554,
+        0.5272177589626619,
+        0.6527968282729268,
+        -0.040846459792180406,
+        0.8533431239376654,
+        0.9598351752475184,
+        0.9598351752475184,
+        1.8681275147879733e-05,
+        0.9107647104513389,
+        0.9430077526931344,
+        0.9430077526931344,
+        0.0008079795311048499,
+        0.8719624798739638,
+        0.9345690295953029,
+        0.9345690295953029
+      ]
+    }
+  ],
+  "source": {
+    "tool": "push_lite_3",
+    "method": "local_pls_qp",
+    "start_file": "assets/states/real_robot_ff/push_lite_3_local_pls_qp_start.csv",
+    "start_sha256": "23ebfcceba19c53364f181d0df0226d4221a25898d801388afbce34831e4a9f2",
+    "state_file": "assets/states/calibration_20261210/push_lite_3/local_pls_qp/pose_07.json",
+    "poses_file": "data/push_lite_3/ff_ros_poses_zero_margin_reference_j2_20261210T034609303Z_603854c.json",
+    "poses_sha256": "dbfd766840b55dcde68c9e5271d07bf800ba9ccc7b8178cf79229ee221fd9e3b",
+    "calibration_poses_index": 6,
+    "coupled_distal": {
+      "rh_FFJ2": "rh_FFJ1",
+      "rh_MFJ2": "rh_MFJ1",
+      "rh_RFJ2": "rh_RFJ1"
+    },
+    "timing": "untimed"
+  }
+}

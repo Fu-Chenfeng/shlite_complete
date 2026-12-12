@@ -40,16 +40,11 @@ class CalibrationStatesTest(unittest.TestCase):
                 info = manifest['tools'][tool]['methods'][method]
                 self.assertEqual(info['states'], 10)
                 self.assertEqual(len(info['files']), 10)
-                path = read_hand_trajectory(ROOT/info['trajectory'])
-                self.assertEqual(len(path['points']), 10)
-                self.assertEqual(path['source']['calibration_poses_indices'], list(range(10)))
-                self.assertNotIn('duration_s', path)
-                self.assertNotIn('hold_s', path)
-                self.assertFalse({'arm', 'arm_pose', 'arm_start_pose', 'wrist'} & path.keys())
-                imported = trajectory_task(path)
-                self.assertEqual(imported['order'], 'hand')
-                self.assertEqual(imported['arm'], {})
-                self.assertNotIn('arm_pose', imported)
+                self.assertEqual(len(info['trajectories']), 10)
+                self.assertEqual(info['waypoints_per_trajectory'], 2)
+                start_file = ROOT/'assets/states/real_robot_ff'/(tool+'_'+method+'_start.csv')
+                start = read_state(start_file)
+                self.assertFalse((ROOT/'assets/hand_trajectories/calibration_20261210'/(tool+'_'+method+'.json')).exists())
                 for i, filename in enumerate(info['files']):
                     state = read_state(ROOT/filename)
                     self.assertNotIn('hand_only', state)
@@ -57,7 +52,19 @@ class CalibrationStatesTest(unittest.TestCase):
                     self.assert_pose_close(state['arm_pose'], expected_pose)
                     self.assertEqual(state['arm'], {})
                     self.assertEqual(set(state['hand']), set(HAND_JOINTS))
-                    self.assertEqual(path['points'][i]['positions'], [state['hand'][n] for n in path['joint_names']])
+                    path = read_hand_trajectory(ROOT/info['trajectories'][i])
+                    self.assertEqual(len(path['points']), 2)
+                    self.assertEqual(path['source']['calibration_poses_index'], i)
+                    self.assertEqual(path['source']['start_sha256'], hashlib.sha256(start_file.read_bytes()).hexdigest())
+                    self.assertEqual(path['points'][0]['positions'], [start['hand'][n] for n in path['joint_names']])
+                    self.assertEqual(path['points'][1]['positions'], [state['hand'][n] for n in path['joint_names']])
+                    self.assertNotIn('duration_s', path)
+                    self.assertNotIn('hold_s', path)
+                    self.assertFalse({'arm', 'arm_pose', 'arm_start_pose', 'wrist'} & path.keys())
+                    imported = trajectory_task(path)
+                    self.assertEqual(imported['order'], 'hand')
+                    self.assertEqual(imported['arm'], {})
+                    self.assertNotIn('arm_pose', imported)
                     self.assertFalse({'points', 'tasks', 'duration_s', 'hold_s', 'wrist'} & state.keys())
                     self.assertEqual(state['provenance']['calibration_poses_index'], i)
                     self.assertEqual(state['provenance']['poses_sha256'], hashlib.sha256(raw).hexdigest())
@@ -70,17 +77,21 @@ class CalibrationStatesTest(unittest.TestCase):
 
     def test_export_reproduces_states_and_paths_without_adding_sequences_or_resets(self):
         with tempfile.TemporaryDirectory() as folder:
+            old_path = Path(folder)/'assets/hand_trajectories/calibration_20261210/push_lite_3_common_qp.json'
+            old_path.parent.mkdir(parents=True)
+            old_path.write_text('{}')
             manifest = export_states(ROOT/'assets/calibration/20261210/source', folder)
             for tool in manifest['tools'].values():
                 for method in tool['methods'].values():
-                    for filename in [*method['files'], method['trajectory']]:
+                    for filename in [*method['files'], *method['trajectories']]:
                         actual = json.loads((Path(folder)/filename).read_text())
                         expected = json.loads((ROOT/filename).read_text())
                         if 'arm_pose' in actual:
                             self.assert_pose_close(actual.pop('arm_pose'), expected.pop('arm_pose'))
                         self.assertEqual(actual, expected)
+            self.assertFalse(old_path.exists())
             self.assertFalse((Path(folder)/'sequences').exists())
-            self.assertEqual(len(list((Path(folder)/'assets/hand_trajectories').rglob('*.json'))), 6)
+            self.assertEqual(len(list((Path(folder)/'assets/hand_trajectories').rglob('*.json'))), 60)
 
     def test_zip_ignores_unrelated_entries_and_bad_source_creates_no_states(self):
         with tempfile.TemporaryDirectory() as folder:

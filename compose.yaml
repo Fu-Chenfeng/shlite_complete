@@ -13,6 +13,10 @@ x-shadow: &shadow
 x-shadow-env: &shadow-env
   DISPLAY: ${DISPLAY:-:0}
   QT_X11_NO_MITSHM: "1"
+  # Keep container GUI apps from autolaunching the desktop D-Bus/accessibility bridge.
+  DBUS_SESSION_BUS_ADDRESS: /dev/null
+  QT_ACCESSIBILITY: "0"
+  NO_AT_BRIDGE: "1"
   LIBGL_ALWAYS_SOFTWARE: ${LIBGL_ALWAYS_SOFTWARE:-1}
   LOCAL_USER_ID: ${HOST_UID:-1000}
   LOCAL_GROUP_ID: ${HOST_GID:-1000}

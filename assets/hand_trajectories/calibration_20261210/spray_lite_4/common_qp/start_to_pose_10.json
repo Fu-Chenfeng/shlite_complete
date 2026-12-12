@@ -1,0 +1,81 @@
+{
+  "version": "hand_trajectory_v1",
+  "unit": "rad",
+  "name": "spray_lite_4_common_qp_start_to_pose_10",
+  "joint_names": [
+    "rh_THJ5",
+    "rh_THJ4",
+    "rh_THJ2",
+    "rh_THJ1",
+    "rh_FFJ4",
+    "rh_FFJ3",
+    "rh_FFJ2",
+    "rh_FFJ1",
+    "rh_MFJ4",
+    "rh_MFJ3",
+    "rh_MFJ2",
+    "rh_MFJ1",
+    "rh_RFJ4",
+    "rh_RFJ3",
+    "rh_RFJ2",
+    "rh_RFJ1"
+  ],
+  "points": [
+    {
+      "positions": [
+        0.17356759760236218,
+        1.0865012276678536,
+        0.5258672983697069,
+        0.7386461490695679,
+        0.001749363065257211,
+        0.7677362658246342,
+        0.9637434603975882,
+        0.9637434603975882,
+        -0.023815402977632745,
+        0.772811278654143,
+        0.9897491520434779,
+        0.9897491520434779,
+        0.009047641385116854,
+        1.1183432733001681,
+        1.0782926585279833,
+        1.0782926585279833
+      ]
+    },
+    {
+      "positions": [
+        0.2507490416497328,
+        1.1509483409638672,
+        0.15889627890843372,
+        0.5518274383471534,
+        -0.12186867324605088,
+        1.3496059512426364,
+        0.2491012630122535,
+        0.2491012630122535,
+        0.32525058649480343,
+        0.73871064127668,
+        1.144250290363301,
+        1.144250290363301,
+        -0.22138674334614794,
+        0.690515814540672,
+        0.2928926348686218,
+        0.2928926348686218
+      ]
+    }
+  ],
+  "source": {
+    "tool": "spray_lite_4",
+    "method": "common_qp",
+    "start_file": "assets/states/real_robot_ff/spray_lite_4_common_qp_start.csv",
+    "start_sha256": "ad9eeb60eea1891bb63b501a24eaedc38803ee53d772207a3d93b377c31326f1",
+    "state_file": "assets/states/calibration_20261210/spray_lite_4/common_qp/pose_10.json",
+    "poses_file": "data/spray_lite_4/ff_ros_poses_zero_margin_reference_j2_20261210T034609303Z_603854c.json",
+    "poses_sha256": "8bf6c8b073fa9c1154e8b2ddd794d3a83908972fcf81f0201e5b7edb88f7adcc",
+    "calibration_poses_index": 9,
+    "coupled_distal": {
+      "rh_FFJ2": "rh_FFJ1",
+      "rh_MFJ2": "rh_MFJ1",
+      "rh_RFJ2": "rh_RFJ1"
+    },
+    "timing": "untimed"
+  }
+}

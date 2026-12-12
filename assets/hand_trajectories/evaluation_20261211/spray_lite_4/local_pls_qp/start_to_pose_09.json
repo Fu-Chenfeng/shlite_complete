@@ -1,0 +1,82 @@
+{
+  "version": "hand_trajectory_v1",
+  "unit": "rad",
+  "name": "spray_lite_4_local_pls_qp_evaluation_start_to_pose_09",
+  "joint_names": [
+    "rh_THJ5",
+    "rh_THJ4",
+    "rh_THJ2",
+    "rh_THJ1",
+    "rh_FFJ4",
+    "rh_FFJ3",
+    "rh_FFJ2",
+    "rh_FFJ1",
+    "rh_MFJ4",
+    "rh_MFJ3",
+    "rh_MFJ2",
+    "rh_MFJ1",
+    "rh_RFJ4",
+    "rh_RFJ3",
+    "rh_RFJ2",
+    "rh_RFJ1"
+  ],
+  "points": [
+    {
+      "positions": [
+        0.17356759760236212,
+        1.0865012276678532,
+        0.5258672983697065,
+        0.7386461490695672,
+        0.001749363065257219,
+        0.7677362658246346,
+        0.9637434603975884,
+        0.9637434603975884,
+        -0.023815402977632766,
+        0.7728112786541436,
+        0.9897491520434782,
+        0.9897491520434782,
+        0.009047641385116855,
+        1.1183432733001684,
+        1.0782926585279842,
+        1.0782926585279842
+      ]
+    },
+    {
+      "positions": [
+        0.3245709350172487,
+        1.221728869221681,
+        -0.1722646951675415,
+        0.47139184365487685,
+        0.24959333091535568,
+        1.3317601019131484,
+        0.39651443392835933,
+        0.39651443392835933,
+        0.24847695281745533,
+        1.0836460945040327,
+        0.5006461209101776,
+        0.5006461209101776,
+        0.049392389094795035,
+        1.202199629097063,
+        0.7438319113972798,
+        0.7438319113972798
+      ]
+    }
+  ],
+  "source": {
+    "tool": "spray_lite_4",
+    "method": "local_pls_qp",
+    "poses_file": "assets/evaluation/20261211/source/spray_lite_4_ff_ros_poses_zero_margin_reference_j2_evaluation_20261211T070340703Z_92efffc9.json",
+    "poses_sha256": "2e28c82021d3b734c1d555d0b39052db2c2121bf0cf8c6be43e343bb68ee0db4",
+    "coupled_distal": {
+      "rh_FFJ2": "rh_FFJ1",
+      "rh_MFJ2": "rh_MFJ1",
+      "rh_RFJ2": "rh_RFJ1"
+    },
+    "arm_pose_file": "assets/states/calibration_20261210/spray_lite_4/local_pls_qp/pose_01.json",
+    "start_field": "initial_pose",
+    "start_file": "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/start.json",
+    "state_file": "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/pose_09.json",
+    "evaluation_poses_index": 8,
+    "timing": "untimed"
+  }
+}

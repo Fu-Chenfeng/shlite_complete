@@ -1,0 +1,60 @@
+[
+  {
+    "name": "scissors_local_calibration",
+    "tool": "scissors_lite_4",
+    "method": "local_pls_qp",
+    "pose_file": "ff_poses/scissors_lite_4/ff_ros_poses_zero_margin_reference_j2_20261210T034609303Z_603854c.json"
+  },
+  {
+    "name": "scissors_common_calibration",
+    "tool": "scissors_lite_4",
+    "method": "common_qp",
+    "pose_file": "ff_poses/scissors_lite_4/ff_ros_poses_zero_margin_reference_j2_20261210T034609303Z_603854c.json"
+  },
+  {
+    "name": "push_local_calibration",
+    "tool": "push_lite_3",
+    "method": "local_pls_qp",
+    "pose_file": "ff_poses/push_lite_3/ff_ros_poses_zero_margin_reference_j2_20261210T034609303Z_603854c.json"
+  },
+  {
+    "name": "push_common_calibration",
+    "tool": "push_lite_3",
+    "method": "common_qp",
+    "pose_file": "ff_poses/push_lite_3/ff_ros_poses_zero_margin_reference_j2_20261210T034609303Z_603854c.json"
+  },
+  {
+    "name": "spray_local_calibration",
+    "tool": "spray_lite_4",
+    "method": "local_pls_qp",
+    "pose_file": "ff_poses/spray_lite_4/ff_ros_poses_zero_margin_reference_j2_20261210T034609303Z_603854c.json"
+  },
+  {
+    "name": "spray_common_calibration",
+    "tool": "spray_lite_4",
+    "method": "common_qp",
+    "pose_file": "ff_poses/spray_lite_4/ff_ros_poses_zero_margin_reference_j2_20261210T034609303Z_603854c.json"
+  },
+  {
+    "name": "push_local_evaluation",
+    "tool": "push_lite_3",
+    "method": "local_pls_qp",
+    "default_phase": "evaluation",
+    "pose_file": "ff_poses/push_lite_3/push_lite_3_ff_ros_poses_zero_margin_reference_j2_evaluation_20261211T072010916Z_a53e3bc0.json"
+  },
+  {
+    "name": "scissors_local_evaluation",
+    "tool": "scissors_lite_4",
+    "method": "local_pls_qp",
+    "default_phase": "evaluation",
+    "evaluation_order": "rho_ascending",
+    "pose_file": "ff_poses/scissors_lite_4/scissors_lite_4_ff_ros_poses_zero_margin_reference_j2_evaluation_20261211T073152088Z_12cf738a.json"
+  },
+  {
+    "name": "spray_local_evaluation",
+    "tool": "spray_lite_4",
+    "method": "local_pls_qp",
+    "default_phase": "evaluation",
+    "pose_file": "ff_poses/spray_lite_4/spray_lite_4_ff_ros_poses_zero_margin_reference_j2_evaluation_20261211T070340703Z_92efffc9.json"
+  }
+]

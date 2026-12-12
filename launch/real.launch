@@ -3,6 +3,8 @@
   <arg name="hand_version" default="G1M5"/>
   <arg name="fingers" default="th,ff,mf,rf"/>
   <arg name="gui" default="true"/>
+  <arg name="arm_execution_duration_scaling" default="3.0"/>
+  <param name="/shlite/arm_execution_duration_scaling" value="$(arg arm_execution_duration_scaling)" type="double"/>
   <arg name="initial_z" default="0.012"/>
   <arg name="initial_y" default="0.0"/>
   <arg name="robot_config" default="$(find sr_multi_moveit_config)/config/robot_configs/right_sh_ur5.yaml"/>
@@ -41,4 +43,8 @@
     <arg name="gui" value="$(arg gui)"/>
     <arg name="scene" value="false"/>
   </include>
+  <!-- Override the vendor list after its include. Controller-specific timeout
+       overrides are read at move_group startup and leave hand timing unchanged. -->
+  <rosparam command="load" file="/project/config/real_moveit_controllers.yaml"
+            ns="/move_group" subst_value="true"/>
 </launch>

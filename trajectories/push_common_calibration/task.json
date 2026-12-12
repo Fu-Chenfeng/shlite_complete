@@ -52,12 +52,57 @@
       "order": "arm_hand",
       "arm_goal_mode": "pose",
       "arm": {
-        "ra_shoulder_pan_joint": -1.239185574724467,
-        "ra_shoulder_lift_joint": -1.1495256493702484,
-        "ra_elbow_joint": 2.0714575245448326,
-        "ra_wrist_1_joint": -0.9219413824451715,
-        "ra_wrist_2_joint": -0.3665078080866587,
-        "ra_wrist_3_joint": 4.712395978737712
+        "ra_shoulder_pan_joint": -1.2391829092827482,
+        "ra_shoulder_lift_joint": -1.2116994388360605,
+        "ra_elbow_joint": 2.0528894049241972,
+        "ra_wrist_1_joint": -0.8412001109799379,
+        "ra_wrist_2_joint": -0.3665063827361804,
+        "ra_wrist_3_joint": 4.712382405550244
+      },
+      "hand": {
+        "rh_THJ5": -0.008893843770528471,
+        "rh_THJ4": 0.0999063049520601,
+        "rh_THJ2": -0.05808705360470899,
+        "rh_THJ1": -0.006304541676015106,
+        "rh_FFJ4": -0.11561464040100007,
+        "rh_FFJ3": 0.12841031800989974,
+        "rh_FFJ2": 0.03531771606734074,
+        "rh_FFJ1": 2.256490811342917e-06,
+        "rh_MFJ4": -0.11563606816252865,
+        "rh_MFJ3": 0.12894851096690385,
+        "rh_MFJ2": 0.035175826319630024,
+        "rh_MFJ1": 0.0,
+        "rh_RFJ4": 0.11559990524585995,
+        "rh_RFJ3": 0.12929629981399424,
+        "rh_RFJ2": 0.03508389860096102,
+        "rh_RFJ1": 0.0
+      },
+      "arm_pose": {
+        "frame": "world",
+        "link": "ra_flange",
+        "position": [
+          0.3,
+          -0.3,
+          0.112
+        ],
+        "rpy": [
+          -1.5707963267948966,
+          0.0,
+          0.6981317007977318
+        ]
+      }
+    },
+    {
+      "name": "push_lite_3_common_qp_pose_01",
+      "order": "hand",
+      "arm_goal_mode": "pose",
+      "arm": {
+        "ra_shoulder_pan_joint": -0.8730000342405866,
+        "ra_shoulder_lift_joint": -2.0939998746564306,
+        "ra_elbow_joint": 2.0940000430957433,
+        "ra_wrist_1_joint": -0.8729998803246515,
+        "ra_wrist_2_joint": -0.6110012425894813,
+        "ra_wrist_3_joint": 3.1411855080224633
       },
       "hand": {
         "rh_THJ5": -0.7446031559682134,
@@ -1251,7 +1296,7 @@
       ]
     },
     {
-      "name": "push_lite_3_common_qp_pose_02",
+      "name": "push_lite_3_common_qp_pose_01",
       "actions": [
         {
           "group": "hand",
@@ -1261,7 +1306,7 @@
       ]
     },
     {
-      "name": "push_lite_3_common_qp_pose_03",
+      "name": "push_lite_3_common_qp_pose_02",
       "actions": [
         {
           "group": "hand",
@@ -1271,7 +1316,7 @@
       ]
     },
     {
-      "name": "push_lite_3_common_qp_pose_04",
+      "name": "push_lite_3_common_qp_pose_03",
       "actions": [
         {
           "group": "hand",
@@ -1281,7 +1326,7 @@
       ]
     },
     {
-      "name": "push_lite_3_common_qp_pose_05",
+      "name": "push_lite_3_common_qp_pose_04",
       "actions": [
         {
           "group": "hand",
@@ -1291,7 +1336,7 @@
       ]
     },
     {
-      "name": "push_lite_3_common_qp_pose_06",
+      "name": "push_lite_3_common_qp_pose_05",
       "actions": [
         {
           "group": "hand",
@@ -1301,7 +1346,7 @@
       ]
     },
     {
-      "name": "push_lite_3_common_qp_pose_07",
+      "name": "push_lite_3_common_qp_pose_06",
       "actions": [
         {
           "group": "hand",
@@ -1311,7 +1356,7 @@
       ]
     },
     {
-      "name": "push_lite_3_common_qp_pose_08",
+      "name": "push_lite_3_common_qp_pose_07",
       "actions": [
         {
           "group": "hand",
@@ -1321,7 +1366,7 @@
       ]
     },
     {
-      "name": "push_lite_3_common_qp_pose_09",
+      "name": "push_lite_3_common_qp_pose_08",
       "actions": [
         {
           "group": "hand",
@@ -1331,7 +1376,7 @@
       ]
     },
     {
-      "name": "push_lite_3_common_qp_pose_10",
+      "name": "push_lite_3_common_qp_pose_09",
       "actions": [
         {
           "group": "hand",
@@ -1341,16 +1386,26 @@
       ]
     },
     {
-      "name": "State 1",
+      "name": "push_lite_3_common_qp_pose_10",
       "actions": [
         {
           "group": "hand",
           "file": "Custom_012_hand.pkl",
           "target": "Custom_012_hand_target_joints.pkl"
+        }
+      ]
+    },
+    {
+      "name": "State 1",
+      "actions": [
+        {
+          "group": "hand",
+          "file": "Custom_013_hand.pkl",
+          "target": "Custom_013_hand_target_joints.pkl"
         },
         {
           "group": "arm",
-          "file": "Custom_012_arm.pkl"
+          "file": "Custom_013_arm.pkl"
         }
       ]
     }

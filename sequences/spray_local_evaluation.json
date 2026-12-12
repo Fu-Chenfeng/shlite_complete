@@ -1,0 +1,1824 @@
+{
+  "version": "custom_v1",
+  "name": "spray_local_evaluation",
+  "tasks": [
+    {
+      "name": "State 1",
+      "order": "arm_hand",
+      "arm_goal_mode": "joints",
+      "arm": {
+        "ra_shoulder_pan_joint": -0.873000034218399,
+        "ra_shoulder_lift_joint": -2.0939998747170727,
+        "ra_elbow_joint": 2.0940000430795465,
+        "ra_wrist_1_joint": -0.872999880277038,
+        "ra_wrist_2_joint": -0.6110012429178213,
+        "ra_wrist_3_joint": 3.1411855085710716
+      },
+      "hand": {
+        "rh_FFJ4": -0.11561464040134428,
+        "rh_FFJ3": 0.1284103180107623,
+        "rh_FFJ2": 0.03531771606743561,
+        "rh_FFJ1": 2.2564906512201333e-06,
+        "rh_MFJ4": -0.11563606816243865,
+        "rh_MFJ3": 0.1289485109663593,
+        "rh_MFJ2": 0.035175826320194226,
+        "rh_MFJ1": 0.0,
+        "rh_RFJ4": 0.11559990524538666,
+        "rh_RFJ3": 0.129296299813614,
+        "rh_RFJ2": 0.03508389860013761,
+        "rh_RFJ1": 0.0,
+        "rh_THJ5": -0.008893843770258592,
+        "rh_THJ4": 0.09990630495118946,
+        "rh_THJ2": -0.05808705360464472,
+        "rh_THJ1": -0.0063045416768208185
+      },
+      "arm_pose": {
+        "frame": "world",
+        "link": "ra_flange",
+        "position": [
+          0.2779872463477687,
+          -0.056729923530193446,
+          0.37230955973536356
+        ],
+        "rpy": [
+          2.3675234831736005,
+          0.45514652097081093,
+          1.1206795011496247
+        ]
+      }
+    },
+    {
+      "name": "spray_ref_start",
+      "order": "arm_hand",
+      "arm_goal_mode": "pose",
+      "arm": {
+        "ra_shoulder_pan_joint": -0.8722481037248442,
+        "ra_shoulder_lift_joint": -2.0931650883794912,
+        "ra_elbow_joint": 2.0932376713554097,
+        "ra_wrist_1_joint": -0.872143080879145,
+        "ra_wrist_2_joint": -0.6109031429341858,
+        "ra_wrist_3_joint": 3.1404836494788118
+      },
+      "hand": {
+        "rh_THJ5": 0.17356759760165813,
+        "rh_THJ4": 1.0865012276687158,
+        "rh_THJ2": 0.5258672983691659,
+        "rh_THJ1": 0.7386461490699641,
+        "rh_FFJ4": 0.0017493630656881852,
+        "rh_FFJ3": 0.767736265824889,
+        "rh_FFJ2": 0.963743460397323,
+        "rh_MFJ4": -0.023815402977254884,
+        "rh_MFJ3": 0.7728112786543001,
+        "rh_MFJ2": 0.9897491520427222,
+        "rh_RFJ4": 0.009047641384853413,
+        "rh_RFJ3": 1.1183432732993792,
+        "rh_RFJ2": 1.0782926585280759,
+        "rh_FFJ1": 0.963743460397323,
+        "rh_MFJ1": 0.9897491520427222,
+        "rh_RFJ1": 1.0782926585280759
+      },
+      "arm_pose": {
+        "frame": "world",
+        "link": "ra_flange",
+        "position": [
+          0.3,
+          -0.3,
+          0.098
+        ],
+        "rpy": [
+          -1.5695030462787796,
+          -0.0040253475641663814,
+          0.6968326507659052
+        ]
+      }
+    },
+    {
+      "type": "loop",
+      "name": "Loop pose1",
+      "repeat": 3,
+      "tasks": [
+        {
+          "name": "spray_ref_start",
+          "order": "hand",
+          "arm_goal_mode": "pose",
+          "arm": {
+            "ra_shoulder_pan_joint": -0.8722481055104603,
+            "ra_shoulder_lift_joint": -2.0931650946935676,
+            "ra_elbow_joint": 2.093237670389068,
+            "ra_wrist_1_joint": -0.8721430859510764,
+            "ra_wrist_2_joint": -0.610903089539792,
+            "ra_wrist_3_joint": 3.1404836115275483
+          },
+          "hand": {
+            "rh_THJ5": 0.17356759760165813,
+            "rh_THJ4": 1.0865012276687158,
+            "rh_THJ2": 0.5258672983691659,
+            "rh_THJ1": 0.7386461490699641,
+            "rh_FFJ4": 0.0017493630656881852,
+            "rh_FFJ3": 0.767736265824889,
+            "rh_FFJ2": 0.963743460397323,
+            "rh_MFJ4": -0.023815402977254884,
+            "rh_MFJ3": 0.7728112786543001,
+            "rh_MFJ2": 0.9897491520427222,
+            "rh_RFJ4": 0.009047641384853413,
+            "rh_RFJ3": 1.1183432732993792,
+            "rh_RFJ2": 1.0782926585280759,
+            "rh_FFJ1": 0.963743460397323,
+            "rh_MFJ1": 0.9897491520427222,
+            "rh_RFJ1": 1.0782926585280759
+          },
+          "arm_pose": {
+            "frame": "world",
+            "link": "ra_flange",
+            "position": [
+              0.3,
+              -0.3,
+              0.098
+            ],
+            "rpy": [
+              -1.5695030462787796,
+              -0.0040253475641663814,
+              0.6968326507659052
+            ]
+          }
+        },
+        {
+          "name": "spray_lite_4_local_pls_qp_evaluation_start_to_pose_01",
+          "order": "hand",
+          "arm_goal_mode": "joints",
+          "arm": {},
+          "hand": {
+            "rh_THJ5": 0.2373639688619456,
+            "rh_THJ4": 1.221409335185053,
+            "rh_THJ2": 0.14296633993190794,
+            "rh_THJ1": 0.7508089010711546,
+            "rh_FFJ4": 0.06697274091298212,
+            "rh_FFJ3": 1.0474806595836066,
+            "rh_FFJ2": 0.6309340887212994,
+            "rh_FFJ1": 0.6309340887212994,
+            "rh_MFJ4": -0.019513518782751437,
+            "rh_MFJ3": 1.0556451884257767,
+            "rh_MFJ2": 0.9147178676340713,
+            "rh_MFJ1": 0.9147178676340713,
+            "rh_RFJ4": -0.06594504605862156,
+            "rh_RFJ3": 1.2357401858807406,
+            "rh_RFJ2": 0.9153477919376372,
+            "rh_RFJ1": 0.9153477919376372
+          },
+          "hand_path": {
+            "version": "hand_trajectory_v1",
+            "unit": "rad",
+            "name": "spray_lite_4_local_pls_qp_evaluation_start_to_pose_01",
+            "joint_names": [
+              "rh_THJ5",
+              "rh_THJ4",
+              "rh_THJ2",
+              "rh_THJ1",
+              "rh_FFJ4",
+              "rh_FFJ3",
+              "rh_FFJ2",
+              "rh_FFJ1",
+              "rh_MFJ4",
+              "rh_MFJ3",
+              "rh_MFJ2",
+              "rh_MFJ1",
+              "rh_RFJ4",
+              "rh_RFJ3",
+              "rh_RFJ2",
+              "rh_RFJ1"
+            ],
+            "points": [
+              {
+                "positions": [
+                  0.17356759760236212,
+                  1.0865012276678532,
+                  0.5258672983697065,
+                  0.7386461490695672,
+                  0.001749363065257219,
+                  0.7677362658246346,
+                  0.9637434603975884,
+                  0.9637434603975884,
+                  -0.023815402977632766,
+                  0.7728112786541436,
+                  0.9897491520434782,
+                  0.9897491520434782,
+                  0.009047641385116855,
+                  1.1183432733001684,
+                  1.0782926585279842,
+                  1.0782926585279842
+                ]
+              },
+              {
+                "positions": [
+                  0.2373639688619456,
+                  1.221409335185053,
+                  0.14296633993190794,
+                  0.7508089010711546,
+                  0.06697274091298212,
+                  1.0474806595836066,
+                  0.6309340887212994,
+                  0.6309340887212994,
+                  -0.019513518782751437,
+                  1.0556451884257767,
+                  0.9147178676340713,
+                  0.9147178676340713,
+                  -0.06594504605862156,
+                  1.2357401858807406,
+                  0.9153477919376372,
+                  0.9153477919376372
+                ]
+              }
+            ],
+            "source": {
+              "tool": "spray_lite_4",
+              "method": "local_pls_qp",
+              "poses_file": "assets/evaluation/20261211/source/spray_lite_4_ff_ros_poses_zero_margin_reference_j2_evaluation_20261211T070340703Z_92efffc9.json",
+              "poses_sha256": "2e28c82021d3b734c1d555d0b39052db2c2121bf0cf8c6be43e343bb68ee0db4",
+              "coupled_distal": {
+                "rh_FFJ2": "rh_FFJ1",
+                "rh_MFJ2": "rh_MFJ1",
+                "rh_RFJ2": "rh_RFJ1"
+              },
+              "arm_pose_file": "assets/states/calibration_20261210/spray_lite_4/local_pls_qp/pose_01.json",
+              "start_field": "initial_pose",
+              "start_file": "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/start.json",
+              "state_file": "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/pose_01.json",
+              "evaluation_poses_index": 0,
+              "timing": "untimed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "loop",
+      "name": "Loop pose2",
+      "repeat": 3,
+      "tasks": [
+        {
+          "name": "spray_ref_start",
+          "order": "hand",
+          "arm_goal_mode": "pose",
+          "arm": {
+            "ra_shoulder_pan_joint": -0.8722481055104603,
+            "ra_shoulder_lift_joint": -2.0931650946935676,
+            "ra_elbow_joint": 2.093237670389068,
+            "ra_wrist_1_joint": -0.8721430859510764,
+            "ra_wrist_2_joint": -0.610903089539792,
+            "ra_wrist_3_joint": 3.1404836115275483
+          },
+          "hand": {
+            "rh_THJ5": 0.17356759760165813,
+            "rh_THJ4": 1.0865012276687158,
+            "rh_THJ2": 0.5258672983691659,
+            "rh_THJ1": 0.7386461490699641,
+            "rh_FFJ4": 0.0017493630656881852,
+            "rh_FFJ3": 0.767736265824889,
+            "rh_FFJ2": 0.963743460397323,
+            "rh_MFJ4": -0.023815402977254884,
+            "rh_MFJ3": 0.7728112786543001,
+            "rh_MFJ2": 0.9897491520427222,
+            "rh_RFJ4": 0.009047641384853413,
+            "rh_RFJ3": 1.1183432732993792,
+            "rh_RFJ2": 1.0782926585280759,
+            "rh_FFJ1": 0.963743460397323,
+            "rh_MFJ1": 0.9897491520427222,
+            "rh_RFJ1": 1.0782926585280759
+          },
+          "arm_pose": {
+            "frame": "world",
+            "link": "ra_flange",
+            "position": [
+              0.3,
+              -0.3,
+              0.098
+            ],
+            "rpy": [
+              -1.5695030462787796,
+              -0.0040253475641663814,
+              0.6968326507659052
+            ]
+          }
+        },
+        {
+          "name": "spray_lite_4_local_pls_qp_evaluation_start_to_pose_02",
+          "order": "hand",
+          "arm_goal_mode": "joints",
+          "arm": {},
+          "hand": {
+            "rh_THJ5": 0.2456310886086114,
+            "rh_THJ4": 1.2217286878138316,
+            "rh_THJ2": 0.10940745043238584,
+            "rh_THJ1": 0.7208083764393404,
+            "rh_FFJ4": 0.0883831363447693,
+            "rh_FFJ3": 1.0749705682563617,
+            "rh_FFJ2": 0.6094135650455381,
+            "rh_FFJ1": 0.6094135650455381,
+            "rh_MFJ4": 0.009629854891718569,
+            "rh_MFJ3": 1.0585416225621196,
+            "rh_MFJ2": 0.8704928835421484,
+            "rh_MFJ1": 0.8704928835421484,
+            "rh_RFJ4": -0.05197289131680468,
+            "rh_RFJ3": 1.23168538379423,
+            "rh_RFJ2": 0.8971808430910947,
+            "rh_RFJ1": 0.8971808430910947
+          },
+          "hand_path": {
+            "version": "hand_trajectory_v1",
+            "unit": "rad",
+            "name": "spray_lite_4_local_pls_qp_evaluation_start_to_pose_02",
+            "joint_names": [
+              "rh_THJ5",
+              "rh_THJ4",
+              "rh_THJ2",
+              "rh_THJ1",
+              "rh_FFJ4",
+              "rh_FFJ3",
+              "rh_FFJ2",
+              "rh_FFJ1",
+              "rh_MFJ4",
+              "rh_MFJ3",
+              "rh_MFJ2",
+              "rh_MFJ1",
+              "rh_RFJ4",
+              "rh_RFJ3",
+              "rh_RFJ2",
+              "rh_RFJ1"
+            ],
+            "points": [
+              {
+                "positions": [
+                  0.17356759760236212,
+                  1.0865012276678532,
+                  0.5258672983697065,
+                  0.7386461490695672,
+                  0.001749363065257219,
+                  0.7677362658246346,
+                  0.9637434603975884,
+                  0.9637434603975884,
+                  -0.023815402977632766,
+                  0.7728112786541436,
+                  0.9897491520434782,
+                  0.9897491520434782,
+                  0.009047641385116855,
+                  1.1183432733001684,
+                  1.0782926585279842,
+                  1.0782926585279842
+                ]
+              },
+              {
+                "positions": [
+                  0.2456310886086114,
+                  1.2217286878138316,
+                  0.10940745043238584,
+                  0.7208083764393404,
+                  0.0883831363447693,
+                  1.0749705682563617,
+                  0.6094135650455381,
+                  0.6094135650455381,
+                  0.009629854891718569,
+                  1.0585416225621196,
+                  0.8704928835421484,
+                  0.8704928835421484,
+                  -0.05197289131680468,
+                  1.23168538379423,
+                  0.8971808430910947,
+                  0.8971808430910947
+                ]
+              }
+            ],
+            "source": {
+              "tool": "spray_lite_4",
+              "method": "local_pls_qp",
+              "poses_file": "assets/evaluation/20261211/source/spray_lite_4_ff_ros_poses_zero_margin_reference_j2_evaluation_20261211T070340703Z_92efffc9.json",
+              "poses_sha256": "2e28c82021d3b734c1d555d0b39052db2c2121bf0cf8c6be43e343bb68ee0db4",
+              "coupled_distal": {
+                "rh_FFJ2": "rh_FFJ1",
+                "rh_MFJ2": "rh_MFJ1",
+                "rh_RFJ2": "rh_RFJ1"
+              },
+              "arm_pose_file": "assets/states/calibration_20261210/spray_lite_4/local_pls_qp/pose_01.json",
+              "start_field": "initial_pose",
+              "start_file": "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/start.json",
+              "state_file": "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/pose_02.json",
+              "evaluation_poses_index": 1,
+              "timing": "untimed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "loop",
+      "name": "Loop pose3",
+      "repeat": 3,
+      "tasks": [
+        {
+          "name": "spray_ref_start",
+          "order": "hand",
+          "arm_goal_mode": "pose",
+          "arm": {
+            "ra_shoulder_pan_joint": -0.8722481055104603,
+            "ra_shoulder_lift_joint": -2.0931650946935676,
+            "ra_elbow_joint": 2.093237670389068,
+            "ra_wrist_1_joint": -0.8721430859510764,
+            "ra_wrist_2_joint": -0.610903089539792,
+            "ra_wrist_3_joint": 3.1404836115275483
+          },
+          "hand": {
+            "rh_THJ5": 0.17356759760165813,
+            "rh_THJ4": 1.0865012276687158,
+            "rh_THJ2": 0.5258672983691659,
+            "rh_THJ1": 0.7386461490699641,
+            "rh_FFJ4": 0.0017493630656881852,
+            "rh_FFJ3": 0.767736265824889,
+            "rh_FFJ2": 0.963743460397323,
+            "rh_MFJ4": -0.023815402977254884,
+            "rh_MFJ3": 0.7728112786543001,
+            "rh_MFJ2": 0.9897491520427222,
+            "rh_RFJ4": 0.009047641384853413,
+            "rh_RFJ3": 1.1183432732993792,
+            "rh_RFJ2": 1.0782926585280759,
+            "rh_FFJ1": 0.963743460397323,
+            "rh_MFJ1": 0.9897491520427222,
+            "rh_RFJ1": 1.0782926585280759
+          },
+          "arm_pose": {
+            "frame": "world",
+            "link": "ra_flange",
+            "position": [
+              0.3,
+              -0.3,
+              0.098
+            ],
+            "rpy": [
+              -1.5695030462787796,
+              -0.0040253475641663814,
+              0.6968326507659052
+            ]
+          }
+        },
+        {
+          "name": "spray_lite_4_local_pls_qp_evaluation_start_to_pose_03",
+          "order": "hand",
+          "arm_goal_mode": "joints",
+          "arm": {},
+          "hand": {
+            "rh_THJ5": 0.2540695901929955,
+            "rh_THJ4": 1.2217285128509077,
+            "rh_THJ2": 0.07469312449397002,
+            "rh_THJ1": 0.6907042702379989,
+            "rh_FFJ4": 0.109018827785267,
+            "rh_FFJ3": 1.1015367996237129,
+            "rh_FFJ2": 0.5881969018709883,
+            "rh_FFJ1": 0.5881969018709883,
+            "rh_MFJ4": 0.038845787660611544,
+            "rh_MFJ3": 1.060753370699348,
+            "rh_MFJ2": 0.8260378880084014,
+            "rh_MFJ1": 0.8260378880084014,
+            "rh_RFJ4": -0.037905327110677144,
+            "rh_RFJ3": 1.2269499183196448,
+            "rh_RFJ2": 0.8797536462567838,
+            "rh_RFJ1": 0.8797536462567838
+          },
+          "hand_path": {
+            "version": "hand_trajectory_v1",
+            "unit": "rad",
+            "name": "spray_lite_4_local_pls_qp_evaluation_start_to_pose_03",
+            "joint_names": [
+              "rh_THJ5",
+              "rh_THJ4",
+              "rh_THJ2",
+              "rh_THJ1",
+              "rh_FFJ4",
+              "rh_FFJ3",
+              "rh_FFJ2",
+              "rh_FFJ1",
+              "rh_MFJ4",
+              "rh_MFJ3",
+              "rh_MFJ2",
+              "rh_MFJ1",
+              "rh_RFJ4",
+              "rh_RFJ3",
+              "rh_RFJ2",
+              "rh_RFJ1"
+            ],
+            "points": [
+              {
+                "positions": [
+                  0.17356759760236212,
+                  1.0865012276678532,
+                  0.5258672983697065,
+                  0.7386461490695672,
+                  0.001749363065257219,
+                  0.7677362658246346,
+                  0.9637434603975884,
+                  0.9637434603975884,
+                  -0.023815402977632766,
+                  0.7728112786541436,
+                  0.9897491520434782,
+                  0.9897491520434782,
+                  0.009047641385116855,
+                  1.1183432733001684,
+                  1.0782926585279842,
+                  1.0782926585279842
+                ]
+              },
+              {
+                "positions": [
+                  0.2540695901929955,
+                  1.2217285128509077,
+                  0.07469312449397002,
+                  0.6907042702379989,
+                  0.109018827785267,
+                  1.1015367996237129,
+                  0.5881969018709883,
+                  0.5881969018709883,
+                  0.038845787660611544,
+                  1.060753370699348,
+                  0.8260378880084014,
+                  0.8260378880084014,
+                  -0.037905327110677144,
+                  1.2269499183196448,
+                  0.8797536462567838,
+                  0.8797536462567838
+                ]
+              }
+            ],
+            "source": {
+              "tool": "spray_lite_4",
+              "method": "local_pls_qp",
+              "poses_file": "assets/evaluation/20261211/source/spray_lite_4_ff_ros_poses_zero_margin_reference_j2_evaluation_20261211T070340703Z_92efffc9.json",
+              "poses_sha256": "2e28c82021d3b734c1d555d0b39052db2c2121bf0cf8c6be43e343bb68ee0db4",
+              "coupled_distal": {
+                "rh_FFJ2": "rh_FFJ1",
+                "rh_MFJ2": "rh_MFJ1",
+                "rh_RFJ2": "rh_RFJ1"
+              },
+              "arm_pose_file": "assets/states/calibration_20261210/spray_lite_4/local_pls_qp/pose_01.json",
+              "start_field": "initial_pose",
+              "start_file": "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/start.json",
+              "state_file": "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/pose_03.json",
+              "evaluation_poses_index": 2,
+              "timing": "untimed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "loop",
+      "name": "Loop pose4",
+      "repeat": 3,
+      "tasks": [
+        {
+          "name": "spray_ref_start",
+          "order": "hand",
+          "arm_goal_mode": "pose",
+          "arm": {
+            "ra_shoulder_pan_joint": -0.8722481055104603,
+            "ra_shoulder_lift_joint": -2.0931650946935676,
+            "ra_elbow_joint": 2.093237670389068,
+            "ra_wrist_1_joint": -0.8721430859510764,
+            "ra_wrist_2_joint": -0.610903089539792,
+            "ra_wrist_3_joint": 3.1404836115275483
+          },
+          "hand": {
+            "rh_THJ5": 0.17356759760165813,
+            "rh_THJ4": 1.0865012276687158,
+            "rh_THJ2": 0.5258672983691659,
+            "rh_THJ1": 0.7386461490699641,
+            "rh_FFJ4": 0.0017493630656881852,
+            "rh_FFJ3": 0.767736265824889,
+            "rh_FFJ2": 0.963743460397323,
+            "rh_MFJ4": -0.023815402977254884,
+            "rh_MFJ3": 0.7728112786543001,
+            "rh_MFJ2": 0.9897491520427222,
+            "rh_RFJ4": 0.009047641384853413,
+            "rh_RFJ3": 1.1183432732993792,
+            "rh_RFJ2": 1.0782926585280759,
+            "rh_FFJ1": 0.963743460397323,
+            "rh_MFJ1": 0.9897491520427222,
+            "rh_RFJ1": 1.0782926585280759
+          },
+          "arm_pose": {
+            "frame": "world",
+            "link": "ra_flange",
+            "position": [
+              0.3,
+              -0.3,
+              0.098
+            ],
+            "rpy": [
+              -1.5695030462787796,
+              -0.0040253475641663814,
+              0.6968326507659052
+            ]
+          }
+        },
+        {
+          "name": "spray_lite_4_local_pls_qp_evaluation_start_to_pose_04",
+          "order": "hand",
+          "arm_goal_mode": "joints",
+          "arm": {},
+          "hand": {
+            "rh_THJ5": 0.26583322421540917,
+            "rh_THJ4": 1.2217285898698045,
+            "rh_THJ2": 0.026299445193846253,
+            "rh_THJ1": 0.6487347470257514,
+            "rh_FFJ4": 0.1377880518024989,
+            "rh_FFJ3": 1.138573165578562,
+            "rh_FFJ2": 0.5586185693614524,
+            "rh_FFJ1": 0.5586185693614524,
+            "rh_MFJ4": 0.07957556476987461,
+            "rh_MFJ3": 1.0638382706595289,
+            "rh_MFJ2": 0.7640632725689033,
+            "rh_MFJ1": 0.7640632725689033,
+            "rh_RFJ4": -0.01829342730362,
+            "rh_RFJ3": 1.220348728148668,
+            "rh_RFJ2": 0.8554581547886867,
+            "rh_RFJ1": 0.8554581547886867
+          },
+          "hand_path": {
+            "version": "hand_trajectory_v1",
+            "unit": "rad",
+            "name": "spray_lite_4_local_pls_qp_evaluation_start_to_pose_04",
+            "joint_names": [
+              "rh_THJ5",
+              "rh_THJ4",
+              "rh_THJ2",
+              "rh_THJ1",
+              "rh_FFJ4",
+              "rh_FFJ3",
+              "rh_FFJ2",
+              "rh_FFJ1",
+              "rh_MFJ4",
+              "rh_MFJ3",
+              "rh_MFJ2",
+              "rh_MFJ1",
+              "rh_RFJ4",
+              "rh_RFJ3",
+              "rh_RFJ2",
+              "rh_RFJ1"
+            ],
+            "points": [
+              {
+                "positions": [
+                  0.17356759760236212,
+                  1.0865012276678532,
+                  0.5258672983697065,
+                  0.7386461490695672,
+                  0.001749363065257219,
+                  0.7677362658246346,
+                  0.9637434603975884,
+                  0.9637434603975884,
+                  -0.023815402977632766,
+                  0.7728112786541436,
+                  0.9897491520434782,
+                  0.9897491520434782,
+                  0.009047641385116855,
+                  1.1183432733001684,
+                  1.0782926585279842,
+                  1.0782926585279842
+                ]
+              },
+              {
+                "positions": [
+                  0.26583322421540917,
+                  1.2217285898698045,
+                  0.026299445193846253,
+                  0.6487347470257514,
+                  0.1377880518024989,
+                  1.138573165578562,
+                  0.5586185693614524,
+                  0.5586185693614524,
+                  0.07957556476987461,
+                  1.0638382706595289,
+                  0.7640632725689033,
+                  0.7640632725689033,
+                  -0.01829342730362,
+                  1.220348728148668,
+                  0.8554581547886867,
+                  0.8554581547886867
+                ]
+              }
+            ],
+            "source": {
+              "tool": "spray_lite_4",
+              "method": "local_pls_qp",
+              "poses_file": "assets/evaluation/20261211/source/spray_lite_4_ff_ros_poses_zero_margin_reference_j2_evaluation_20261211T070340703Z_92efffc9.json",
+              "poses_sha256": "2e28c82021d3b734c1d555d0b39052db2c2121bf0cf8c6be43e343bb68ee0db4",
+              "coupled_distal": {
+                "rh_FFJ2": "rh_FFJ1",
+                "rh_MFJ2": "rh_MFJ1",
+                "rh_RFJ2": "rh_RFJ1"
+              },
+              "arm_pose_file": "assets/states/calibration_20261210/spray_lite_4/local_pls_qp/pose_01.json",
+              "start_field": "initial_pose",
+              "start_file": "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/start.json",
+              "state_file": "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/pose_04.json",
+              "evaluation_poses_index": 3,
+              "timing": "untimed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "loop",
+      "name": "Loop pose5",
+      "repeat": 3,
+      "tasks": [
+        {
+          "name": "spray_ref_start",
+          "order": "hand",
+          "arm_goal_mode": "pose",
+          "arm": {
+            "ra_shoulder_pan_joint": -0.8722481055104603,
+            "ra_shoulder_lift_joint": -2.0931650946935676,
+            "ra_elbow_joint": 2.093237670389068,
+            "ra_wrist_1_joint": -0.8721430859510764,
+            "ra_wrist_2_joint": -0.610903089539792,
+            "ra_wrist_3_joint": 3.1404836115275483
+          },
+          "hand": {
+            "rh_THJ5": 0.17356759760165813,
+            "rh_THJ4": 1.0865012276687158,
+            "rh_THJ2": 0.5258672983691659,
+            "rh_THJ1": 0.7386461490699641,
+            "rh_FFJ4": 0.0017493630656881852,
+            "rh_FFJ3": 0.767736265824889,
+            "rh_FFJ2": 0.963743460397323,
+            "rh_MFJ4": -0.023815402977254884,
+            "rh_MFJ3": 0.7728112786543001,
+            "rh_MFJ2": 0.9897491520427222,
+            "rh_RFJ4": 0.009047641384853413,
+            "rh_RFJ3": 1.1183432732993792,
+            "rh_RFJ2": 1.0782926585280759,
+            "rh_FFJ1": 0.963743460397323,
+            "rh_MFJ1": 0.9897491520427222,
+            "rh_RFJ1": 1.0782926585280759
+          },
+          "arm_pose": {
+            "frame": "world",
+            "link": "ra_flange",
+            "position": [
+              0.3,
+              -0.3,
+              0.098
+            ],
+            "rpy": [
+              -1.5695030462787796,
+              -0.0040253475641663814,
+              0.6968326507659052
+            ]
+          }
+        },
+        {
+          "name": "spray_lite_4_local_pls_qp_evaluation_start_to_pose_05",
+          "order": "hand",
+          "arm_goal_mode": "joints",
+          "arm": {},
+          "hand": {
+            "rh_THJ5": 0.2860606935226568,
+            "rh_THJ4": 1.2217297461949914,
+            "rh_THJ2": -0.05691329804077892,
+            "rh_THJ1": 0.5765621558687576,
+            "rh_FFJ4": 0.1872620314507818,
+            "rh_FFJ3": 1.202262402450625,
+            "rh_FFJ2": 0.5077552464138038,
+            "rh_FFJ1": 0.5077552464138038,
+            "rh_MFJ4": 0.1496134548193544,
+            "rh_MFJ3": 1.0691467563380128,
+            "rh_MFJ2": 0.6574931683236821,
+            "rh_MFJ1": 0.6574931683236821,
+            "rh_RFJ4": 0.015431280625091765,
+            "rh_RFJ3": 1.2089993414191194,
+            "rh_RFJ2": 0.813678549335847,
+            "rh_RFJ1": 0.813678549335847
+          },
+          "hand_path": {
+            "version": "hand_trajectory_v1",
+            "unit": "rad",
+            "name": "spray_lite_4_local_pls_qp_evaluation_start_to_pose_05",
+            "joint_names": [
+              "rh_THJ5",
+              "rh_THJ4",
+              "rh_THJ2",
+              "rh_THJ1",
+              "rh_FFJ4",
+              "rh_FFJ3",
+              "rh_FFJ2",
+              "rh_FFJ1",
+              "rh_MFJ4",
+              "rh_MFJ3",
+              "rh_MFJ2",
+              "rh_MFJ1",
+              "rh_RFJ4",
+              "rh_RFJ3",
+              "rh_RFJ2",
+              "rh_RFJ1"
+            ],
+            "points": [
+              {
+                "positions": [
+                  0.17356759760236212,
+                  1.0865012276678532,
+                  0.5258672983697065,
+                  0.7386461490695672,
+                  0.001749363065257219,
+                  0.7677362658246346,
+                  0.9637434603975884,
+                  0.9637434603975884,
+                  -0.023815402977632766,
+                  0.7728112786541436,
+                  0.9897491520434782,
+                  0.9897491520434782,
+                  0.009047641385116855,
+                  1.1183432733001684,
+                  1.0782926585279842,
+                  1.0782926585279842
+                ]
+              },
+              {
+                "positions": [
+                  0.2860606935226568,
+                  1.2217297461949914,
+                  -0.05691329804077892,
+                  0.5765621558687576,
+                  0.1872620314507818,
+                  1.202262402450625,
+                  0.5077552464138038,
+                  0.5077552464138038,
+                  0.1496134548193544,
+                  1.0691467563380128,
+                  0.6574931683236821,
+                  0.6574931683236821,
+                  0.015431280625091765,
+                  1.2089993414191194,
+                  0.813678549335847,
+                  0.813678549335847
+                ]
+              }
+            ],
+            "source": {
+              "tool": "spray_lite_4",
+              "method": "local_pls_qp",
+              "poses_file": "assets/evaluation/20261211/source/spray_lite_4_ff_ros_poses_zero_margin_reference_j2_evaluation_20261211T070340703Z_92efffc9.json",
+              "poses_sha256": "2e28c82021d3b734c1d555d0b39052db2c2121bf0cf8c6be43e343bb68ee0db4",
+              "coupled_distal": {
+                "rh_FFJ2": "rh_FFJ1",
+                "rh_MFJ2": "rh_MFJ1",
+                "rh_RFJ2": "rh_RFJ1"
+              },
+              "arm_pose_file": "assets/states/calibration_20261210/spray_lite_4/local_pls_qp/pose_01.json",
+              "start_field": "initial_pose",
+              "start_file": "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/start.json",
+              "state_file": "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/pose_05.json",
+              "evaluation_poses_index": 4,
+              "timing": "untimed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "loop",
+      "name": "Loop pose6",
+      "repeat": 3,
+      "tasks": [
+        {
+          "name": "spray_ref_start",
+          "order": "hand",
+          "arm_goal_mode": "pose",
+          "arm": {
+            "ra_shoulder_pan_joint": -0.8722481055104603,
+            "ra_shoulder_lift_joint": -2.0931650946935676,
+            "ra_elbow_joint": 2.093237670389068,
+            "ra_wrist_1_joint": -0.8721430859510764,
+            "ra_wrist_2_joint": -0.610903089539792,
+            "ra_wrist_3_joint": 3.1404836115275483
+          },
+          "hand": {
+            "rh_THJ5": 0.17356759760165813,
+            "rh_THJ4": 1.0865012276687158,
+            "rh_THJ2": 0.5258672983691659,
+            "rh_THJ1": 0.7386461490699641,
+            "rh_FFJ4": 0.0017493630656881852,
+            "rh_FFJ3": 0.767736265824889,
+            "rh_FFJ2": 0.963743460397323,
+            "rh_MFJ4": -0.023815402977254884,
+            "rh_MFJ3": 0.7728112786543001,
+            "rh_MFJ2": 0.9897491520427222,
+            "rh_RFJ4": 0.009047641384853413,
+            "rh_RFJ3": 1.1183432732993792,
+            "rh_RFJ2": 1.0782926585280759,
+            "rh_FFJ1": 0.963743460397323,
+            "rh_MFJ1": 0.9897491520427222,
+            "rh_RFJ1": 1.0782926585280759
+          },
+          "arm_pose": {
+            "frame": "world",
+            "link": "ra_flange",
+            "position": [
+              0.3,
+              -0.3,
+              0.098
+            ],
+            "rpy": [
+              -1.5695030462787796,
+              -0.0040253475641663814,
+              0.6968326507659052
+            ]
+          }
+        },
+        {
+          "name": "spray_lite_4_local_pls_qp_evaluation_start_to_pose_06",
+          "order": "hand",
+          "arm_goal_mode": "joints",
+          "arm": {},
+          "hand": {
+            "rh_THJ5": 0.2971386772547916,
+            "rh_THJ4": 1.2217292294083506,
+            "rh_THJ2": -0.10248893141445738,
+            "rh_THJ1": 0.5370411368715139,
+            "rh_FFJ4": 0.21434969871240162,
+            "rh_FFJ3": 1.2371385520618423,
+            "rh_FFJ2": 0.47990028936917406,
+            "rh_FFJ1": 0.47990028936917406,
+            "rh_MFJ4": 0.18796552227671154,
+            "rh_MFJ3": 1.0720516309591206,
+            "rh_MFJ2": 0.5991354113238926,
+            "rh_MFJ1": 0.5991354113238926,
+            "rh_RFJ4": 0.03389733037607594,
+            "rh_RFJ3": 1.2027830939773054,
+            "rh_RFJ2": 0.7908020459734131,
+            "rh_RFJ1": 0.7908020459734131
+          },
+          "hand_path": {
+            "version": "hand_trajectory_v1",
+            "unit": "rad",
+            "name": "spray_lite_4_local_pls_qp_evaluation_start_to_pose_06",
+            "joint_names": [
+              "rh_THJ5",
+              "rh_THJ4",
+              "rh_THJ2",
+              "rh_THJ1",
+              "rh_FFJ4",
+              "rh_FFJ3",
+              "rh_FFJ2",
+              "rh_FFJ1",
+              "rh_MFJ4",
+              "rh_MFJ3",
+              "rh_MFJ2",
+              "rh_MFJ1",
+              "rh_RFJ4",
+              "rh_RFJ3",
+              "rh_RFJ2",
+              "rh_RFJ1"
+            ],
+            "points": [
+              {
+                "positions": [
+                  0.17356759760236212,
+                  1.0865012276678532,
+                  0.5258672983697065,
+                  0.7386461490695672,
+                  0.001749363065257219,
+                  0.7677362658246346,
+                  0.9637434603975884,
+                  0.9637434603975884,
+                  -0.023815402977632766,
+                  0.7728112786541436,
+                  0.9897491520434782,
+                  0.9897491520434782,
+                  0.009047641385116855,
+                  1.1183432733001684,
+                  1.0782926585279842,
+                  1.0782926585279842
+                ]
+              },
+              {
+                "positions": [
+                  0.2971386772547916,
+                  1.2217292294083506,
+                  -0.10248893141445738,
+                  0.5370411368715139,
+                  0.21434969871240162,
+                  1.2371385520618423,
+                  0.47990028936917406,
+                  0.47990028936917406,
+                  0.18796552227671154,
+                  1.0720516309591206,
+                  0.5991354113238926,
+                  0.5991354113238926,
+                  0.03389733037607594,
+                  1.2027830939773054,
+                  0.7908020459734131,
+                  0.7908020459734131
+                ]
+              }
+            ],
+            "source": {
+              "tool": "spray_lite_4",
+              "method": "local_pls_qp",
+              "poses_file": "assets/evaluation/20261211/source/spray_lite_4_ff_ros_poses_zero_margin_reference_j2_evaluation_20261211T070340703Z_92efffc9.json",
+              "poses_sha256": "2e28c82021d3b734c1d555d0b39052db2c2121bf0cf8c6be43e343bb68ee0db4",
+              "coupled_distal": {
+                "rh_FFJ2": "rh_FFJ1",
+                "rh_MFJ2": "rh_MFJ1",
+                "rh_RFJ2": "rh_RFJ1"
+              },
+              "arm_pose_file": "assets/states/calibration_20261210/spray_lite_4/local_pls_qp/pose_01.json",
+              "start_field": "initial_pose",
+              "start_file": "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/start.json",
+              "state_file": "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/pose_06.json",
+              "evaluation_poses_index": 5,
+              "timing": "untimed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "loop",
+      "name": "Loop pose7",
+      "repeat": 3,
+      "tasks": [
+        {
+          "name": "spray_ref_start",
+          "order": "hand",
+          "arm_goal_mode": "pose",
+          "arm": {
+            "ra_shoulder_pan_joint": -0.8722481055104603,
+            "ra_shoulder_lift_joint": -2.0931650946935676,
+            "ra_elbow_joint": 2.093237670389068,
+            "ra_wrist_1_joint": -0.8721430859510764,
+            "ra_wrist_2_joint": -0.610903089539792,
+            "ra_wrist_3_joint": 3.1404836115275483
+          },
+          "hand": {
+            "rh_THJ5": 0.17356759760165813,
+            "rh_THJ4": 1.0865012276687158,
+            "rh_THJ2": 0.5258672983691659,
+            "rh_THJ1": 0.7386461490699641,
+            "rh_FFJ4": 0.0017493630656881852,
+            "rh_FFJ3": 0.767736265824889,
+            "rh_FFJ2": 0.963743460397323,
+            "rh_MFJ4": -0.023815402977254884,
+            "rh_MFJ3": 0.7728112786543001,
+            "rh_MFJ2": 0.9897491520427222,
+            "rh_RFJ4": 0.009047641384853413,
+            "rh_RFJ3": 1.1183432732993792,
+            "rh_RFJ2": 1.0782926585280759,
+            "rh_FFJ1": 0.963743460397323,
+            "rh_MFJ1": 0.9897491520427222,
+            "rh_RFJ1": 1.0782926585280759
+          },
+          "arm_pose": {
+            "frame": "world",
+            "link": "ra_flange",
+            "position": [
+              0.3,
+              -0.3,
+              0.098
+            ],
+            "rpy": [
+              -1.5695030462787796,
+              -0.0040253475641663814,
+              0.6968326507659052
+            ]
+          }
+        },
+        {
+          "name": "spray_lite_4_local_pls_qp_evaluation_start_to_pose_07",
+          "order": "hand",
+          "arm_goal_mode": "joints",
+          "arm": {},
+          "hand": {
+            "rh_THJ5": 0.30557616805394683,
+            "rh_THJ4": 1.2217299225567755,
+            "rh_THJ2": -0.13719980036674878,
+            "rh_THJ1": 0.5069371333169547,
+            "rh_FFJ4": 0.23498587119264494,
+            "rh_FFJ3": 1.2637066839643265,
+            "rh_FFJ2": 0.4586823782670297,
+            "rh_FFJ1": 0.4586823782670297,
+            "rh_MFJ4": 0.21717893897401475,
+            "rh_MFJ3": 1.0742666953843367,
+            "rh_MFJ2": 0.5546838153062722,
+            "rh_MFJ1": 0.5546838153062722,
+            "rh_RFJ4": 0.0479634280113931,
+            "rh_RFJ3": 1.1980501045836924,
+            "rh_RFJ2": 0.7733743074259932,
+            "rh_RFJ1": 0.7733743074259932
+          },
+          "hand_path": {
+            "version": "hand_trajectory_v1",
+            "unit": "rad",
+            "name": "spray_lite_4_local_pls_qp_evaluation_start_to_pose_07",
+            "joint_names": [
+              "rh_THJ5",
+              "rh_THJ4",
+              "rh_THJ2",
+              "rh_THJ1",
+              "rh_FFJ4",
+              "rh_FFJ3",
+              "rh_FFJ2",
+              "rh_FFJ1",
+              "rh_MFJ4",
+              "rh_MFJ3",
+              "rh_MFJ2",
+              "rh_MFJ1",
+              "rh_RFJ4",
+              "rh_RFJ3",
+              "rh_RFJ2",
+              "rh_RFJ1"
+            ],
+            "points": [
+              {
+                "positions": [
+                  0.17356759760236212,
+                  1.0865012276678532,
+                  0.5258672983697065,
+                  0.7386461490695672,
+                  0.001749363065257219,
+                  0.7677362658246346,
+                  0.9637434603975884,
+                  0.9637434603975884,
+                  -0.023815402977632766,
+                  0.7728112786541436,
+                  0.9897491520434782,
+                  0.9897491520434782,
+                  0.009047641385116855,
+                  1.1183432733001684,
+                  1.0782926585279842,
+                  1.0782926585279842
+                ]
+              },
+              {
+                "positions": [
+                  0.30557616805394683,
+                  1.2217299225567755,
+                  -0.13719980036674878,
+                  0.5069371333169547,
+                  0.23498587119264494,
+                  1.2637066839643265,
+                  0.4586823782670297,
+                  0.4586823782670297,
+                  0.21717893897401475,
+                  1.0742666953843367,
+                  0.5546838153062722,
+                  0.5546838153062722,
+                  0.0479634280113931,
+                  1.1980501045836924,
+                  0.7733743074259932,
+                  0.7733743074259932
+                ]
+              }
+            ],
+            "source": {
+              "tool": "spray_lite_4",
+              "method": "local_pls_qp",
+              "poses_file": "assets/evaluation/20261211/source/spray_lite_4_ff_ros_poses_zero_margin_reference_j2_evaluation_20261211T070340703Z_92efffc9.json",
+              "poses_sha256": "2e28c82021d3b734c1d555d0b39052db2c2121bf0cf8c6be43e343bb68ee0db4",
+              "coupled_distal": {
+                "rh_FFJ2": "rh_FFJ1",
+                "rh_MFJ2": "rh_MFJ1",
+                "rh_RFJ2": "rh_RFJ1"
+              },
+              "arm_pose_file": "assets/states/calibration_20261210/spray_lite_4/local_pls_qp/pose_01.json",
+              "start_field": "initial_pose",
+              "start_file": "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/start.json",
+              "state_file": "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/pose_07.json",
+              "evaluation_poses_index": 6,
+              "timing": "untimed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "loop",
+      "name": "Loop pose8",
+      "repeat": 3,
+      "tasks": [
+        {
+          "name": "spray_ref_start",
+          "order": "hand",
+          "arm_goal_mode": "pose",
+          "arm": {
+            "ra_shoulder_pan_joint": -0.8722481055104603,
+            "ra_shoulder_lift_joint": -2.0931650946935676,
+            "ra_elbow_joint": 2.093237670389068,
+            "ra_wrist_1_joint": -0.8721430859510764,
+            "ra_wrist_2_joint": -0.610903089539792,
+            "ra_wrist_3_joint": 3.1404836115275483
+          },
+          "hand": {
+            "rh_THJ5": 0.17356759760165813,
+            "rh_THJ4": 1.0865012276687158,
+            "rh_THJ2": 0.5258672983691659,
+            "rh_THJ1": 0.7386461490699641,
+            "rh_FFJ4": 0.0017493630656881852,
+            "rh_FFJ3": 0.767736265824889,
+            "rh_FFJ2": 0.963743460397323,
+            "rh_MFJ4": -0.023815402977254884,
+            "rh_MFJ3": 0.7728112786543001,
+            "rh_MFJ2": 0.9897491520427222,
+            "rh_RFJ4": 0.009047641384853413,
+            "rh_RFJ3": 1.1183432732993792,
+            "rh_RFJ2": 1.0782926585280759,
+            "rh_FFJ1": 0.963743460397323,
+            "rh_MFJ1": 0.9897491520427222,
+            "rh_RFJ1": 1.0782926585280759
+          },
+          "arm_pose": {
+            "frame": "world",
+            "link": "ra_flange",
+            "position": [
+              0.3,
+              -0.3,
+              0.098
+            ],
+            "rpy": [
+              -1.5695030462787796,
+              -0.0040253475641663814,
+              0.6968326507659052
+            ]
+          }
+        },
+        {
+          "name": "spray_lite_4_local_pls_qp_evaluation_start_to_pose_08",
+          "order": "hand",
+          "arm_goal_mode": "joints",
+          "arm": {},
+          "hand": {
+            "rh_THJ5": 0.31503355315394715,
+            "rh_THJ4": 1.2217285104134756,
+            "rh_THJ2": -0.1722646951675415,
+            "rh_THJ1": 0.481996258817989,
+            "rh_FFJ4": 0.24965265107457751,
+            "rh_FFJ3": 1.2955655935181585,
+            "rh_FFJ2": 0.4312442282598377,
+            "rh_FFJ1": 0.4312442282598377,
+            "rh_MFJ4": 0.24077898050610777,
+            "rh_MFJ3": 1.0777572226356775,
+            "rh_MFJ2": 0.5171390450776013,
+            "rh_MFJ1": 0.5171390450776013,
+            "rh_RFJ4": 0.055700955959859286,
+            "rh_RFJ3": 1.1966555474125304,
+            "rh_RFJ2": 0.7563934176512448,
+            "rh_RFJ1": 0.7563934176512448
+          },
+          "hand_path": {
+            "version": "hand_trajectory_v1",
+            "unit": "rad",
+            "name": "spray_lite_4_local_pls_qp_evaluation_start_to_pose_08",
+            "joint_names": [
+              "rh_THJ5",
+              "rh_THJ4",
+              "rh_THJ2",
+              "rh_THJ1",
+              "rh_FFJ4",
+              "rh_FFJ3",
+              "rh_FFJ2",
+              "rh_FFJ1",
+              "rh_MFJ4",
+              "rh_MFJ3",
+              "rh_MFJ2",
+              "rh_MFJ1",
+              "rh_RFJ4",
+              "rh_RFJ3",
+              "rh_RFJ2",
+              "rh_RFJ1"
+            ],
+            "points": [
+              {
+                "positions": [
+                  0.17356759760236212,
+                  1.0865012276678532,
+                  0.5258672983697065,
+                  0.7386461490695672,
+                  0.001749363065257219,
+                  0.7677362658246346,
+                  0.9637434603975884,
+                  0.9637434603975884,
+                  -0.023815402977632766,
+                  0.7728112786541436,
+                  0.9897491520434782,
+                  0.9897491520434782,
+                  0.009047641385116855,
+                  1.1183432733001684,
+                  1.0782926585279842,
+                  1.0782926585279842
+                ]
+              },
+              {
+                "positions": [
+                  0.31503355315394715,
+                  1.2217285104134756,
+                  -0.1722646951675415,
+                  0.481996258817989,
+                  0.24965265107457751,
+                  1.2955655935181585,
+                  0.4312442282598377,
+                  0.4312442282598377,
+                  0.24077898050610777,
+                  1.0777572226356775,
+                  0.5171390450776013,
+                  0.5171390450776013,
+                  0.055700955959859286,
+                  1.1966555474125304,
+                  0.7563934176512448,
+                  0.7563934176512448
+                ]
+              }
+            ],
+            "source": {
+              "tool": "spray_lite_4",
+              "method": "local_pls_qp",
+              "poses_file": "assets/evaluation/20261211/source/spray_lite_4_ff_ros_poses_zero_margin_reference_j2_evaluation_20261211T070340703Z_92efffc9.json",
+              "poses_sha256": "2e28c82021d3b734c1d555d0b39052db2c2121bf0cf8c6be43e343bb68ee0db4",
+              "coupled_distal": {
+                "rh_FFJ2": "rh_FFJ1",
+                "rh_MFJ2": "rh_MFJ1",
+                "rh_RFJ2": "rh_RFJ1"
+              },
+              "arm_pose_file": "assets/states/calibration_20261210/spray_lite_4/local_pls_qp/pose_01.json",
+              "start_field": "initial_pose",
+              "start_file": "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/start.json",
+              "state_file": "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/pose_08.json",
+              "evaluation_poses_index": 7,
+              "timing": "untimed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "loop",
+      "name": "Loop pose9",
+      "repeat": 3,
+      "tasks": [
+        {
+          "name": "spray_ref_start",
+          "order": "hand",
+          "arm_goal_mode": "pose",
+          "arm": {
+            "ra_shoulder_pan_joint": -0.8722481055104603,
+            "ra_shoulder_lift_joint": -2.0931650946935676,
+            "ra_elbow_joint": 2.093237670389068,
+            "ra_wrist_1_joint": -0.8721430859510764,
+            "ra_wrist_2_joint": -0.610903089539792,
+            "ra_wrist_3_joint": 3.1404836115275483
+          },
+          "hand": {
+            "rh_THJ5": 0.17356759760165813,
+            "rh_THJ4": 1.0865012276687158,
+            "rh_THJ2": 0.5258672983691659,
+            "rh_THJ1": 0.7386461490699641,
+            "rh_FFJ4": 0.0017493630656881852,
+            "rh_FFJ3": 0.767736265824889,
+            "rh_FFJ2": 0.963743460397323,
+            "rh_MFJ4": -0.023815402977254884,
+            "rh_MFJ3": 0.7728112786543001,
+            "rh_MFJ2": 0.9897491520427222,
+            "rh_RFJ4": 0.009047641384853413,
+            "rh_RFJ3": 1.1183432732993792,
+            "rh_RFJ2": 1.0782926585280759,
+            "rh_FFJ1": 0.963743460397323,
+            "rh_MFJ1": 0.9897491520427222,
+            "rh_RFJ1": 1.0782926585280759
+          },
+          "arm_pose": {
+            "frame": "world",
+            "link": "ra_flange",
+            "position": [
+              0.3,
+              -0.3,
+              0.098
+            ],
+            "rpy": [
+              -1.5695030462787796,
+              -0.0040253475641663814,
+              0.6968326507659052
+            ]
+          }
+        },
+        {
+          "name": "spray_lite_4_local_pls_qp_evaluation_start_to_pose_09",
+          "order": "hand",
+          "arm_goal_mode": "joints",
+          "arm": {},
+          "hand": {
+            "rh_THJ5": 0.3245709350172487,
+            "rh_THJ4": 1.221728869221681,
+            "rh_THJ2": -0.1722646951675415,
+            "rh_THJ1": 0.47139184365487685,
+            "rh_FFJ4": 0.24959333091535568,
+            "rh_FFJ3": 1.3317601019131484,
+            "rh_FFJ2": 0.39651443392835933,
+            "rh_FFJ1": 0.39651443392835933,
+            "rh_MFJ4": 0.24847695281745533,
+            "rh_MFJ3": 1.0836460945040327,
+            "rh_MFJ2": 0.5006461209101776,
+            "rh_MFJ1": 0.5006461209101776,
+            "rh_RFJ4": 0.049392389094795035,
+            "rh_RFJ3": 1.202199629097063,
+            "rh_RFJ2": 0.7438319113972798,
+            "rh_RFJ1": 0.7438319113972798
+          },
+          "hand_path": {
+            "version": "hand_trajectory_v1",
+            "unit": "rad",
+            "name": "spray_lite_4_local_pls_qp_evaluation_start_to_pose_09",
+            "joint_names": [
+              "rh_THJ5",
+              "rh_THJ4",
+              "rh_THJ2",
+              "rh_THJ1",
+              "rh_FFJ4",
+              "rh_FFJ3",
+              "rh_FFJ2",
+              "rh_FFJ1",
+              "rh_MFJ4",
+              "rh_MFJ3",
+              "rh_MFJ2",
+              "rh_MFJ1",
+              "rh_RFJ4",
+              "rh_RFJ3",
+              "rh_RFJ2",
+              "rh_RFJ1"
+            ],
+            "points": [
+              {
+                "positions": [
+                  0.17356759760236212,
+                  1.0865012276678532,
+                  0.5258672983697065,
+                  0.7386461490695672,
+                  0.001749363065257219,
+                  0.7677362658246346,
+                  0.9637434603975884,
+                  0.9637434603975884,
+                  -0.023815402977632766,
+                  0.7728112786541436,
+                  0.9897491520434782,
+                  0.9897491520434782,
+                  0.009047641385116855,
+                  1.1183432733001684,
+                  1.0782926585279842,
+                  1.0782926585279842
+                ]
+              },
+              {
+                "positions": [
+                  0.3245709350172487,
+                  1.221728869221681,
+                  -0.1722646951675415,
+                  0.47139184365487685,
+                  0.24959333091535568,
+                  1.3317601019131484,
+                  0.39651443392835933,
+                  0.39651443392835933,
+                  0.24847695281745533,
+                  1.0836460945040327,
+                  0.5006461209101776,
+                  0.5006461209101776,
+                  0.049392389094795035,
+                  1.202199629097063,
+                  0.7438319113972798,
+                  0.7438319113972798
+                ]
+              }
+            ],
+            "source": {
+              "tool": "spray_lite_4",
+              "method": "local_pls_qp",
+              "poses_file": "assets/evaluation/20261211/source/spray_lite_4_ff_ros_poses_zero_margin_reference_j2_evaluation_20261211T070340703Z_92efffc9.json",
+              "poses_sha256": "2e28c82021d3b734c1d555d0b39052db2c2121bf0cf8c6be43e343bb68ee0db4",
+              "coupled_distal": {
+                "rh_FFJ2": "rh_FFJ1",
+                "rh_MFJ2": "rh_MFJ1",
+                "rh_RFJ2": "rh_RFJ1"
+              },
+              "arm_pose_file": "assets/states/calibration_20261210/spray_lite_4/local_pls_qp/pose_01.json",
+              "start_field": "initial_pose",
+              "start_file": "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/start.json",
+              "state_file": "assets/states/evaluation_20261211/spray_lite_4/local_pls_qp/pose_09.json",
+              "evaluation_poses_index": 8,
+              "timing": "untimed"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "spray_ref_start",
+      "order": "hand",
+      "arm_goal_mode": "pose",
+      "arm": {
+        "ra_shoulder_pan_joint": -0.8722481037248442,
+        "ra_shoulder_lift_joint": -2.0931650883794912,
+        "ra_elbow_joint": 2.0932376713554097,
+        "ra_wrist_1_joint": -0.872143080879145,
+        "ra_wrist_2_joint": -0.6109031429341858,
+        "ra_wrist_3_joint": 3.1404836494788118
+      },
+      "hand": {
+        "rh_THJ5": 0.17356759760165813,
+        "rh_THJ4": 1.0865012276687158,
+        "rh_THJ2": 0.5258672983691659,
+        "rh_THJ1": 0.7386461490699641,
+        "rh_FFJ4": 0.0017493630656881852,
+        "rh_FFJ3": 0.767736265824889,
+        "rh_FFJ2": 0.963743460397323,
+        "rh_MFJ4": -0.023815402977254884,
+        "rh_MFJ3": 0.7728112786543001,
+        "rh_MFJ2": 0.9897491520427222,
+        "rh_RFJ4": 0.009047641384853413,
+        "rh_RFJ3": 1.1183432732993792,
+        "rh_RFJ2": 1.0782926585280759,
+        "rh_FFJ1": 0.963743460397323,
+        "rh_MFJ1": 0.9897491520427222,
+        "rh_RFJ1": 1.0782926585280759
+      },
+      "arm_pose": {
+        "frame": "world",
+        "link": "ra_flange",
+        "position": [
+          0.3,
+          -0.3,
+          0.098
+        ],
+        "rpy": [
+          -1.5695030462787796,
+          -0.0040253475641663814,
+          0.6968326507659052
+        ]
+      }
+    },
+    {
+      "name": "State 1",
+      "order": "hand_arm",
+      "arm_goal_mode": "joints",
+      "arm": {
+        "ra_shoulder_pan_joint": -0.8730000342185611,
+        "ra_shoulder_lift_joint": -2.0939998747168738,
+        "ra_elbow_joint": 2.09400004308006,
+        "ra_wrist_1_joint": -0.8729998802770303,
+        "ra_wrist_2_joint": -0.6110012429171452,
+        "ra_wrist_3_joint": 3.1411855085714646
+      },
+      "hand": {
+        "rh_FFJ4": -0.11561464040100007,
+        "rh_FFJ3": 0.12841031800989974,
+        "rh_FFJ2": 0.03531771606734074,
+        "rh_FFJ1": 2.256490811342917e-06,
+        "rh_MFJ4": -0.11563606816252865,
+        "rh_MFJ3": 0.12894851096690385,
+        "rh_MFJ2": 0.035175826319630024,
+        "rh_MFJ1": 0.0,
+        "rh_RFJ4": 0.11559990524585995,
+        "rh_RFJ3": 0.12929629981399424,
+        "rh_RFJ2": 0.03508389860096102,
+        "rh_RFJ1": 0.0,
+        "rh_THJ5": -0.008893843770528471,
+        "rh_THJ4": 0.0999063049520601,
+        "rh_THJ2": -0.05808705360470899,
+        "rh_THJ1": -0.006304541676015106
+      },
+      "arm_pose": {
+        "frame": "world",
+        "link": "ra_flange",
+        "position": [
+          0.2779872463477687,
+          -0.056729923530193446,
+          0.37230955973536356
+        ],
+        "rpy": [
+          2.3675234831736005,
+          0.45514652097081093,
+          1.1206795011496247
+        ]
+      }
+    }
+  ],
+  "recordings": [
+    {
+      "source": "rviz",
+      "bounds": {
+        "ra_shoulder_pan_joint": [
+          -6.283185307179586,
+          6.283185307179586
+        ],
+        "ra_shoulder_lift_joint": [
+          -6.283185307179586,
+          6.283185307179586
+        ],
+        "ra_elbow_joint": [
+          -3.141592653589793,
+          3.141592653589793
+        ],
+        "ra_wrist_1_joint": [
+          -6.283185307179586,
+          6.283185307179586
+        ],
+        "ra_wrist_2_joint": [
+          -6.283185307179586,
+          6.283185307179586
+        ],
+        "ra_wrist_3_joint": [
+          -6.283185307179586,
+          6.283185307179586
+        ],
+        "rh_FFJ4": [
+          -0.3490658503988659,
+          0.3490658503988659
+        ],
+        "rh_FFJ3": [
+          -0.2617993877991494,
+          1.5707963267948966
+        ],
+        "rh_FFJ2": [
+          0.0,
+          1.5707963267948966
+        ],
+        "rh_FFJ1": [
+          0.0,
+          1.5707963267948966
+        ],
+        "rh_MFJ4": [
+          -0.3490658503988659,
+          0.3490658503988659
+        ],
+        "rh_MFJ3": [
+          -0.2617993877991494,
+          1.5707963267948966
+        ],
+        "rh_MFJ2": [
+          0.0,
+          1.5707963267948966
+        ],
+        "rh_MFJ1": [
+          0.0,
+          1.5707963267948966
+        ],
+        "rh_RFJ4": [
+          -0.3490658503988659,
+          0.3490658503988659
+        ],
+        "rh_RFJ3": [
+          -0.2617993877991494,
+          1.5707963267948966
+        ],
+        "rh_RFJ2": [
+          0.0,
+          1.5707963267948966
+        ],
+        "rh_RFJ1": [
+          0.0,
+          1.5707963267948966
+        ],
+        "rh_THJ5": [
+          -1.0471975511965976,
+          1.0471975511965976
+        ],
+        "rh_THJ4": [
+          0.0,
+          1.2217304763960306
+        ],
+        "rh_THJ2": [
+          -0.6981317007977318,
+          0.6981317007977318
+        ],
+        "rh_THJ1": [
+          -0.2617993877991494,
+          1.5707963267948966
+        ]
+      },
+      "arm": {
+        "ra_shoulder_pan_joint": -0.873000034218399,
+        "ra_shoulder_lift_joint": -2.0939998747170727,
+        "ra_elbow_joint": 2.0940000430795465,
+        "ra_wrist_1_joint": -0.872999880277038,
+        "ra_wrist_2_joint": -0.6110012429178213,
+        "ra_wrist_3_joint": 3.1411855085710716
+      },
+      "hand": {
+        "rh_FFJ4": -0.11561464040134428,
+        "rh_FFJ3": 0.1284103180107623,
+        "rh_FFJ2": 0.03531771606743561,
+        "rh_FFJ1": 2.2564906512201333e-06,
+        "rh_MFJ4": -0.11563606816243865,
+        "rh_MFJ3": 0.1289485109663593,
+        "rh_MFJ2": 0.035175826320194226,
+        "rh_MFJ1": 0.0,
+        "rh_RFJ4": 0.11559990524538666,
+        "rh_RFJ3": 0.129296299813614,
+        "rh_RFJ2": 0.03508389860013761,
+        "rh_RFJ1": 0.0,
+        "rh_THJ5": -0.008893843770258592,
+        "rh_THJ4": 0.09990630495118946,
+        "rh_THJ2": -0.05808705360464472,
+        "rh_THJ1": -0.0063045416768208185
+      },
+      "name": "State 1",
+      "captured_at": "2026-12-10T17:54:34.206257+09:00",
+      "arm_goal_mode": "joints",
+      "arm_pose": {
+        "frame": "world",
+        "link": "ra_flange",
+        "position": [
+          0.2779872463477687,
+          -0.056729923530193446,
+          0.37230955973536356
+        ],
+        "rpy": [
+          2.3675234831736005,
+          0.45514652097081093,
+          1.1206795011496247
+        ]
+      }
+    },
+    {
+      "arm": {},
+      "hand": {
+        "rh_THJ5": 0.17356759760236218,
+        "rh_THJ4": 1.0865012276678536,
+        "rh_THJ2": 0.5258672983697069,
+        "rh_THJ1": 0.7386461490695679,
+        "rh_FFJ4": 0.001749363065257211,
+        "rh_FFJ3": 0.7677362658246342,
+        "rh_FFJ2": 0.9637434603975882,
+        "rh_MFJ4": -0.023815402977632745,
+        "rh_MFJ3": 0.772811278654143,
+        "rh_MFJ2": 0.9897491520434779,
+        "rh_RFJ4": 0.009047641385116854,
+        "rh_RFJ3": 1.1183432733001681,
+        "rh_RFJ2": 1.0782926585279833,
+        "rh_FFJ1": 0.9637434603975882,
+        "rh_MFJ1": 0.9897491520434779,
+        "rh_RFJ1": 1.0782926585279833
+      },
+      "arm_goal_mode": "pose",
+      "arm_pose": {
+        "frame": "world",
+        "link": "ra_flange",
+        "position": [
+          -0.00359298006897568,
+          -0.0767897394594465,
+          0.0967685226673175
+        ],
+        "rpy": [
+          -1.5695030462785422,
+          -0.004025347564117303,
+          0.6968326507650534
+        ]
+      },
+      "name": "spray_lite_4_local_pls_qp_start",
+      "source": "file: spray_lite_4_local_pls_qp_start.csv",
+      "captured_at": "2026-12-11T14:32:11.476211+09:00"
+    },
+    {
+      "name": "spray_ref_start",
+      "arm_goal_mode": "pose",
+      "arm": {},
+      "hand": {
+        "rh_THJ5": 0.17356759760165813,
+        "rh_THJ4": 1.0865012276687158,
+        "rh_THJ2": 0.5258672983691659,
+        "rh_THJ1": 0.7386461490699641,
+        "rh_FFJ4": 0.0017493630656881852,
+        "rh_FFJ3": 0.767736265824889,
+        "rh_FFJ2": 0.963743460397323,
+        "rh_MFJ4": -0.023815402977254884,
+        "rh_MFJ3": 0.7728112786543001,
+        "rh_MFJ2": 0.9897491520427222,
+        "rh_RFJ4": 0.009047641384853413,
+        "rh_RFJ3": 1.1183432732993792,
+        "rh_RFJ2": 1.0782926585280759,
+        "rh_FFJ1": 0.963743460397323,
+        "rh_MFJ1": 0.9897491520427222,
+        "rh_RFJ1": 1.0782926585280759
+      },
+      "arm_pose": {
+        "frame": "world",
+        "link": "ra_flange",
+        "position": [
+          0.3,
+          -0.3,
+          0.098
+        ],
+        "rpy": [
+          -1.5695030462787796,
+          -0.0040253475641663814,
+          0.6968326507659052
+        ]
+      },
+      "source": "saved: spray_ref_start.csv",
+      "captured_at": "2026-12-11T14:33:47.799465+09:00"
+    }
+  ]
+}

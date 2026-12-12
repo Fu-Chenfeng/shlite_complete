@@ -1,0 +1,81 @@
+{
+  "version": "hand_trajectory_v1",
+  "unit": "rad",
+  "name": "push_lite_3_common_qp_start_to_pose_08",
+  "joint_names": [
+    "rh_THJ5",
+    "rh_THJ4",
+    "rh_THJ2",
+    "rh_THJ1",
+    "rh_FFJ4",
+    "rh_FFJ3",
+    "rh_FFJ2",
+    "rh_FFJ1",
+    "rh_MFJ4",
+    "rh_MFJ3",
+    "rh_MFJ2",
+    "rh_MFJ1",
+    "rh_RFJ4",
+    "rh_RFJ3",
+    "rh_RFJ2",
+    "rh_RFJ1"
+  ],
+  "points": [
+    {
+      "positions": [
+        -0.3861029999999996,
+        0.37915800000000055,
+        0.2870299999999996,
+        0.6131819999999992,
+        0.0,
+        0.7735949999999997,
+        0.979146,
+        0.979146,
+        0.0,
+        0.7833169999999999,
+        0.9916459999999995,
+        0.9916459999999995,
+        0.0,
+        0.7638729999999994,
+        0.979146,
+        0.979146
+      ]
+    },
+    {
+      "positions": [
+        -0.44513569163806127,
+        0.2593614126255806,
+        0.5035977075664193,
+        0.9366163045407926,
+        0.00557686896491917,
+        1.0281890593536456,
+        1.0440828019890638,
+        1.0440828019890638,
+        -0.02394957698266389,
+        1.1946797150968933,
+        0.9860273352475049,
+        0.9860273352475049,
+        0.02173273951080241,
+        1.0933571391267214,
+        1.011740731281718,
+        1.011740731281718
+      ]
+    }
+  ],
+  "source": {
+    "tool": "push_lite_3",
+    "method": "common_qp",
+    "start_file": "assets/states/real_robot_ff/push_lite_3_common_qp_start.csv",
+    "start_sha256": "23ebfcceba19c53364f181d0df0226d4221a25898d801388afbce34831e4a9f2",
+    "state_file": "assets/states/calibration_20261210/push_lite_3/common_qp/pose_08.json",
+    "poses_file": "data/push_lite_3/ff_ros_poses_zero_margin_reference_j2_20261210T034609303Z_603854c.json",
+    "poses_sha256": "dbfd766840b55dcde68c9e5271d07bf800ba9ccc7b8178cf79229ee221fd9e3b",
+    "calibration_poses_index": 7,
+    "coupled_distal": {
+      "rh_FFJ2": "rh_FFJ1",
+      "rh_MFJ2": "rh_MFJ1",
+      "rh_RFJ2": "rh_RFJ1"
+    },
+    "timing": "untimed"
+  }
+}

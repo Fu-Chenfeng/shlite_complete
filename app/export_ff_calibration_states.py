@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Save supplied poses as separate states and one ordered finger path per set."""
+"""Save supplied poses as separate states and independent start-to-pose finger paths."""
 import argparse
 import copy
 import hashlib
@@ -8,7 +8,7 @@ from pathlib import Path
 import zipfile
 
 from hand_trajectory_file import HAND_JOINTS, HAND_PATH_VERSION, validate_hand_trajectory
-from robot_state_file import STATE_VERSION, unique_object, validate_state
+from robot_state_file import STATE_VERSION, read_state, unique_object, validate_state
 from export_ff_starts import start_state
 
 TOOLS = ('push_lite_3', 'scissors_lite_4', 'spray_lite_4')
@@ -46,9 +46,10 @@ def finger_pose(names, angles, coupling):
     return {n: hand[n] for n in HAND_JOINTS}
 
 
-def export_states(source, root):
+def export_states(source, root, starts=None):
     """Read whitelisted JSON entries and preserve each supplied pose independently."""
     source, root = Path(source), Path(root)
+    starts = Path(starts) if starts is not None else Path(__file__).resolve().parents[1]/'assets/states/real_robot_ff'
     archive = zipfile.ZipFile(source) if source.is_file() else None
     try:
         entries = archive.namelist() if archive else [p.relative_to(source).as_posix() for p in source.rglob('*.json')]
@@ -90,7 +91,12 @@ def export_states(source, root):
                 targets = data['calibration_poses']
                 if len(targets) != 10:
                     raise ValueError('Expected 10 calibration poses for '+tool_name+'/'+method)
-                files, points = [], []
+                start_path = starts/(tool_name+'_'+method+'_start.csv')
+                start_hand = read_state(start_path)['hand']
+                if set(start_hand) != set(HAND_JOINTS):
+                    raise ValueError('Unexpected start finger joints: '+str(start_path))
+                start_positions = [start_hand[n] for n in HAND_JOINTS]
+                files, trajectories = [], []
                 for number, target in enumerate(targets, 1):
                     angles = target['positions']
                     hand = finger_pose(names, angles, coupling)
@@ -110,19 +116,25 @@ def export_states(source, root):
                     filename = Path('assets/states')/BATCH/tool_name/method/('pose_%02d.json' % number)
                     outputs.append((filename, state))
                     files.append(filename.as_posix())
-                    points.append({'positions': [state['hand'][n] for n in HAND_JOINTS]})
-                trajectory_path = Path('assets/hand_trajectories')/BATCH/(tool_name+'_'+method+'.json')
-                trajectory = {'version': HAND_PATH_VERSION, 'unit': 'rad',
-                              'name': tool_name+'_'+method+'_poses_01_to_10',
-                              'joint_names': list(HAND_JOINTS), 'points': points,
-                              'source': {'tool': tool_name, 'method': method,
-                                         'poses_file': pose_name, 'poses_sha256': digest(snapshots[pose_name]),
-                                         'calibration_poses_indices': list(range(10)),
-                                         'coupled_distal': coupling, 'timing': 'untimed'}}
-                validate_hand_trajectory(trajectory, bounds=bounds)
-                outputs.append((trajectory_path, validate_hand_trajectory(trajectory)))
+                    trajectory_path = (Path('assets/hand_trajectories')/BATCH/tool_name/method/
+                                       ('start_to_pose_%02d.json' % number))
+                    trajectory = {'version': HAND_PATH_VERSION, 'unit': 'rad',
+                                  'name': '%s_%s_start_to_pose_%02d' % (tool_name, method, number),
+                                  'joint_names': list(HAND_JOINTS),
+                                  'points': [{'positions': start_positions},
+                                             {'positions': [state['hand'][n] for n in HAND_JOINTS]}],
+                                  'source': {'tool': tool_name, 'method': method,
+                                             'start_file': 'assets/states/real_robot_ff/'+start_path.name,
+                                             'start_sha256': digest(start_path.read_bytes()),
+                                             'state_file': filename.as_posix(),
+                                             'poses_file': pose_name, 'poses_sha256': digest(snapshots[pose_name]),
+                                             'calibration_poses_index': number-1,
+                                             'coupled_distal': coupling, 'timing': 'untimed'}}
+                    validate_hand_trajectory(trajectory, bounds=bounds)
+                    outputs.append((trajectory_path, validate_hand_trajectory(trajectory)))
+                    trajectories.append(trajectory_path.as_posix())
                 summary['methods'][method] = {'states': len(targets), 'files': files,
-                                             'trajectory': trajectory_path.as_posix(), 'waypoints': len(points),
+                                             'trajectories': trajectories, 'waypoints_per_trajectory': 2,
                                              'evaluation_poses_in_source': len(data['evaluation_poses'])}
                 if tool_name == 'scissors_lite_4':
                     summary['methods'][method]['state_arm_pose'] = copy.deepcopy(method_arm_pose)
@@ -135,6 +147,10 @@ def export_states(source, root):
             destination.write_bytes(raw)
         for filename, document in outputs:
             dump(root/filename, document)
+        # Remove only the six superseded ordered calibration paths.
+        for tool_name in TOOLS:
+            for method in METHODS:
+                (root/'assets/hand_trajectories'/BATCH/(tool_name+'_'+method+'.json')).unlink(missing_ok=True)
         dump(root/'assets/calibration/20261210/manifest.json', manifest)
         return manifest
     finally:
@@ -147,8 +163,9 @@ if __name__ == '__main__':
     parser.add_argument('--source', type=Path, default=Path('/home/chenfeng/Downloads/data.zip'),
                         help='ZIP archive or directory containing data/<tool>/')
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument('--starts', type=Path, help='Directory containing the six matching *_start.csv states')
     args = parser.parse_args()
-    result = export_states(args.source, args.root)
+    result = export_states(args.source, args.root, args.starts)
     for tool, data in result['tools'].items():
-        print('%s: %d separate hand states and two 10-waypoint trajectories' %
+        print('%s: %d separate hand states and twenty start-to-pose trajectories' %
               (tool, sum(m['states'] for m in data['methods'].values())))

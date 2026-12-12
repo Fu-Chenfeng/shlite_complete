@@ -12,12 +12,12 @@
 # grasp: world-frame palm pose and two hand targets. Joint angles are radians.
 network:
   pc_ip: 10.9.11.1
-  nuc_ip: 10.9.11.186
+  nuc_ip: 10.9.11.2
   nuc_user: user
   nuc_container: dexterous_hand
-  ssh_key: ~/.ssh/shadow_nuc
+  ssh_key: ~/.ssh/id_rsa
   ur5_ip: 192.168.1.10
-  ur5_reverse_ip: ''
+  ur5_reverse_ip: '192.168.1.20'
   ros_port: 11311
 simulation:
   gui: true

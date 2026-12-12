@@ -8,6 +8,7 @@ import copy
 import rospy
 from moveit_msgs.srv import GetStateValidity
 from trajectory_timing import scale_trajectory_speed
+from arm_execution_timeout import real_arm_execution_timeout
 from trajectory_store import configured_run
 from task_definition import TASK_VERSION, actions
 
@@ -170,26 +171,27 @@ def execute_selected(arm, robot, trajectories, filename, move_to_start, speed=1.
     if check_collisions:
         check_replay_path(robot, traj)
 
-    max_err, joint, _ = max_start_error(arm, traj)
-    lines = ["Selected: %s" % filename]
-    lines.append("Start check: worst joint=%s error=%.6f" % (joint, max_err))
+    with real_arm_execution_timeout():
+        max_err, joint, _ = max_start_error(arm, traj)
+        lines = ["Selected: %s" % filename]
+        lines.append("Start check: worst joint=%s error=%.6f" % (joint, max_err))
 
-    if max_err > START_TOL_ARM:
-        if move_to_start:
-            lines.append("Moving to trajectory start first...")
-            plan_and_execute_to_start(arm, traj, robot, filename, speed=speed)
-        else:
-            raise RuntimeError(
-                "Current robot state is not at trajectory start. Worst joint=%s error=%.6f tolerance=%.6f"
-                % (joint, max_err, START_TOL_ARM)
-            )
+        if max_err > START_TOL_ARM:
+            if move_to_start:
+                lines.append("Moving to trajectory start first...")
+                plan_and_execute_to_start(arm, traj, robot, filename, speed=speed)
+            else:
+                raise RuntimeError(
+                    "Current robot state is not at trajectory start. Worst joint=%s error=%.6f tolerance=%.6f"
+                    % (joint, max_err, START_TOL_ARM)
+                )
 
-    lines.append("Executing trajectory...")
-    ok = arm.execute(scale_trajectory_speed(traj, speed), wait=True)
-    arm.stop()
-    if not ok:
-        raise RuntimeError("MoveIt failed to execute trajectory: %s" % filename)
+        lines.append("Executing trajectory...")
+        ok = arm.execute(scale_trajectory_speed(traj, speed), wait=True)
+        arm.stop()
+        if not ok:
+            raise RuntimeError("MoveIt failed to execute trajectory: %s" % filename)
 
-    rospy.sleep(SETTLE_AFTER_REPLAY)
-    lines.append("Done: %s" % filename)
-    return lines
+        rospy.sleep(SETTLE_AFTER_REPLAY)
+        lines.append("Done: %s" % filename)
+        return lines

@@ -17,7 +17,7 @@ hand,rh_THJ2,-4.0740844173,deg
 hand,rh_THJ1,-0.428148124,deg
 arm_pose,x,0.3,m
 arm_pose,y,-0.3,m
-arm_pose,z,0.0818182,m
+arm_pose,z,0.1018182,m
 arm_pose,roll,-90,deg
 arm_pose,pitch,0,deg
 arm_pose,yaw,40,deg

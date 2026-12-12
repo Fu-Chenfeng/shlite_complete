@@ -330,3 +330,24 @@ refreshes automatically while idle and with **Refresh list**. Failed, incomplete
 missing-file and older-sequence recordings are labeled and cannot execute;
 only complete compatible runs enable Check/Replay. No trajectory pickle is
 loaded just to populate the dropdown.
+
+### Real UR5 execution timeout
+
+The pendant speed slider slows the UR scaled trajectory controller. At a 51%
+speed factor, a recorded seven-second path needs about fourteen seconds.
+MoveIt's default `1.2 × duration + 0.5 s` deadline can cancel that motion early.
+
+`launch/real.launch` loads `config/real_moveit_controllers.yaml`, giving only
+`ra_trajectory_controller` a `3.0 × duration + 0.5 s` execution deadline. The
+hand inherits its existing timeout settings. Motion speed, joint tolerances,
+and collision checks are unchanged. Execution monitoring remains enabled.
+The default allows speed factors of about 40% or higher with some headroom;
+lower slider settings or further safety scaling can still cause a timeout.
+
+MoveIt reads controller-specific overrides at startup. For an already running
+session without that override, arm replay temporarily applies the multiplier
+through dynamic reconfigure, covering the approach to the saved start as well
+as the saved arm motion. It restores the previous multiplier before the hand
+moves, including after execution failure. This fallback needs no session restart. To choose another finite multiplier,
+pass `arm_execution_duration_scaling:=4.0` to the real launch. This setting
+changes the allowed waiting time, not the robot's commanded speed.

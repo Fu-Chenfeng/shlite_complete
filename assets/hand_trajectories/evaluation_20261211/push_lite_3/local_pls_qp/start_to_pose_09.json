@@ -1,0 +1,82 @@
+{
+  "version": "hand_trajectory_v1",
+  "unit": "rad",
+  "name": "push_lite_3_local_pls_qp_evaluation_start_to_pose_09",
+  "joint_names": [
+    "rh_THJ5",
+    "rh_THJ4",
+    "rh_THJ2",
+    "rh_THJ1",
+    "rh_FFJ4",
+    "rh_FFJ3",
+    "rh_FFJ2",
+    "rh_FFJ1",
+    "rh_MFJ4",
+    "rh_MFJ3",
+    "rh_MFJ2",
+    "rh_MFJ1",
+    "rh_RFJ4",
+    "rh_RFJ3",
+    "rh_RFJ2",
+    "rh_RFJ1"
+  ],
+  "points": [
+    {
+      "positions": [
+        -0.386103,
+        0.379158,
+        0.28703,
+        0.613182,
+        0,
+        0.773595,
+        0.979146,
+        0.979146,
+        0,
+        0.783317,
+        0.991646,
+        0.991646,
+        0,
+        0.763873,
+        0.979146,
+        0.979146
+      ]
+    },
+    {
+      "positions": [
+        -0.2677881113666845,
+        0.5435847723652487,
+        0.6735206003511109,
+        0.5393763043081172,
+        -0.04844755849113734,
+        0.8859371594785859,
+        0.9419537211586858,
+        0.9419537211586858,
+        0.0070937015332013225,
+        0.9836511564029612,
+        0.8910788382578121,
+        0.8910788382578121,
+        0.0002464433131157649,
+        0.9954620099035322,
+        0.9054180503348875,
+        0.9054180503348875
+      ]
+    }
+  ],
+  "source": {
+    "tool": "push_lite_3",
+    "method": "local_pls_qp",
+    "poses_file": "assets/evaluation/20261211/source/push_lite_3_ff_ros_poses_zero_margin_reference_j2_evaluation_20261211T072010916Z_a53e3bc0.json",
+    "poses_sha256": "0c9e8ac3fc5c02fe8d344a1191761e984be07f36ac29607fe3c8ffdad242f038",
+    "coupled_distal": {
+      "rh_FFJ2": "rh_FFJ1",
+      "rh_MFJ2": "rh_MFJ1",
+      "rh_RFJ2": "rh_RFJ1"
+    },
+    "arm_pose_file": "assets/states/calibration_20261210/push_lite_3/local_pls_qp/pose_01.json",
+    "start_field": "initial_pose",
+    "start_file": "assets/states/evaluation_20261211/push_lite_3/local_pls_qp/start.json",
+    "state_file": "assets/states/evaluation_20261211/push_lite_3/local_pls_qp/pose_09.json",
+    "evaluation_poses_index": 8,
+    "timing": "untimed"
+  }
+}

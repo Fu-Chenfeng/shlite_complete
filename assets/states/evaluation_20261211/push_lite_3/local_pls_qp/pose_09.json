@@ -1,0 +1,53 @@
+{
+  "version": "robot_state_v1",
+  "unit": "rad",
+  "name": "push_lite_3_local_pls_qp_evaluation_pose_09",
+  "arm_goal_mode": "pose",
+  "arm": {},
+  "arm_pose": {
+    "frame": "world",
+    "link": "ra_flange",
+    "position": [
+      0.3,
+      -0.3,
+      0.10181820000000004
+    ],
+    "rpy": [
+      -1.5707963267948968,
+      2.7755575615628914e-16,
+      0.698131700797732
+    ]
+  },
+  "hand": {
+    "rh_THJ5": -0.2677881113666845,
+    "rh_THJ4": 0.5435847723652487,
+    "rh_THJ2": 0.6735206003511109,
+    "rh_THJ1": 0.5393763043081172,
+    "rh_FFJ4": -0.04844755849113734,
+    "rh_FFJ3": 0.8859371594785859,
+    "rh_FFJ2": 0.9419537211586858,
+    "rh_FFJ1": 0.9419537211586858,
+    "rh_MFJ4": 0.0070937015332013225,
+    "rh_MFJ3": 0.9836511564029612,
+    "rh_MFJ2": 0.8910788382578121,
+    "rh_MFJ1": 0.8910788382578121,
+    "rh_RFJ4": 0.0002464433131157649,
+    "rh_RFJ3": 0.9954620099035322,
+    "rh_RFJ2": 0.9054180503348875,
+    "rh_RFJ1": 0.9054180503348875
+  },
+  "provenance": {
+    "tool": "push_lite_3",
+    "method": "local_pls_qp",
+    "poses_file": "assets/evaluation/20261211/source/push_lite_3_ff_ros_poses_zero_margin_reference_j2_evaluation_20261211T072010916Z_a53e3bc0.json",
+    "poses_sha256": "0c9e8ac3fc5c02fe8d344a1191761e984be07f36ac29607fe3c8ffdad242f038",
+    "coupled_distal": {
+      "rh_FFJ2": "rh_FFJ1",
+      "rh_MFJ2": "rh_MFJ1",
+      "rh_RFJ2": "rh_RFJ1"
+    },
+    "arm_pose_file": "assets/states/calibration_20261210/push_lite_3/local_pls_qp/pose_01.json",
+    "source_field": "evaluation_poses",
+    "evaluation_poses_index": 8
+  }
+}

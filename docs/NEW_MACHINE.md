@@ -23,6 +23,11 @@ sudo nmcli connection modify "Wired connection 2" \
 sudo nmcli connection up "Wired connection 2"
 ```
 
+Before starting Real Control, confirm `ip -br -4 addr` shows `10.9.11.1/24`
+on the connected laptop adapter. Real startup checks that the configured `pc_ip`
+can accept a local TCP callback. If the adapter is disconnected or still activating,
+connect it and wait for the address before retrying startup.
+
 Do not attach the old workstation to this network while reusing its address.
 Reconnect the NUC cable, wait for DHCP, and find its current address:
 

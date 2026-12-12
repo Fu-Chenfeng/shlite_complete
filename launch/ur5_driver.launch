@@ -1,6 +1,9 @@
 <launch>
   <arg name="robot_ip" default="192.168.1.10"/>
   <arg name="reverse_ip" default=""/>
+  <!-- Keep this callback below the host's ephemeral range (32768-60999).
+       ROS connections can otherwise occupy the driver's default port 50004. -->
+  <arg name="script_command_port" default="5004"/>
   <!-- Keep ur5_docker's unprefixed model and scaled trajectory controller.
        Isolate its parameters and TF from the combined MoveIt description. -->
   <group ns="ur5_driver">
@@ -10,6 +13,7 @@
     <include file="$(find ur_robot_driver)/launch/ur5_bringup.launch">
       <arg name="robot_ip" value="$(arg robot_ip)"/>
       <arg name="reverse_ip" value="$(arg reverse_ip)"/>
+      <arg name="script_command_port" value="$(arg script_command_port)"/>
     </include>
   </group>
 </launch>

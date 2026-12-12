@@ -17,7 +17,7 @@ hand,rh_MFJ1,56.81713057103,deg
 hand,rh_RFJ1,56.1009333271165,deg
 arm_pose,x,0.0062381921205704,m
 arm_pose,y,-0.063175120490079,m
-arm_pose,z,0.0818182,m
+arm_pose,z,0.1018182,m
 arm_pose,roll,-90,deg
 arm_pose,pitch,1.59027734073176e-14,deg
 arm_pose,yaw,40,deg

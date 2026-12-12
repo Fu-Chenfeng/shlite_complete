@@ -115,6 +115,7 @@ def plan_sequence(robot, groups, sequence, options=None):
     planned = []
     for task, stage in zip(sequence['tasks'], stages(sequence)):
         for action in stage['actions']:
+            action = dict(action, task_name=task['name'])
             if rospy.is_shutdown():
                 raise RuntimeError('Custom planning interrupted')
             backend = action['group']
@@ -184,8 +185,9 @@ def execute_plans(groups, planned, robot=None, hand_paths=None, options=None):
         if rospy.is_shutdown():
             raise RuntimeError('Custom execution interrupted')
         group = groups[action['group']]
+        label = '%s (%s)' % (action.get('task_name', action['file']), action['group'])
         try:
-            rospy.loginfo('Planning from live state: %s', action['file'])
+            rospy.loginfo('Planning from live state: %s', label)
             def planner():
                 if action['file'] in (hand_paths or {}):
                     from hand_path_motion import plan_hand_path
@@ -196,19 +198,19 @@ def execute_plans(groups, planned, robot=None, hand_paths=None, options=None):
                     group.set_joint_value_target(target)
                     result = group.plan()
                     if isinstance(result, tuple) and not result[0]:
-                        raise RuntimeError('Planning from live state failed: ' + action['file'])
+                        raise RuntimeError('Planning from live state failed: ' + label)
                     trajectory = result[1] if isinstance(result, tuple) else result
                 # Archive each refreshed attempt, including on a later failure.
                 planned[index] = (action, trajectory, target)
                 return trajectory
-            trajectory = checked_live_plan(group, planner, action['file'])
+            trajectory = checked_live_plan(group, planner, label)
             jt = trajectory.joint_trajectory
             if rospy.is_shutdown():
                 raise RuntimeError('Custom execution interrupted')
-            rospy.loginfo('Executing %s', action['file'])
+            rospy.loginfo('Executing %s', label)
             jt.header.stamp = rospy.Time(0)
             if not group.execute(trajectory, wait=True):
-                raise RuntimeError('Execution failed: ' + action['file'])
+                raise RuntimeError('Execution failed: ' + label)
         finally:
             group.stop()
             group.clear_pose_targets()
@@ -231,6 +233,7 @@ def load_recording(run, robot, groups):
     planned = []
     for item, stage in zip(task['tasks'], task['stages']):
         for action in stage['actions']:
+            action = dict(action, task_name=item['name'])
             backend = action['group']
             target = target_for_group(robot, groups[backend], item[backend])
             with (run / backend / action['file']).open('rb') as stream:
@@ -285,7 +288,7 @@ def replay(run, robot, groups, step=False, execute=False):
                     raise RuntimeError('ROS shut down; sequence stopped')
                 action, trajectory, target = planned[position]
                 position += 1
-                filename = action['file']
+                filename = '%s (%s)' % (stage['name'], action['group'])
                 if action['group'] == 'arm':
                     trajectory.joint_trajectory.header.stamp = rospy.Time(0)
                     arm_replay.execute_selected(groups['arm'], robot, {filename: trajectory}, filename, True,

@@ -23,6 +23,10 @@ current scene. In particular, Scissors4's source wrist is at approximately
 (1.000, 0.840, 0.503) m; register the source scene to the robot workspace
 before planning if the world origins differ.
 
+Push Common and Local start and open states use a +0.02 m world-Z adjustment
+to the reference placement (flange Z = 0.1018182 m). Finger angles, X/Y and
+orientation are preserved. Saved sequences and trajectories keep their recorded poses.
+
 Regenerate the files from the source bundle:
 
 ```bash

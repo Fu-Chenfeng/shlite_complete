@@ -2,7 +2,7 @@
 
 Each tool has two sets of ten poses, one for Local PLS + QP and one for
 Common + QP. Each pose is saved as a state with an arm flange goal, and each
-complete set is also saved as a finger-only trajectory with ten waypoints.
+pose also has its own finger-only trajectory from the matching start state.
 
 ## Separate states
 
@@ -15,32 +15,36 @@ Select one or multiple state files. Open a task and use **Read hand goal** to
 copy a selected pose's finger angles into it. Use **Read arm goal** to copy its
 Cartesian flange goal. All 60 states use **X = 0.3 m, Y = −0.3 m** in the world
 frame. Scissors Local states use **Z = 0.45 m** and Scissors Common states use
-**Z = 0.5 m**. Push3 and Spray4 keep the flange Z
-from the original reference grasp, approximately 0.0818182 m and 0.0967685 m,
-respectively. Each tool keeps the reference flange orientation. The flange goal
+**Z = 0.5 m**. Push3 Common and Local states use **Z = 0.1018182 m**,
+raised 0.02 m from the original reference grasp. Spray4 keeps its reference
+flange Z, approximately 0.0967685 m. Each tool keeps the reference flange orientation. The flange goal
 uses the `ra_flange` link; this is the end-of-arm frame shown in the task editor.
 
-## Ten-waypoint trajectories
+## Start-to-pose trajectories
 
-Use the task-list **Import motion beside −** to load one of these files:
+Use the task-list **Import motion beside −** to load a file from these folders:
 
 | Tool | Local PLS + QP | Common + QP |
 | --- | --- | --- |
-| Push3 | [Trajectory](../../hand_trajectories/calibration_20261210/push_lite_3_local_pls_qp.json) | [Trajectory](../../hand_trajectories/calibration_20261210/push_lite_3_common_qp.json) |
-| Scissors4 | [Trajectory](../../hand_trajectories/calibration_20261210/scissors_lite_4_local_pls_qp.json) | [Trajectory](../../hand_trajectories/calibration_20261210/scissors_lite_4_common_qp.json) |
-| Spray4 | [Trajectory](../../hand_trajectories/calibration_20261210/spray_lite_4_local_pls_qp.json) | [Trajectory](../../hand_trajectories/calibration_20261210/spray_lite_4_common_qp.json) |
+| Push3 | [10 trajectories](../../hand_trajectories/calibration_20261210/push_lite_3/local_pls_qp/) | [10 trajectories](../../hand_trajectories/calibration_20261210/push_lite_3/common_qp/) |
+| Scissors4 | [10 trajectories](../../hand_trajectories/calibration_20261210/scissors_lite_4/local_pls_qp/) | [10 trajectories](../../hand_trajectories/calibration_20261210/scissors_lite_4/common_qp/) |
+| Spray4 | [10 trajectories](../../hand_trajectories/calibration_20261210/spray_lite_4/local_pls_qp/) | [10 trajectories](../../hand_trajectories/calibration_20261210/spray_lite_4/common_qp/) |
 
-Each path is **pose 01 → pose 02 → … → pose 10**, with no extra reference
-poses, resets or holds. The files preserve the supplied waypoints; they do not
-insert additional synergy samples. The planner adds an approach from the live
-hand state to pose 01 and generates motion timing. Double-click the imported
-task to request a total duration; zero uses automatic timing.
-These six trajectory files contain finger joint angles only and do not command
-an arm position. The Cartesian position changes apply only to the separate states.
+Each folder contains `start_to_pose_01.json` through `start_to_pose_10.json`,
+for 60 trajectories in total. Each file has exactly two waypoints: the hand
+angles from the matching `<tool>_<method>_start.csv` in
+[`assets/states/real_robot_ff/`](../../states/real_robot_ff/), then the hand
+angles from the selected calibration state. CSV degree angles are converted
+to radians. No other calibration poses, resets or holds are inserted.
 
-The previous reset-and-measure calibration sequences and individual two-endpoint
-trial files have been removed. The older six synergy sweeps remain available
-under `assets/hand_trajectories/real_robot_ff/`.
+The planner approaches the first waypoint from the live hand state and generates
+motion timing. Double-click the imported task to request a total duration;
+zero uses automatic timing. These trajectories command finger joints only.
+The Cartesian flange goals remain in the separate states.
+
+The six ordered pose-01-through-pose-10 calibration paths have been removed.
+The older six synergy sweeps remain under
+`assets/hand_trajectories/real_robot_ff/`.
 
 ## Angles and source data
 
@@ -54,7 +58,7 @@ summary of all poses and the original reference grasp.
 [`manifest.json`](manifest.json) lists every state and trajectory and records
 source checksums. The source evaluation-pose lists are empty.
 
-Regenerate the states and ten-waypoint paths from the archive:
+Regenerate the states and start-to-pose paths from the archive:
 
 ```bash
 python3 app/export_ff_calibration_states.py --source /home/chenfeng/Downloads/data.zip
@@ -65,3 +69,6 @@ Or use the retained source:
 ```bash
 python3 app/export_ff_calibration_states.py --source assets/calibration/20261210/source
 ```
+
+The exporter reads the six start CSVs from this repository by default. Use
+`--starts /path/to/start/states` to select another directory.

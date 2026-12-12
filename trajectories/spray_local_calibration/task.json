@@ -52,12 +52,57 @@
       "order": "arm_hand",
       "arm_goal_mode": "pose",
       "arm": {
-        "ra_shoulder_pan_joint": -1.2392114809705368,
-        "ra_shoulder_lift_joint": -1.178345660035043,
-        "ra_elbow_joint": 2.060433175201717,
-        "ra_wrist_1_joint": -0.8711197178442349,
-        "ra_wrist_2_joint": -0.3662055043414652,
-        "ra_wrist_3_joint": 4.702969084562178
+        "ra_shoulder_pan_joint": -1.2392675015043846,
+        "ra_shoulder_lift_joint": -1.1811348330930909,
+        "ra_elbow_joint": 2.0597817533057006,
+        "ra_wrist_1_joint": -0.8673816808411969,
+        "ra_wrist_2_joint": -0.36532989794920007,
+        "ra_wrist_3_joint": 4.703150050792149
+      },
+      "hand": {
+        "rh_THJ5": -0.008893843770528471,
+        "rh_THJ4": 0.0999063049520601,
+        "rh_THJ2": -0.05808705360470899,
+        "rh_THJ1": -0.006304541676015106,
+        "rh_FFJ4": -0.11561464040100007,
+        "rh_FFJ3": 0.12841031800989974,
+        "rh_FFJ2": 0.03531771606734074,
+        "rh_FFJ1": 2.256490811342917e-06,
+        "rh_MFJ4": -0.11563606816252865,
+        "rh_MFJ3": 0.12894851096690385,
+        "rh_MFJ2": 0.035175826319630024,
+        "rh_MFJ1": 0.0,
+        "rh_RFJ4": 0.11559990524585995,
+        "rh_RFJ3": 0.12929629981399424,
+        "rh_RFJ2": 0.03508389860096102,
+        "rh_RFJ1": 0.0
+      },
+      "arm_pose": {
+        "frame": "world",
+        "link": "ra_flange",
+        "position": [
+          0.3,
+          -0.3,
+          0.098
+        ],
+        "rpy": [
+          -1.5695030462787796,
+          -0.0040253475641663814,
+          0.6968326507659052
+        ]
+      }
+    },
+    {
+      "name": "spray_lite_4_local_pls_qp_pose_01",
+      "order": "hand",
+      "arm_goal_mode": "pose",
+      "arm": {
+        "ra_shoulder_pan_joint": -0.8730000341203894,
+        "ra_shoulder_lift_joint": -2.0939998746865647,
+        "ra_elbow_joint": 2.094000043087391,
+        "ra_wrist_1_joint": -0.8729998803099921,
+        "ra_wrist_2_joint": -0.6110012428387042,
+        "ra_wrist_3_joint": 3.1411855080922724
       },
       "hand": {
         "rh_THJ5": 0.17913572521962964,
@@ -1251,7 +1296,7 @@
       ]
     },
     {
-      "name": "spray_lite_4_local_pls_qp_pose_02",
+      "name": "spray_lite_4_local_pls_qp_pose_01",
       "actions": [
         {
           "group": "hand",
@@ -1261,7 +1306,7 @@
       ]
     },
     {
-      "name": "spray_lite_4_local_pls_qp_pose_03",
+      "name": "spray_lite_4_local_pls_qp_pose_02",
       "actions": [
         {
           "group": "hand",
@@ -1271,7 +1316,7 @@
       ]
     },
     {
-      "name": "spray_lite_4_local_pls_qp_pose_04",
+      "name": "spray_lite_4_local_pls_qp_pose_03",
       "actions": [
         {
           "group": "hand",
@@ -1281,7 +1326,7 @@
       ]
     },
     {
-      "name": "spray_lite_4_local_pls_qp_pose_05",
+      "name": "spray_lite_4_local_pls_qp_pose_04",
       "actions": [
         {
           "group": "hand",
@@ -1291,7 +1336,7 @@
       ]
     },
     {
-      "name": "spray_lite_4_local_pls_qp_pose_06",
+      "name": "spray_lite_4_local_pls_qp_pose_05",
       "actions": [
         {
           "group": "hand",
@@ -1301,7 +1346,7 @@
       ]
     },
     {
-      "name": "spray_lite_4_local_pls_qp_pose_07",
+      "name": "spray_lite_4_local_pls_qp_pose_06",
       "actions": [
         {
           "group": "hand",
@@ -1311,7 +1356,7 @@
       ]
     },
     {
-      "name": "spray_lite_4_local_pls_qp_pose_08",
+      "name": "spray_lite_4_local_pls_qp_pose_07",
       "actions": [
         {
           "group": "hand",
@@ -1321,7 +1366,7 @@
       ]
     },
     {
-      "name": "spray_lite_4_local_pls_qp_pose_09",
+      "name": "spray_lite_4_local_pls_qp_pose_08",
       "actions": [
         {
           "group": "hand",
@@ -1331,7 +1376,7 @@
       ]
     },
     {
-      "name": "spray_lite_4_local_pls_qp_pose_10",
+      "name": "spray_lite_4_local_pls_qp_pose_09",
       "actions": [
         {
           "group": "hand",
@@ -1341,16 +1386,26 @@
       ]
     },
     {
-      "name": "State 1",
+      "name": "spray_lite_4_local_pls_qp_pose_10",
       "actions": [
         {
           "group": "hand",
           "file": "Custom_012_hand.pkl",
           "target": "Custom_012_hand_target_joints.pkl"
+        }
+      ]
+    },
+    {
+      "name": "State 1",
+      "actions": [
+        {
+          "group": "hand",
+          "file": "Custom_013_hand.pkl",
+          "target": "Custom_013_hand_target_joints.pkl"
         },
         {
           "group": "arm",
-          "file": "Custom_012_arm.pkl"
+          "file": "Custom_013_arm.pkl"
         }
       ]
     }

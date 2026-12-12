@@ -28,6 +28,46 @@ ctl = importlib.util.module_from_spec(spec)
 loader.exec_module(ctl)
 
 
+class RealNetworkTest(unittest.TestCase):
+    def test_unassigned_address_blocks_startup_before_docker_or_ros(self):
+        for command in ('preflight', 'up', 'core'):
+            with self.subTest(command=command), \
+                    patch.object(ctl.socket, 'socket') as socket_factory, \
+                    patch.object(ctl, 'compose') as compose, \
+                    patch.object(ctl, 'ensure_no_master') as master, \
+                    patch.object(ctl, 'ros_command') as ros:
+                socket_factory.return_value.__enter__.return_value.bind.side_effect = OSError('Cannot assign requested address')
+                with self.assertRaisesRegex(ctl.UserError, '10.9.11.1.*not locally reachable'):
+                    ctl.mode_command({'PC_IP': '10.9.11.1'}, 'real', command, [])
+                compose.assert_not_called()
+                master.assert_not_called()
+                ros.assert_not_called()
+
+    def test_callback_failure_reports_firewall_and_closes_listener(self):
+        with patch.object(ctl.socket, 'socket') as socket_factory, \
+                patch.object(ctl.socket, 'create_connection', side_effect=TimeoutError('timed out')):
+            with self.assertRaisesRegex(ctl.UserError, 'firewall'):
+                ctl.ensure_real_address({'PC_IP': '10.9.11.1'})
+            socket_factory.return_value.__exit__.assert_called_once()
+
+    def test_reachable_address_checks_callback_and_closes_sockets(self):
+        with patch.object(ctl.socket, 'socket') as socket_factory, \
+                patch.object(ctl.socket, 'create_connection') as connect:
+            listener = socket_factory.return_value.__enter__.return_value
+            listener.getsockname.return_value = ('10.9.11.1', 45678)
+            ctl.ensure_real_address({'PC_IP': '10.9.11.1'})
+            connect.assert_called_once_with(('10.9.11.1', 45678), timeout=3)
+            connect.return_value.__exit__.assert_called_once()
+            socket_factory.return_value.__exit__.assert_called_once()
+
+    def test_simulation_and_real_cleanup_skip_address_check(self):
+        with patch.object(ctl, 'ensure_real_address') as check, \
+                patch.object(ctl, 'ensure_no_master'), patch.object(ctl, 'compose'):
+            ctl.mode_command({}, 'sim', 'preflight', [])
+            ctl.mode_command({}, 'real', 'stop-idle', [])
+            check.assert_not_called()
+
+
 class ConfigurationTest(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
