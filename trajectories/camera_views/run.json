@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-14T15:16:45.272368+09:00",
+  "timezone": "Asia/Tokyo",
+  "status": "complete",
+  "source": "camera_views_v1",
+  "task_version": "camera_views_v1",
+  "grasp_file": "camera_views.json",
+  "finished_at": "2026-12-14T15:19:00.380719+09:00"
+}

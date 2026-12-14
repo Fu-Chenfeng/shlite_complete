@@ -328,6 +328,8 @@ The fist is defined by `camera_scan.fist_joint_angles`, independently of the
 object's grasp settings. The planner checks the closing motion first, then
 uses its end state for every arm IK and path check. The complete sequence is
 planned before execution begins.
+The two thumb-base joints are set to **THJ5 = 20° and THJ4 = 50°**, clearing the
+thumb from all five fixed learning crops while retaining the distal settings.
 
 All segments use collision checking, including hand-object checking even when
 `object.hand_collision` is false. Several IK configurations are tried at each
@@ -342,23 +344,26 @@ preserving the optical center and viewing direction. Set it to `0` for the
 original DefMapSim image orientation. Camera calibration
 is relative to **ra_flange**: `mount_translation` is the depth optical center;
 `mount_forward` and `mount_up` define its viewing direction and roll. The compact
-D435 assembly has its optical center at `[-0.04, -0.0351122355, 0.09]` m in flange
+D435 assembly has its optical center at `[0.04, -0.0351122355, 0.10]` m in flange
 coordinates and uses `roll_degrees: 0` for DefMapSim orientation. Its case is
-level left/right with 10° downward pitch relative to the rigid hand adapter.
+level left/right with 8° pitch toward the hand axis. The camera and support
+sit on the hand side of the wrist plane.
 The printed collar, locating strip, support and M5×12 fasteners are fixed to
 `rh_forearm`; the physical camera is `d435_link`, with
 `d435_depth_optical_frame` at the calibrated left-IR viewpoint. Geometry is
-bundled under `assets/meshes/wrist_camera/`. The assembly is currently disabled
-in simulation and execution, so its geometry and optical TF links are omitted
-from Gazebo, RViz and MoveIt; the camera-tour calibration is retained. The
+bundled under `assets/meshes/wrist_camera/`. The assembly loads automatically
+in simulation, with geometry and optical TF links in Gazebo, RViz and MoveIt.
+The real-control container does not install it. Restart simulation after
+robot-model changes. The
 `object_center_local` default is the tofu model's convex-hull center in metres;
 change it when changing the model. The world-space target includes the object's
 pose and `grasp_z_offset`. `reference_offset_right` reproduces DefMapSim's calibrated
 3.5 cm offset from its camera reference to the depth optical center.
 
 The complete fist-held tour and return home have been checked at these exact
-targets. See [mount validation](docs/diagnostics/WRIST_CAMERA_EXACT_MOUNT.md)
-for the planned endpoint errors and center-sightline checks.
+targets. See [mount validation](assets/meshes/wrist_camera/design/validation.json)
+and [thumb clearance](assets/meshes/wrist_camera/design/thumb-clearance.json)
+for collision checks and complete learning-crop visibility evidence.
 
 After pressing **5 views + home**, five transparent yellow cones mark the camera views in Gazebo and RViz's
 **Camera views** display. Each pointed tip is at the depth optical center;

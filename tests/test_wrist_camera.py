@@ -1,9 +1,12 @@
 """Check physical mesh placement, optical calibration, and contact exceptions."""
 import copy
 import json
+import hashlib
+import itertools
 from pathlib import Path
 import sys
 import subprocess
+import struct
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -28,6 +31,30 @@ def transform(origin):
     return result
 
 
+def stl_mm(name):
+    data = (ROOT / 'assets/meshes/wrist_camera' / (name+'.stl')).read_bytes()
+    count = struct.unpack_from('<I', data, 80)[0]
+    assert len(data) == 84+50*count
+    dtype = np.dtype([('normal', '<f4', (3,)), ('tri', '<f4', (3, 3)), ('attr', '<u2')])
+    return np.ndarray((count,), dtype=dtype, buffer=data, offset=84)['tri'].astype(float)*1000
+
+
+def inside(tri, point):
+    """Ray parity against actual exported faces, independent of the CSG tool."""
+    direction = np.array([1., .371, .129])
+    edge1, edge2 = tri[:, 1]-tri[:, 0], tri[:, 2]-tri[:, 0]
+    h = np.cross(direction, edge2)
+    det = np.einsum('ij,ij->i', edge1, h)
+    valid = np.abs(det) > 1e-10
+    inv = np.zeros(len(tri)); inv[valid] = 1/det[valid]
+    s = np.asarray(point)-tri[:, 0]
+    u = inv*np.einsum('ij,ij->i', s, h)
+    q = np.cross(s, edge1)
+    v = inv*(q @ direction)
+    distance = inv*np.einsum('ij,ij->i', edge2, q)
+    return bool(np.count_nonzero(valid & (u >= 0) & (v >= 0) & (u+v <= 1) & (distance > 1e-8)) % 2)
+
+
 class WristCameraTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -44,10 +71,15 @@ class WristCameraTest(unittest.TestCase):
             first = path.read_text()
             install_xacro(path)
             assert path.read_text() == first and '<!-- vendor license stays here -->' in first
-            cls.disabled_robot = ET.fromstring(xacro.process_file(str(path)).toxml())
-            # Geometry checks below explicitly opt into the optional assembly.
-            path.write_text(first.replace('parent="rh_forearm"/>', 'parent="rh_forearm" enabled="true"/>'))
             cls.robot = ET.fromstring(xacro.process_file(str(path)).toxml())
+            # Existing sim containers may already contain the earlier call
+            # that left the assembly disabled. Installation must upgrade it.
+            path.write_text(first.replace('parent="rh_forearm" enabled="true"/>', 'parent="rh_forearm"/>'))
+            install_xacro(path)
+            assert path.read_text() == first
+            # The reusable macro still permits explicitly omitting the model.
+            path.write_text(first.replace('parent="rh_forearm" enabled="true"/>', 'parent="rh_forearm" enabled="false"/>'))
+            cls.disabled_robot = ET.fromstring(xacro.process_file(str(path)).toxml())
         cls.poses = {'rh_forearm': np.eye(4)}
         pending = list(cls.robot.findall('joint'))
         while pending:
@@ -62,9 +94,53 @@ class WristCameraTest(unittest.TestCase):
             assert len(rest) < len(pending)
             pending = rest
 
-    def test_default_model_has_no_camera_or_mount_geometry(self):
+    def test_explicitly_disabled_macro_omits_camera_and_mount_geometry(self):
         self.assertEqual([link.get('name') for link in self.disabled_robot.findall('link')], ['rh_forearm'])
         self.assertEqual(self.disabled_robot.findall('joint'), [])
+
+    def test_recessed_collar_solids_have_open_holes_and_load_bearing_webs(self):
+        for name in ['collar_left', 'collar_right']:
+            tri = stl_mm(name)
+            vertices, indices = np.unique(tri.reshape(-1, 3), axis=0, return_inverse=True)
+            faces = indices.reshape(-1, 3)
+            edges = np.sort(np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]]), axis=1)
+            self.assertTrue(np.all(np.unique(edges, axis=0, return_counts=True)[1] == 2), name)
+            self.assertLessEqual(np.max(np.abs(vertices[:, 0])), 73.801)
+            bounds = ([[-73.8,-59.9026,-4.4],[73.8,-.6,31]] if name == 'collar_left'
+                      else [[-73.8,.6,6],[73.8,58.3998,31]])
+            np.testing.assert_allclose([vertices.min(0),vertices.max(0)],bounds,atol=1e-4)
+            for x in [-67.2, 67.2]:
+                y = -1.6 if name == 'collar_left' else 2.6
+                self.assertFalse(inside(tri, [x, y, 19.5]), 'M5 bore blocked')
+                self.assertFalse(inside(tri, [x, y, 22.4]), '6 mm shaft clearance too small')
+                self.assertTrue(inside(tri, [x, y, 22.65]), 'shaft opening enlarged too far')
+                self.assertTrue(inside(tri, [x, y, 23.5]), 'bearing web missing')
+                recess_y = -4.6 if name == 'collar_left' else 7.1
+                self.assertFalse(inside(tri, [x, recess_y, 23.5]), 'recess blocked')
+                if name == 'collar_right':
+                    self.assertFalse(inside(tri, [x, recess_y, 24.2]), '9.6 mm head entry too small')
+                    self.assertTrue(inside(tri, [x, recess_y, 24.5]), 'head entry enlarged too far')
+                else:
+                    self.assertTrue(inside(tri, [x, recess_y, 24.2]), 'nut pocket changed')
+                self.assertTrue(inside(tri, [x, recess_y, 25.8]), 'recess wall missing')
+                self.assertFalse(inside(tri, [np.sign(x)*59, y, 19.5]), 'adapter bore filled')
+
+    def test_simulation_meshes_match_reviewed_asset_hashes(self):
+        folder = ROOT / 'assets/meshes/wrist_camera'
+        provenance = json.loads((folder / 'provenance.json').read_text())
+        for name, expected in provenance['sha256'].items():
+            self.assertEqual(hashlib.sha256((folder / name).read_bytes()).hexdigest(), expected, name)
+
+    def test_camera_and_support_stay_on_hand_side_of_wrist_plane(self):
+        # In rh_forearm, +Z points toward the hand and -Z toward the UR5 arm.
+        self.assertGreater(stl_mm('support')[:, :, 2].min(), 0)
+        approved = json.loads((ROOT / 'assets/meshes/wrist_camera/mount.json').read_text())
+        optical = np.asarray(approved['forearm_from_optical_mm'])
+        vendor_corners = np.array(list(itertools.product([-45, 45], [-12.5, 12.5], [-25.055, 0])))
+        camera_points = np.column_stack([17.5-vendor_corners[:, 0], -vendor_corners[:, 1], vendor_corners[:, 2]+4.3])
+        forearm_points = camera_points @ optical[:3, :3].T + optical[:3, 3]
+        self.assertGreater(forearm_points[:, 2].min(), 0)
+        self.assertEqual(approved['M5_length_mm'], 12)
 
     def test_optical_frame_matches_approved_geometry_and_planner(self):
         approved = json.loads((ROOT / 'assets/meshes/wrist_camera/mount.json').read_text())

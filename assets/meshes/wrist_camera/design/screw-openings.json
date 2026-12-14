@@ -1,0 +1,80 @@
+{
+  "check_date": "2026-12-14",
+  "candidate": "candidate-m5-clearance-6-head-9p6",
+  "source_candidate": "candidate-thumb-clear-20-50",
+  "shaft_hole_diameter_before_mm": 5.5,
+  "shaft_hole_diameter_after_mm": 6.0,
+  "head_entry_diameter_before_mm": 9.1,
+  "head_entry_diameter_after_mm": 9.6,
+  "outer_frame_dimensions_unchanged": true,
+  "camera_mount_screw_hole_diameter_unchanged_mm": 6.8,
+  "M5_screw_length_unchanged_mm": 12,
+  "nut_pocket_across_flats_unchanged_mm": 8.3,
+  "solids": {
+    "collar_left": {
+      "closed_edge_incidence": true,
+      "connected_components": 1,
+      "bounds_mm": [
+        [
+          -73.80000305175781,
+          -59.9025993347168,
+          -4.400000095367432
+        ],
+        [
+          73.80000305175781,
+          -0.6000000238418579,
+          31.0
+        ]
+      ],
+      "volume_mm3": 50965.380143772796,
+      "triangles": 1558,
+      "removed_volume_mm3": 18.035175878204104,
+      "float32_boolean_added_volume_mm3": 0.0,
+      "boolean_roundoff_tolerance_mm3": 0.0001
+    },
+    "collar_right": {
+      "closed_edge_incidence": true,
+      "connected_components": 1,
+      "bounds_mm": [
+        [
+          -73.80000305175781,
+          0.6000000238418579,
+          6.0
+        ],
+        [
+          73.80000305175781,
+          58.39979934692383,
+          31.0
+        ]
+      ],
+      "volume_mm3": 22429.762991319105,
+      "triangles": 1884,
+      "removed_volume_mm3": 277.3057506032263,
+      "float32_boolean_added_volume_mm3": 7.558923955005104e-05,
+      "boolean_roundoff_tolerance_mm3": 0.0001
+    }
+  },
+  "unchanged_part_sha256": {
+    "M5_fasteners": "46a10fe19e0ae80fec38b1b2eb20d6b4d2729109a02f7fc64a4b653a6439781f",
+    "support": "fd7e390010b9b58d6852324cc928230e9d71ada273b8ac7e3f730eae01d15c68",
+    "camera_envelope": "7ee6d6068f8eecc2199fe6a1ca59b76edcacfaf3ff3e7e9166e605ea8f7b0171",
+    "locator_strip": "ff1b19ec16e3ec54489418fe0ef16a50030602b310ce3af830792d1c6d15ffe0"
+  },
+  "detailed_fixture_collision_check": {
+    "processed_samples": 2295,
+    "total_samples": 2295,
+    "target_samples": 6,
+    "collision_pair_samples": 0,
+    "path_collision_found": false,
+    "fcl_queries": 100303,
+    "fcl_version": "0.5.0",
+    "motion_executed": false
+  },
+  "mount_tests_passed": 9,
+  "preview_firefox_inspected": true,
+  "preview_chrome_views_and_explode_passed": true,
+  "live_simulation_refreshed": false,
+  "reason": "Simulation stopped when meshes were updated; new assets load on next start.",
+  "hardware_fit_confirmed": false,
+  "manufacturing_cad_released": false
+}

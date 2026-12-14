@@ -90,17 +90,29 @@ collision geometry follows `collision_mesh` and `collision_size`.
 
 ## Simulated wrist camera
 
-The compact D435 and printed frame are disabled by default in simulation and
-execution robot descriptions: their visuals, collisions and optical TF links
-are omitted. Restart an existing session after this robot-model change.
-`config/wrist_camera.urdf.xacro` retains the optional assembly and defines the
+The compact D435 and printed frame are enabled automatically in simulation,
+including their visuals, collisions and optical TF links. Restart an existing
+session after robot-model changes. The simulation installer also upgrades
+existing containers that previously omitted the assembly.
+`config/wrist_camera.urdf.xacro` defines the optional assembly and the
 fixed attachment to `rh_forearm`; its meshes and approved mount parameters are
-under `assets/meshes/wrist_camera/`. The camera width stays level left/right,
-with 10° downward pitch. `camera_scan` now uses the same flange-to-depth-optical
+under `assets/meshes/wrist_camera/`. The camera and support sit on the hand side
+of the wrist plane, rather than extending back toward the UR5 arm. Camera width
+stays level left/right, with 8° pitch toward the hand axis. `camera_scan` uses the same flange-to-depth-optical
 transform and zero image roll. Keep these settings consistent when redesigning
 the mount; source assets do not depend on the exploratory `output/` directory.
+The collar uses recessed tangential M5×12 socket cap screws and hexagonal nut
+channels in place of the projecting ears. Its width is 147.6 mm. Dimensions,
+assembly assumptions, reproducible collar geometry and validation records are
+in [the collar design notes](../assets/meshes/wrist_camera/design/README.md).
 
-When explicitly enabled with `enabled="true"` on the `shlite_wrist_camera` macro,
+The camera-scan posture sets the two thumb-base joints to `rh_THJ5 = 20°` and
+`rh_THJ4 = 50°`, keeping `rh_THJ1` and `rh_THJ2` unchanged. This clears the thumb
+from the full 300×300 DefMapSim learning crop in all five simulated views.
+Four crops contain no robot geometry; the 0° crop still shows the base/shoulder
+background. Grasp postures are configured separately and are unaffected.
+
+The simulation installer calls `shlite_wrist_camera` with `enabled="true"`.
 `wrist_camera_mount` and `d435_link` include collision geometry. The mount-to-hand
 and mount-to-camera mating pairs are allowed; fixture contacts with the rest of
 the robot and the object/table remain checked during planning. The readiness

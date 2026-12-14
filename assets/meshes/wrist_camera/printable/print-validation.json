@@ -1,0 +1,124 @@
+{
+  "units": "millimeter",
+  "source_mesh_units": "metre",
+  "conversion_factor": 1000,
+  "outer_frame_dimensions_unchanged": true,
+  "screw_holes_mm": 6.0,
+  "head_entries_mm": 9.6,
+  "M5_screw_length_mm": 12,
+  "camera_screw_hole_mm": 6.8,
+  "hardware_included_in_print_parts": false,
+  "front_components": [
+    "collar_left",
+    "support",
+    "locator_strip"
+  ],
+  "physical_fit_and_strength_validated": false,
+  "parts": {
+    "01_front_frame": {
+      "watertight": true,
+      "consistent_outward_winding": true,
+      "connected_components": 1,
+      "triangles": 2106,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          147.60000610351562,
+          120.4713134765625,
+          139.39999389648438
+        ]
+      ],
+      "dimensions_mm": [
+        147.60000610351562,
+        120.4713134765625,
+        139.39999389648438
+      ],
+      "volume_mm3": 74121.30794938914,
+      "file": "01_front_frame_mm.stl",
+      "translation_from_forearm_mm": [
+        73.80000305175781,
+        121.0713119506836,
+        4.40000057220459
+      ],
+      "sha256": "300c88b739d3d8ed0f436c140c20b0377a12026a13e59d5d7e77f09025e2d51d"
+    },
+    "02_rear_clamp": {
+      "watertight": true,
+      "consistent_outward_winding": true,
+      "connected_components": 1,
+      "triangles": 1884,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          147.60000610351562,
+          57.7998046875,
+          25.000001907348633
+        ]
+      ],
+      "dimensions_mm": [
+        147.60000610351562,
+        57.7998046875,
+        25.000001907348633
+      ],
+      "volume_mm3": 22429.766128711588,
+      "file": "02_rear_clamp_mm.stl",
+      "translation_from_forearm_mm": [
+        73.80000305175781,
+        -0.6000000238418579,
+        -6.0
+      ],
+      "sha256": "2b5b7450c522c9bdfdae187238c96859f07261f299ced740d27eb5d430a515c3"
+    }
+  },
+  "source_sha256": {
+    "collar_left.stl": "b2825d86ab12fea3512b353fd5f1e0651de6eb7a62f7383f86ea19bda8d9eb5c",
+    "collar_right.stl": "dfc1193480b8bc73dded6ceb7669add0268ef76fa46879366b8529a7c128820b",
+    "support.stl": "fd7e390010b9b58d6852324cc928230e9d71ada273b8ac7e3f730eae01d15c68",
+    "locator_strip.stl": "ff1b19ec16e3ec54489418fe0ef16a50030602b310ce3af830792d1c6d15ffe0"
+  },
+  "three_mf_layout": {
+    "model_unit": "millimeter",
+    "gap_mm": 8,
+    "build_xy_translations_mm": {
+      "01_front_frame": [
+        10.0,
+        10.0
+      ],
+      "02_rear_clamp": [
+        10.0,
+        138.4713134765625
+      ]
+    },
+    "printer_profile_included": false,
+    "supports_included": false
+  },
+  "independent_3mf_validation": {
+    "validator": "lib3mf 2.5.0",
+    "check_date": "2026-12-14",
+    "reader_warnings": 0,
+    "unit": "millimeter",
+    "build_items": 2,
+    "objects": {
+      "01_front_frame": {
+        "manifold_and_oriented": true,
+        "triangle_count": 2106,
+        "dimensions_match_stl": true
+      },
+      "02_rear_clamp": {
+        "manifold_and_oriented": true,
+        "triangle_count": 1884,
+        "dimensions_match_stl": true
+      }
+    },
+    "layout_matches_export": true,
+    "sha256": "c0b51cf4f2263f3465af38739c7de97c4b29abbe3e79863c618150b3f89e695a"
+  }
+}

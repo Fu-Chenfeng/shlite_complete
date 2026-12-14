@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install the optional wrist assembly and configure contacts when enabled."""
+"""Install the simulation wrist assembly and configure its contact rules."""
 import argparse
 from pathlib import Path
 
@@ -7,13 +7,24 @@ MOUNT_LINK = 'wrist_camera_mount'
 CAMERA_LINK = 'd435_link'
 PARENT_LINK = 'rh_forearm'
 INSTALL_MARKER = '<!-- shlite fixed wrist camera -->'
+SIMULATION_MOUNT_CALL = '<xacro:shlite_wrist_camera parent="rh_forearm" enabled="true"/>'
 
 
 def install_xacro(path):
-    """Extend the container's vendor model; preserve its source and license."""
+    """Enable the sim container's assembly, preserving vendor source/license.
+
+    The entrypoint invokes this installer only for SESSION_MODE=sim. Migrate
+    the earlier implicit-disabled call when reusing an existing sim container.
+    """
     path = Path(path)
     source = path.read_text()
     if INSTALL_MARKER in source:
+        start = source.index(INSTALL_MARKER)
+        tail = source[start:]
+        previous = '<xacro:shlite_wrist_camera parent="rh_forearm"/>'
+        updated = tail.replace(previous, SIMULATION_MOUNT_CALL, 1)
+        if updated != tail:
+            path.write_text(source[:start] + updated)
         return
     if source.count('</robot>') != 1:
         raise ValueError('Expected one robot element in ' + str(path))
@@ -21,7 +32,7 @@ def install_xacro(path):
     <!-- shlite fixed wrist camera -->
     <xacro:include filename="/project/config/wrist_camera.urdf.xacro"/>
     <xacro:if value="${'$(arg side)' == 'right' and '$(arg robot_model)' == 'ur5'}">
-        <xacro:shlite_wrist_camera parent="rh_forearm"/>
+        <xacro:shlite_wrist_camera parent="rh_forearm" enabled="true"/>
     </xacro:if>
 '''
     path.write_text(source.replace('</robot>', extension + '</robot>'))

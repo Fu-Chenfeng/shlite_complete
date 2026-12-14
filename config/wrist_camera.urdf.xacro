@@ -1,8 +1,10 @@
 <?xml version="1.0"?>
-<!-- Compact level D435 mount, fixed to the existing rigid hand adapter.
+<!-- Hand-side level D435 mount with recessed M5x12 collar fasteners,
+     fixed to the existing rigid hand adapter.
      Frame STLs are in metres in rh_forearm coordinates. Camera mesh and
      mesh-to-optical placement follow the official RealSense D435 model.
-     Disabled by default in simulation and execution robot descriptions. -->
+     Enabled explicitly by the simulation installer; the macro stays optional
+     for other descriptions. The real-control container does not install it. -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:macro name="shlite_wrist_camera" params="parent enabled:=false">
     <xacro:if value="${enabled}">
@@ -31,7 +33,7 @@
     <!-- ROS camera body axes: X forward, Y left, Z up. -->
     <joint name="d435_joint" type="fixed">
       <parent link="wrist_camera_mount"/><child link="d435_link"/>
-      <origin xyz="0.03511223550686019 -0.09 -0.04" rpy="0 -1.3962634015954636 -1.5707963267948966"/>
+      <origin xyz="0.03511223550686019 -0.1 0.04" rpy="0 -1.710422666954443 -1.5707963267948966"/>
     </joint>
     <gazebo reference="d435_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
     <link name="d435_link">

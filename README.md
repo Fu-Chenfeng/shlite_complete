@@ -112,10 +112,15 @@ of `custom_YYYY-MM-DD_HH-MM-SS`; see the [custom trajectory workflow](contents.m
 in simulation. Adjust `camera_scan` in `config.yaml`; see the
 [camera tour workflow](contents.md#five-view-camera-tour). Image capture is not connected yet.
 
-The printed wrist-camera frame and D435 assembly are disabled in simulation
-and execution robot models, including their visuals and collision geometry.
-Their source meshes and camera-tour calibration remain available. Restart an
-existing session to load the updated robot model.
+The latest printed wrist-camera frame and D435 assembly load automatically in
+simulation, including visuals, collision geometry and calibrated optical TF
+frames. Restart an existing session to load robot-model updates. The real-control
+container does not install this assembly.
+
+Ready-to-slice [STL and 3MF files](assets/meshes/wrist_camera/printable/README.txt)
+are bundled under `assets/meshes/wrist_camera/printable/`, in millimetres at 100%
+scale. See the [design notes](assets/meshes/wrist_camera/design/README.md) for
+M5×12 hardware assumptions, validation and reproducible exports.
 
 For real hardware, first configure the NUC/UR5 connections and clock synchronization
 using [NEW_MACHINE.md](docs/NEW_MACHINE.md) and the

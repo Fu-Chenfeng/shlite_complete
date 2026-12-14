@@ -1,5 +1,5 @@
 {
-  "source_design": "output/camera-clamp-preview/revision-2/candidate-compact-level-40-p10",
+  "source_design": "output/camera-clamp-preview/revision-2/candidate-m5-clearance-6-head-9p6",
   "camera_source": "https://github.com/realsenseai/realsense-ros/blob/ros2-development/realsense2_description/meshes/d435.dae",
   "camera_license": "Apache-2.0; see LICENSE.realsense-ros",
   "mesh_units": "metres; frame meshes already expressed in rh_forearm",
@@ -9,9 +9,13 @@
   "sha256": {
     "locator_strip.stl": "ff1b19ec16e3ec54489418fe0ef16a50030602b310ce3af830792d1c6d15ffe0",
     "d435.dae": "42f3b66f47a1f8f425a2e4dc07c1d9c283183167d8441f520a15623d98f9bf78",
-    "collar_left.stl": "a277855a628e31873b5e9348ddeeed23ed486e091dbf2c720e07e5fb1fb6298b",
-    "support.stl": "b2c6b798775371917f7e20c1cd4fa3e7895e0ef8788f7dcfe531a1a5905983be",
-    "collar_right.stl": "b250787ac9606e28f06918de3bcd4cf06c41b93d16082f2305f96097f7bcf6cc",
-    "M5_fasteners.stl": "230934b4c143a0d88548ce99d4da8199c0cabd54dbcb23b8d648c1cf49c86067"
-  }
+    "collar_left.stl": "b2825d86ab12fea3512b353fd5f1e0651de6eb7a62f7383f86ea19bda8d9eb5c",
+    "support.stl": "fd7e390010b9b58d6852324cc928230e9d71ada273b8ac7e3f730eae01d15c68",
+    "collar_right.stl": "dfc1193480b8bc73dded6ceb7669add0268ef76fa46879366b8529a7c128820b",
+    "M5_fasteners.stl": "46a10fe19e0ae80fec38b1b2eb20d6b4d2729109a02f7fc64a4b653a6439781f"
+  },
+  "collar_design": "design/recessed_collar.py; 6.0 mm M5 through-holes, 9.6 mm head-entry openings; outer frame unchanged",
+  "support_design": "design/camera_support.py; camera and support on +Z hand side of wrist plane",
+  "geometry_source_design": "output/camera-clamp-preview/revision-2/candidate-m5-clearance-6-head-9p6",
+  "camera_scan_thumb_posture_review": "design/thumb-clearance.json"
 }

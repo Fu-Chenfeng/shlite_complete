@@ -1,7 +1,7 @@
 {
-  "angle_degrees": 10,
-  "radial_mm": 90,
-  "axial_mm": -40,
+  "angle_degrees": -8,
+  "radial_mm": 100,
+  "axial_mm": 40,
   "lateral_mm": 35.11223550686019,
   "forearm_from_optical_mm": [
     [
@@ -12,15 +12,15 @@
     ],
     [
       0.0,
-      -0.984807753012208,
-      -0.17364817766693033,
-      -90.0
+      -0.9902680687415704,
+      0.13917310096006544,
+      -100.0
     ],
     [
       0.0,
-      -0.17364817766693033,
-      0.984807753012208,
-      -40.0
+      0.13917310096006544,
+      0.9902680687415704,
+      40.0
     ],
     [
       0.0,
@@ -31,31 +31,49 @@
   ],
   "camera_scan_overrides": {
     "mount_translation": [
-      -0.04,
+      0.04,
       -0.03511223550686019,
-      0.09
+      0.1
     ],
     "mount_forward": [
-      0.984807753012208,
+      0.9902680687415704,
       0.0,
-      0.17364817766693033
+      -0.13917310096006544
     ],
     "mount_up": [
-      0.17364817766693033,
+      -0.13917310096006544,
       -0.0,
-      -0.984807753012208
+      -0.9902680687415704
     ],
-    "roll_degrees": 0.0
+    "roll_degrees": 0.0,
+    "fist_joint_angles": {
+      "rh_FFJ1": 1.2,
+      "rh_FFJ2": 1.5,
+      "rh_FFJ3": 1.5,
+      "rh_FFJ4": 0.0,
+      "rh_MFJ1": 1.2,
+      "rh_MFJ2": 1.5,
+      "rh_MFJ3": 1.5,
+      "rh_MFJ4": 0.0,
+      "rh_RFJ1": 1.2,
+      "rh_RFJ2": 1.5,
+      "rh_RFJ3": 1.5,
+      "rh_RFJ4": 0.0,
+      "rh_THJ1": 0.73,
+      "rh_THJ2": 0.6981317007977318,
+      "rh_THJ4": 0.8726646259971648,
+      "rh_THJ5": 0.3490658503988659
+    }
   },
   "M5_length_mm": 12,
   "M5_hole_centers_forearm_mm": [
     [
-      -78,
+      -67.2,
       0,
       19.5
     ],
     [
-      78,
+      67.2,
       0,
       19.5
     ]
@@ -66,8 +84,8 @@
   ],
   "depth_axis_lateral_offset_mm": 35.11223550686019,
   "camera_mount_socket": "1/4-20 UNC; screw selected separately",
-  "status": "candidate_not_validated",
-  "side_ears": true,
+  "status": "larger_screw_openings_outer_frame_unchanged_collision_check_passed",
+  "side_ears": false,
   "optical_yaw_degrees": 0,
   "slim_back_wall": true,
   "lower_locating_lip": true,
@@ -151,5 +169,85 @@
     "pitch_after_degrees": 10,
     "sideways_camera_orientation_changed": false,
     "collar_changed": false
+  },
+  "recessed_collar": {
+    "source_candidate": "candidate-compact-level-40-p10",
+    "screw_axis_forearm": [
+      0,
+      1,
+      0
+    ],
+    "old_total_width_mm": 170,
+    "total_width_mm": 147.6,
+    "hole_diameter_mm": 6.0,
+    "head_recess_diameter_mm": 9.6,
+    "assumed_socket_cap_head_diameter_mm": 8.5,
+    "assumed_head_height_mm": 5,
+    "head_bearing_Y_mm": 4.6,
+    "split_gap_mm": 1.2,
+    "nut_pocket_across_flats_mm": 8.3,
+    "nut_thickness_mm": 4,
+    "head_web_mm": 4,
+    "nut_web_mm": 2,
+    "under_head_to_far_nut_face_mm": 11.2,
+    "screw_tip_beyond_nut_mm": 0.8,
+    "head_radial_clearance_mm": 0.55,
+    "camera_pose_changed": false,
+    "head_access": "+Y driver channel",
+    "nut_access": "-Y hexagonal insertion channel",
+    "nut_retention": "hexagonal anti-rotation pocket; hold nut during assembly",
+    "collar_mesh": "one boolean-unioned closed solid per half",
+    "manufacturing_status": "fit concept; tolerances and strength not physically verified"
+  },
+  "hand_side_placement": {
+    "source_candidate": "candidate-recessed-m5",
+    "positive_forearm_Z": "toward hand",
+    "negative_forearm_Z": "toward UR5 arm",
+    "camera_shift_toward_hand_mm": 80,
+    "support_Z_extent_mm": [
+      2.9907312397450383,
+      39.32555195961637
+    ],
+    "camera_envelope_Z_extent_mm": [
+      17.70732247126789,
+      45.99781645758957
+    ],
+    "collar_and_locator_unchanged": true,
+    "learning_crop_alignment_preserved_at_optical_depth_m": 0.4,
+    "purpose": "keep camera and support entirely on hand side of wrist bending region"
+  },
+  "thumb_crop_clearance": {
+    "source_candidate": "candidate-handside-40-r100-inward8",
+    "camera_and_frame_changed": false,
+    "base_joint_targets_degrees": {
+      "rh_THJ5": 20,
+      "rh_THJ4": 50
+    },
+    "distal_thumb_joints_changed": false,
+    "projected_thumb_margin_pixels": 22.328481396149954,
+    "criterion": "No thumb geometry in the full 300x300 learning crop; object-only clearance is insufficient.",
+    "thumb_crop_pixels": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "validated": true
+  },
+  "screw_opening_revision": {
+    "source_candidate": "candidate-thumb-clear-20-50",
+    "shaft_hole_diameter_before_mm": 5.5,
+    "shaft_hole_diameter_after_mm": 6.0,
+    "head_entry_diameter_before_mm": 9.1,
+    "head_entry_diameter_after_mm": 9.6,
+    "outer_frame_dimensions_unchanged": true,
+    "camera_mount_screw_hole_diameter_unchanged_mm": 6.8,
+    "M5_screw_length_unchanged_mm": 12,
+    "nut_pocket_across_flats_unchanged_mm": 8.3,
+    "camera_pose_unchanged": true,
+    "hole_centers_unchanged": true,
+    "hardware_unchanged": true,
+    "support_and_locator_unchanged": true
   }
 }
