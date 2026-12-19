@@ -344,10 +344,11 @@ preserving the optical center and viewing direction. Set it to `0` for the
 original DefMapSim image orientation. Camera calibration
 is relative to **ra_flange**: `mount_translation` is the depth optical center;
 `mount_forward` and `mount_up` define its viewing direction and roll. The compact
-D435 assembly has its optical center at `[0.04, -0.0351122355, 0.10]` m in flange
-coordinates and uses `roll_degrees: 0` for DefMapSim orientation. Its case is
-level left/right with 8° pitch toward the hand axis. The camera and support
-sit on the hand side of the wrist plane.
+D435 assembly has its optical center at `[0.0665, -0.0351122355, -0.083]` m in flange
+coordinates and uses `roll_degrees: 0` for DefMapSim orientation. It has zero mount
+pitch and sideways cant. The rear collar carries the camera above its rectangular
+cable opening; the camera case is offset to centre the 300×300 learning crop on
+the hand centreline at 0.4 m.
 The printed collar, locating strip, support and M5×12 fasteners are fixed to
 `rh_forearm`; the physical camera is `d435_link`, with
 `d435_depth_optical_frame` at the calibrated left-IR viewpoint. Geometry is

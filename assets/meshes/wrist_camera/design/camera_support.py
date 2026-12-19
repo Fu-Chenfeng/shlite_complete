@@ -1,7 +1,8 @@
 """Regenerate the hand-side camera seat and planning envelope from mount.json.
 
-Coordinates are mm internally; STL exports are metres in rh_forearm. NumPy is
-the only dependency. This remains fit geometry, without strength qualification.
+Coordinates are mm internally; STL exports are metres in rh_forearm. Requires
+NumPy; the upper-crossbar style also uses manifold3d==3.3.2. This remains fit
+geometry, without strength qualification.
 """
 from pathlib import Path
 import argparse
@@ -11,7 +12,40 @@ import struct
 import numpy as np
 
 
+def upper_crossbar(info):
+    """Closed bracket on the rear cable bridge, with the camera above its exit."""
+    import manifold3d as m
+    t = np.asarray(info['forearm_from_optical_mm'], dtype=float)
+    np.testing.assert_allclose(t[:3, :3], [[-1, 0, 0], [0, 0, 1], [0, 1, 0]], atol=1e-12)
+    def triangles(solid):
+        mesh = solid.to_mesh()
+        return np.asarray(mesh.vert_properties)[:, :3][np.asarray(mesh.tri_verts)].astype(float)
+    def solid(tri):
+        if np.einsum('ij,ij->', tri[:, 0], np.cross(tri[:, 1], tri[:, 2])) < 0:
+            tri = tri[:, [0, 2, 1]]
+        vertices, indices = np.unique(tri.reshape(-1, 3), axis=0, return_inverse=True)
+        result = m.Manifold(m.Mesh(vertices.astype(np.float32), indices.reshape(-1, 3).astype(np.uint32)))
+        assert result.status() == m.Error.NoError
+        return result
+    cx = t[0, 3]-17.5
+    wall = m.Manifold.cube([25., 4., 33.]).translate([cx-12.5, 57., 50.])
+    seat_local = m.Manifold.cube([39., 4., 23.]).translate([-2., 12.5, -26.])
+    seat = solid(triangles(seat_local) @ t[:3, :3].T+t[:3, 3])
+    socket = np.array([17.5, 12.5, -10.6]) @ t[:3, :3].T+t[:3, 3]
+    bore = m.Manifold.cylinder(6., 3.4, circular_segments=96).translate([socket[0], socket[1], 78.])
+    bracket = (wall+seat)-bore
+    assert bracket.status() == m.Error.NoError and len(bracket.decompose()) == 1
+    flags = np.array([[0,0,0],[1,0,0],[1,1,0],[0,1,0],
+                      [0,0,1],[1,0,1],[1,1,1],[0,1,1]], dtype=bool)
+    points = np.where(flags, [62.5,12.5,4.3], [-27.5,-12.5,-20.755]) @ t[:3, :3].T+t[:3, 3]
+    faces = np.array([[0,3,2],[0,2,1],[4,5,6],[4,6,7],[0,1,5],[0,5,4],
+                      [1,2,6],[1,6,5],[2,3,7],[2,7,6],[3,0,4],[3,4,7]])
+    return {'support': triangles(bracket), 'camera_envelope': points[faces]}
+
+
 def generate(info):
+    if info.get('support_design', {}).get('style') == 'upper_crossbar':
+        return upper_crossbar(info)
     transform = np.asarray(info['forearm_from_optical_mm'])
     def camera(p):
         return np.asarray(p) @ transform[:3, :3].T + transform[:3, 3]

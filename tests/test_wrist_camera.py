@@ -107,23 +107,37 @@ class WristCameraTest(unittest.TestCase):
             self.assertTrue(np.all(np.unique(edges, axis=0, return_counts=True)[1] == 2), name)
             self.assertLessEqual(np.max(np.abs(vertices[:, 0])), 73.801)
             bounds = ([[-73.8,-59.9026,-4.4],[73.8,-.6,31]] if name == 'collar_left'
-                      else [[-73.8,.6,6],[73.8,58.3998,31]])
+                      else [[-73.8,.6,6],[73.8,58.3998,54]])
             np.testing.assert_allclose([vertices.min(0),vertices.max(0)],bounds,atol=1e-4)
             for x in [-67.2, 67.2]:
                 y = -1.6 if name == 'collar_left' else 2.6
                 self.assertFalse(inside(tri, [x, y, 19.5]), 'M5 bore blocked')
-                self.assertFalse(inside(tri, [x, y, 22.4]), '6 mm shaft clearance too small')
-                self.assertTrue(inside(tri, [x, y, 22.65]), 'shaft opening enlarged too far')
+                self.assertFalse(inside(tri, [x, y, 22.7]), '6.5 mm shaft clearance too small')
+                self.assertTrue(inside(tri, [x, y, 22.9]), 'shaft opening enlarged too far')
                 self.assertTrue(inside(tri, [x, y, 23.5]), 'bearing web missing')
                 recess_y = -4.6 if name == 'collar_left' else 7.1
                 self.assertFalse(inside(tri, [x, recess_y, 23.5]), 'recess blocked')
                 if name == 'collar_right':
-                    self.assertFalse(inside(tri, [x, recess_y, 24.2]), '9.6 mm head entry too small')
-                    self.assertTrue(inside(tri, [x, recess_y, 24.5]), 'head entry enlarged too far')
+                    self.assertFalse(inside(tri, [x, recess_y, 25.55]), '12.2 mm head entry too small')
+                    self.assertTrue(inside(tri, [x, recess_y, 25.8]), 'head entry enlarged too far')
                 else:
-                    self.assertTrue(inside(tri, [x, recess_y, 24.2]), 'nut pocket changed')
+                    self.assertFalse(inside(tri, [x+5.2, recess_y, 24.7]), 'square nut corners blocked')
+                    self.assertTrue(inside(tri, [x, recess_y, 25.0]), 'square pocket enlarged too far')
                 self.assertTrue(inside(tri, [x, recess_y, 25.8]), 'recess wall missing')
                 self.assertFalse(inside(tri, [np.sign(x)*59, y, 19.5]), 'adapter bore filled')
+
+    def test_rear_cable_exit_is_open_and_raised_bridge_is_retained(self):
+        tri = stl_mm('collar_right')
+        # Check the full 50 x 40 mm clear rectangle, including its corners,
+        # against actual exported triangles rather than generator parameters.
+        for x, y, z in itertools.product([-24.95, 0, 24.95], [54, 56, 58], [6.05, 25, 45.95]):
+            self.assertFalse(inside(tri, [x, y, z]), 'cable exit blocked')
+        self.assertFalse(inside(tri, [0, 56, 0]), 'cable cannot enter from arm side')
+        self.assertTrue(inside(tri, [0, 56, 50]), 'raised bridge missing')
+        for x in [-26, 26]:
+            self.assertTrue(inside(tri, [x, 56, 47]), 'unwanted circular cable cutout')
+        for x in [-30, 30]:
+            self.assertTrue(inside(tri, [x, 56, 40]), 'bridge leg missing')
 
     def test_simulation_meshes_match_reviewed_asset_hashes(self):
         folder = ROOT / 'assets/meshes/wrist_camera'
@@ -152,6 +166,43 @@ class WristCameraTest(unittest.TestCase):
         flange_from_forearm = np.array([[0, 0, 1, 0], [-1, 0, 0, 0], [0, -1, 0, 0], [0, 0, 0, 1]])
         np.testing.assert_allclose(flange_from_forearm @ actual,
             camera_targets(load_config())['flange_from_optical'], atol=1e-12)
+
+    def test_learning_crop_is_centred_on_hand_and_cable_exit_is_clear(self):
+        folder = ROOT / 'assets/meshes/wrist_camera'
+        info = json.loads((folder/'mount.json').read_text())
+        t = np.asarray(info['forearm_from_optical_mm'])
+        np.testing.assert_allclose(t[:3, :3], [[-1, 0, 0], [0, 0, 1], [0, 1, 0]], atol=1e-12)
+        calibration = info['learning_crop_alignment']
+        color_point = np.asarray(calibration['color_crop_ray'])*calibration['reference_color_distance_m']
+        depth_point = np.asarray(calibration['depth_from_color']) @ np.r_[color_point, 1]
+        forearm = self.poses['d435_depth_optical_frame'] @ depth_point
+        self.assertAlmostEqual(forearm[0], 0, places=10)
+        self.assertGreater(abs((t @ [17.5, 0, -8.2275, 1])[0]), 10, 'Case must remain offset for crop alignment')
+        self.assertGreaterEqual(stl_mm('support')[:, :, 2].min(), 46)
+        self.assertGreaterEqual((t @ [0, -12.5, 0, 1])[2], 54-1e-9)
+
+    def test_printable_rear_part_carries_camera_and_keeps_its_socket_open(self):
+        folder = ROOT / 'assets/meshes/wrist_camera'
+        manifest = json.loads((folder/'printable/print-validation.json').read_text())
+        self.assertEqual(manifest['print_components'], {
+            '01_front_frame': ['collar_left', 'locator_strip'],
+            '02_rear_clamp': ['collar_right', 'support']})
+        self.assertEqual(manifest['camera_support_print_part'], '02_rear_clamp')
+        info = json.loads((folder/'mount.json').read_text())
+        t = np.asarray(info['forearm_from_optical_mm'])
+        for name, part in manifest['parts'].items():
+            path = folder/'printable'/part['file']
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), part['sha256'])
+            data = path.read_bytes();count = struct.unpack_from('<I', data, 80)[0]
+            dtype = np.dtype([('n', '<f4', (3,)), ('tri', '<f4', (3, 3)), ('a', '<u2')])
+            tri = np.ndarray(count, dtype=dtype, buffer=data, offset=84)['tri'].astype(float)
+            tri -= np.asarray(part['translation_from_forearm_mm'])
+            socket = t @ [17.5, 14.5, -10.6, 1]
+            self.assertFalse(inside(tri, socket[:3]), 'Camera screw opening blocked')
+            web = (t @ [22.5, 14.5, -10.6, 1])[:3]
+            self.assertEqual(inside(tri, web), name == '02_rear_clamp')
+            for x, y, z in itertools.product([-24.95, 0, 24.95], [56, 70, 79.95], [6.05, 25, 45.95]):
+                self.assertFalse(inside(tri, [x, y, z]), 'Print union blocks hand-cable exit')
 
     def test_official_mesh_uses_the_same_depth_optical_coordinates_as_review(self):
         visual = self.robot.find("link[@name='d435_link']/visual")

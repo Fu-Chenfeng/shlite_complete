@@ -35,12 +35,12 @@ camera_scan:
   reference_offset_right: 0.035  # Reference is 3.5 cm right of depth optical center.
   # tofuprintfinal convex-hull center in mesh-local metres; update for another model.
   object_center_local: [-0.0004370113, -0.000512874, 0.0014823601]
-  # Hand-side printed mount: d435_depth_optical_frame relative to ra_flange.
-  # Camera level left/right, 8-degree pitch toward hand axis; 0.4 m views unchanged.
+  # Upper-crossbar mount: d435_depth_optical_frame relative to ra_flange.
+  # Zero pitch/roll; the 300x300 depth crop aligns with the hand at 0.4 m.
   # Geometry is bundled in config/wrist_camera.urdf.xacro and assets/meshes/wrist_camera.
-  mount_translation: [0.04, -0.03511223550686019, 0.1]
-  mount_forward: [0.9902680687415704, 0.0, -0.13917310096006544]
-  mount_up: [-0.13917310096006544, 0.0, -0.9902680687415704]
+  mount_translation: [0.0665, -0.03511223550686018, -0.083]
+  mount_forward: [6.123233995736766e-17, 0.0, -1.0]
+  mount_up: [-1.0, -0.0, -6.123233995736766e-17]
   # Close to this fist before any camera arm motion; keep it through return home.
   # Independent of grasp.joint_angles; distal finger coupling is J1 = 0.8 * J2.
   # Thumb base: THJ5=20 deg, THJ4=50 deg keeps the thumb outside the learning crop.

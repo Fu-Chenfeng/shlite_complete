@@ -1,26 +1,26 @@
 {
-  "angle_degrees": -8,
-  "radial_mm": 100,
-  "axial_mm": 40,
-  "lateral_mm": 35.11223550686019,
+  "angle_degrees": -90.0,
+  "radial_mm": -83.0,
+  "axial_mm": 66.5,
+  "lateral_mm": 35.11223550686017,
   "forearm_from_optical_mm": [
     [
       -1.0,
       0.0,
       0.0,
-      35.11223550686019
+      35.11223550686017
     ],
     [
       0.0,
-      -0.9902680687415704,
-      0.13917310096006544,
-      -100.0
+      -6.123233995736766e-17,
+      1.0,
+      83.0
     ],
     [
       0.0,
-      0.13917310096006544,
-      0.9902680687415704,
-      40.0
+      1.0,
+      6.123233995736766e-17,
+      66.5
     ],
     [
       0.0,
@@ -31,19 +31,19 @@
   ],
   "camera_scan_overrides": {
     "mount_translation": [
-      0.04,
-      -0.03511223550686019,
-      0.1
+      0.0665,
+      -0.03511223550686018,
+      -0.083
     ],
     "mount_forward": [
-      0.9902680687415704,
+      6.123233995736766e-17,
       0.0,
-      -0.13917310096006544
+      -1.0
     ],
     "mount_up": [
-      -0.13917310096006544,
+      -1.0,
       -0.0,
-      -0.9902680687415704
+      -6.123233995736766e-17
     ],
     "roll_degrees": 0.0,
     "fist_joint_angles": {
@@ -84,7 +84,7 @@
   ],
   "depth_axis_lateral_offset_mm": 35.11223550686019,
   "camera_mount_socket": "1/4-20 UNC; screw selected separately",
-  "status": "larger_screw_openings_outer_frame_unchanged_collision_check_passed",
+  "status": "approved production simulation and print geometry; upper crossbar, hand-centred learning crop",
   "side_ears": false,
   "optical_yaw_degrees": 0,
   "slim_back_wall": true,
@@ -108,7 +108,7 @@
       245.5
     ],
     "optical_yaw_degrees": 0,
-    "depth_optical_lateral_mm": 35.11223550686019,
+    "depth_optical_lateral_mm": 35.11223550686017,
     "depth_from_color": [
       [
         0.9999017227929016,
@@ -140,7 +140,7 @@
       0.0011759001390973958,
       1.0
     ],
-    "alignment": "crop-center ray crosses wrist X=0 at depth optical Z=0.4 m; camera width stays parallel to wrist X",
+    "alignment": "Calibrated 300x300 crop centre crosses hand/wrist X=0 at 0.4 m optical depth; camera body intentionally offset.",
     "native_size": [
       848,
       480
@@ -153,7 +153,7 @@
     "production_configuration_modified": false,
     "alignment_depth_optical_z_m": 0.4,
     "reference_color_distance_m": 0.40017306728908186,
-    "camera_orientation": "pitch only; zero lateral cant"
+    "camera_orientation": "zero pitch, roll, and horizontal toe-in; translated for calibrated crop alignment"
   },
   "horizontal_camera_axis_forearm": [
     -1.0,
@@ -179,25 +179,29 @@
     ],
     "old_total_width_mm": 170,
     "total_width_mm": 147.6,
-    "hole_diameter_mm": 6.0,
-    "head_recess_diameter_mm": 9.6,
-    "assumed_socket_cap_head_diameter_mm": 8.5,
+    "hole_diameter_mm": 6.5,
+    "head_recess_diameter_mm": 12.2,
+    "assumed_socket_cap_head_diameter_mm": 10.0,
     "assumed_head_height_mm": 5,
     "head_bearing_Y_mm": 4.6,
     "split_gap_mm": 1.2,
-    "nut_pocket_across_flats_mm": 8.3,
-    "nut_thickness_mm": 4,
+    "nut_pocket_across_flats_mm": 10.8,
+    "nut_thickness_mm": 4.5,
     "head_web_mm": 4,
     "nut_web_mm": 2,
-    "under_head_to_far_nut_face_mm": 11.2,
-    "screw_tip_beyond_nut_mm": 0.8,
-    "head_radial_clearance_mm": 0.55,
+    "under_head_to_far_nut_face_mm": 11.7,
+    "screw_tip_beyond_nut_mm": 0.3,
+    "head_radial_clearance_mm": 1.1,
     "camera_pose_changed": false,
-    "head_access": "+Y driver channel",
-    "nut_access": "-Y hexagonal insertion channel",
-    "nut_retention": "hexagonal anti-rotation pocket; hold nut during assembly",
+    "head_access": "+Y driver entry and open outer side",
+    "nut_access": "-Y square insertion channel",
+    "nut_retention": "square anti-rotation pocket; hold nut during assembly",
     "collar_mesh": "one boolean-unioned closed solid per half",
-    "manufacturing_status": "fit concept; tolerances and strength not physically verified"
+    "manufacturing_status": "fit concept; tolerances and strength not physically verified",
+    "nut_shape": "square",
+    "nut_width_mm": 10.0,
+    "head_entry_outer_skin_removed": true,
+    "thread_engagement": "Metal M5 square nut; plastic clearance bore is unthreaded"
   },
   "hand_side_placement": {
     "source_candidate": "candidate-recessed-m5",
@@ -235,7 +239,25 @@
     ],
     "validated": true
   },
-  "screw_opening_revision": {
+  "unconfirmed_dimensions": [],
+  "cable_relief": {
+    "side": "centre of thin +Y collar half",
+    "width_mm": 50.0,
+    "height_mm": 40.0,
+    "corner_radius_mm": 0.0,
+    "z_min_mm": 6.0,
+    "z_max_mm": 46.0,
+    "upper_bridge_mm": 8.0,
+    "entry": "open to -Z; insert existing cables without unplugging",
+    "physical_cable_measurements_confirmed": false,
+    "bridge_top_mm": 54.0,
+    "leg_width_mm": 8.0,
+    "corner_style": "plain rectangular opening; no circular corner cutouts",
+    "dimensions_requested_by_user": true,
+    "circular_corner_reliefs": false,
+    "minimum_bridge_mm": 8.0
+  },
+  "previous_screw_opening_revision": {
     "source_candidate": "candidate-thumb-clear-20-50",
     "shaft_hole_diameter_before_mm": 5.5,
     "shaft_hole_diameter_after_mm": 6.0,
@@ -249,5 +271,156 @@
     "hole_centers_unchanged": true,
     "hardware_unchanged": true,
     "support_and_locator_unchanged": true
+  },
+  "hardware_fit_revision": {
+    "date": "2026-12-16",
+    "source_candidate": "candidate-m5-clearance-6-head-9p6",
+    "head_diameter_reported_mm": 10.0,
+    "head_entry_mm": 12.2,
+    "nut_reported_xy_mm": [
+      10.0,
+      10.0
+    ],
+    "nut_channel_xy_mm": [
+      10.8,
+      10.8
+    ],
+    "M5_screw_length_mm": 12,
+    "outer_frame_dimensions_unchanged": false,
+    "camera_pose_and_thumb_posture_unchanged": true,
+    "printed_threads_added": false,
+    "reason": "M5 metal square nuts supply the load-bearing threads; clamp bores stay clearance holes",
+    "unconfirmed_dimensions": [],
+    "nut_thickness_reported_mm": 4.5,
+    "metal_nut_threads_confirmed": true,
+    "cable_opening_requested_mm": [
+      50.0,
+      40.0
+    ],
+    "rear_band_top_before_mm": 31.0,
+    "rear_bridge_top_after_mm": 54.0,
+    "overall_assembly_bounds_unchanged": true,
+    "collar_outer_width_and_radial_envelope_unchanged": true,
+    "cable_corner_cutouts_removed": true,
+    "shaft_clearance_both_halves_mm": 6.5
+  },
+  "shaft_clearance_revision": {
+    "date": "2026-12-16",
+    "before_mm": 6.0,
+    "after_mm": 6.5,
+    "both_halves_updated": true,
+    "printed_thread_added": false,
+    "metal_nut_provides_threads": true,
+    "outside_shape_unchanged": true,
+    "comparison": {
+      "collar_left": {
+        "added_volume_mm3": 0.0,
+        "removed_volume_mm3": 19.603402525082195,
+        "collision_check_preserved_by_material_removal": true
+      },
+      "collar_right": {
+        "added_volume_mm3": 0.00045198996906739553,
+        "removed_volume_mm3": 39.207080598315706,
+        "collision_check_preserved_by_material_removal": true
+      }
+    }
+  },
+  "assembly_access": {
+    "screw_entry": "thin rear half with cable opening; forearm +Y toward -Y",
+    "nut_entry": "front nut-side half; forearm -Y toward +Y",
+    "screw_head_bearing_Y_mm": 4.6,
+    "nut_bearing_Y_mm": -2.6,
+    "nuts_fit_before_camera": true,
+    "assembly_order": [
+      "Fit front half to adapter",
+      "Route cables through rear opening and loosely fit rear half",
+      "Slide square nuts into larger half from -Y",
+      "Insert and tighten M5x12 screws from thin half +Y",
+      "Attach D435 using its separate 1/4-20 screw"
+    ],
+    "driver_access_test_diameter_mm": 8.0,
+    "camera_support_part": "rear collar half (+Y), on upper cable bridge"
+  },
+  "behind_palm_revision": {
+    "palm_frame_optical_mm": [
+      35.11223550686012,
+      128.10233322479942,
+      -0.20548080803482055
+    ],
+    "palm_back_axis": "+Y; fingers curl toward -Y",
+    "pitch_outward_degrees": 90,
+    "support_attached_to": "collar_right raised cable bridge",
+    "camera_width_level": true,
+    "case_rotation_about_forearm_Z_degrees": 0,
+    "production_assets_changed": false,
+    "support_root_forearm_mm": [
+      17.612235506860173,
+      57.0,
+      50.0
+    ]
+  },
+  "near_collar_revision": {
+    "source_candidate": "candidate-zero-collar-height-y83-z19p5",
+    "original_collar_position_kept": true,
+    "camera_shift_forearm_mm": [
+      -1.4210854715202004e-14,
+      0.0,
+      47.0
+    ],
+    "support_span_before_mm": 0.0,
+    "support_span_after_mm": 0.0,
+    "camera_orientation_changed": false,
+    "camera_tilt_from_perpendicular_degrees": 0.0,
+    "camera_width_level": true,
+    "collars_hardware_and_locator_unchanged": true,
+    "cable_opening_mm": [
+      50,
+      40
+    ],
+    "cable_opening_intersection_mm3": 0.0
+  },
+  "crossbar_crop_revision": {
+    "date": "2026-12-19",
+    "target": "learning crop aligned with hand centreline; bracket on upper blue crossbar above cable exit",
+    "camera_body_center_forearm_X_mm": 17.655185506860178,
+    "camera_bottom_forearm_Z_mm": 53.99999999999999,
+    "blue_crossbar_top_Z_mm": 54.0,
+    "pitch_degrees": 0.0,
+    "sideways_cant_degrees": 0.0,
+    "horizontal_toe_in_degrees": 0.0,
+    "crop_centre_ray_forearm_X_mm": 0.0,
+    "crop_centre_target_forearm_mm": [
+      0.0,
+      483.0,
+      66.30547190329717
+    ],
+    "camera_case_centering_required": false,
+    "full_cable_exit_clearance_box_mm": [
+      50.0,
+      40.0,
+      40.0
+    ],
+    "hand_cable_exit_intersection_mm3": 0.0,
+    "camera_USB_route": "side exit, ends open",
+    "rear_collar_and_support_connected_components": 1,
+    "same_collar_hardware_and_locator": true,
+    "production_assets_changed": true,
+    "strength_qualified": false,
+    "aligned_quantity": "DefMapSim 300x300 learning crop centre; hand centreline X=0 at 0.4 m optical depth"
+  },
+  "support_design": {
+    "style": "upper_crossbar",
+    "attachment_half": "collar_right",
+    "description": "camera above the upper rear cable bridge; no camera or bracket in the 50x40x40 mm cable exit volume"
+  },
+  "print_components": {
+    "01_front_frame": [
+      "collar_left",
+      "locator_strip"
+    ],
+    "02_rear_clamp": [
+      "collar_right",
+      "support"
+    ]
   }
 }

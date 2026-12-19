@@ -144,36 +144,55 @@ def write_3mf(path, parts, positions):
         archive.writestr('3D/3dmodel.model', xml_bytes(model))
 
 
-def export(output):
+def export(output, assets=ASSETS):
     output.mkdir(parents=True, exist_ok=True)
     source_names = ['collar_left', 'collar_right', 'support', 'locator_strip']
-    source = {name: read_stl(ASSETS/(name+'.stl'))*1000 for name in source_names}
-    front_solids = [to_solid(c) for name in ['collar_left', 'support', 'locator_strip'] for c in components(source[name])]
-    front = m.Manifold.batch_boolean(front_solids, m.OpType.Add)
-    back = to_solid(source['collar_right'])
-    assert front.status() == back.status() == m.Error.NoError
-    assert len(front.decompose()) == len(back.decompose()) == 1
-    assembly = {'01_front_frame': triangles(front), '02_rear_clamp': triangles(back)}
-    expected_front = np.concatenate([source[n] for n in ['collar_left', 'support', 'locator_strip']])
-    for actual, expected in [(assembly['01_front_frame'], expected_front), (assembly['02_rear_clamp'], source['collar_right'])]:
+    source = {name: read_stl(assets/(name+'.stl'))*1000 for name in source_names}
+    info = json.loads((assets/'mount.json').read_text())
+    groups = info.get('print_components', {'01_front_frame': ['collar_left', 'support', 'locator_strip'],
+                                         '02_rear_clamp': ['collar_right']})
+    assert set(groups) == {'01_front_frame', '02_rear_clamp'}
+    assert sorted(n for names in groups.values() for n in names) == sorted(source_names)
+    assembly = {}
+    for name, names in groups.items():
+        solid = m.Manifold.batch_boolean([to_solid(c) for n in names for c in components(source[n])], m.OpType.Add)
+        assert solid.status() == m.Error.NoError and len(solid.decompose()) == 1, name
+        assembly[name] = triangles(solid)
+        actual, expected = assembly[name], np.concatenate([source[n] for n in names])
         np.testing.assert_allclose(actual.min((0, 1)), expected.min((0, 1)), atol=1e-4)
         np.testing.assert_allclose(actual.max((0, 1)), expected.max((0, 1)), atol=1e-4)
-    # Confirm all screw passages survive unioning the front components.
+    # Confirm all screw passages survive unioning either print group.
     # Point tests use a local ray-parity implementation below; no ROS needed.
-    info = json.loads((ASSETS/'mount.json').read_text())
+    hardware = info['recessed_collar']
     t = np.asarray(info['forearm_from_optical_mm'])
     camera_hole = np.array([17.5, 14.5, -10.6]) @ t[:3, :3].T+t[:3, 3]
-    assert not inside(assembly['01_front_frame'], camera_hole), 'Camera screw bore blocked by union'
+    camera_part = next(name for name, names in groups.items() if 'support' in names)
+    assert not inside(assembly[camera_part], camera_hole), 'Camera screw bore blocked by union'
+    camera_web = np.array([17.5+5., 14.5, -10.6]) @ t[:3, :3].T+t[:3, 3]
+    assert inside(assembly[camera_part], camera_web), 'Camera seat missing around screw bore'
     for x in [-67.2, 67.2]:
         assert not inside(assembly['01_front_frame'], [x, -1.6, 19.5]), 'Front M5 bore blocked'
         assert not inside(assembly['02_rear_clamp'], [x, 2.6, 19.5]), 'Rear M5 bore blocked'
     parts = {}; manifest = {'units': 'millimeter', 'source_mesh_units': 'metre',
-        'conversion_factor': 1000, 'outer_frame_dimensions_unchanged': True,
-        'screw_holes_mm': 6.0, 'head_entries_mm': 9.6, 'M5_screw_length_mm': 12,
+        'conversion_factor': 1000,
+        'matches_approved_simulation_mesh_bounds': True,
+        'camera_pose_forearm_mm': info['forearm_from_optical_mm'],
+        'screw_holes_mm': hardware['hole_diameter_mm'],
+        'head_entries_mm': hardware['head_recess_diameter_mm'],
+        'screw_head_diameter_mm': hardware['assumed_socket_cap_head_diameter_mm'],
+        'M5_screw_length_mm': info['M5_length_mm'],
+        'nut_shape': hardware.get('nut_shape', 'hexagonal'),
+        'nut_width_mm': hardware.get('nut_width_mm', 8.0),
+        'nut_channel_width_mm': hardware['nut_pocket_across_flats_mm'],
+        'nut_thickness_mm': hardware['nut_thickness_mm'],
+        'thread_engagement': 'M5 metal nut; smooth clearance bores in printed parts',
+        'assembly_access': info.get('assembly_access'),
+        'cable_relief': info.get('cable_relief'),
+        'unconfirmed_dimensions': info.get('unconfirmed_dimensions', []),
         'camera_screw_hole_mm': 6.8, 'hardware_included_in_print_parts': False,
-        'front_components': ['collar_left', 'support', 'locator_strip'],
+        'print_components': groups, 'camera_support_print_part': camera_part,
         'physical_fit_and_strength_validated': False, 'parts': {},
-        'source_sha256': {name+'.stl': hashlib.sha256((ASSETS/(name+'.stl')).read_bytes()).hexdigest() for name in source_names}}
+        'source_sha256': {name+'.stl': hashlib.sha256((assets/(name+'.stl')).read_bytes()).hexdigest() for name in source_names}}
     for name, tri in assembly.items():
         offset = -tri.min((0, 1))
         oriented = tri+offset
@@ -218,8 +237,9 @@ def print_notes(manifest):
         rows.append(part['file']+' : '+' x '.join('%.2f' % d for d in part['dimensions_mm'])+' mm')
     return '\n'.join([
         'SHLITE D435 MOUNT - MILLIMETRE PRINT FILES', '',
-        'Print one front frame and one rear clamp. The front frame combines the',
-        'collar half, camera support and anti-slide strip into one watertight solid.',
+        'Print one front frame and one rear clamp. Components in each closed part:',
+        *[name+': '+', '.join(parts) for name, parts in manifest['print_components'].items()],
+        'The camera bracket is integrated with '+manifest['camera_support_print_part']+'.',
         'The 3MF contains both parts as separate objects with an 8 mm layout gap.',
         'It includes geometry only, without a printer profile or generated supports.', '',
         *rows, '',
@@ -227,13 +247,26 @@ def print_notes(manifest):
         'are in metres and are not the files to send directly to a slicer.',
         'Each print part is translated onto Z=0, with the collar base down.',
         'Inspect overhangs and provide build-plate supports below the camera cradle.',
-        'Avoid filling the screw bores and hex nut insertion channels with supports.', '',
-        'Hardware: two M5x12 socket-cap screws (8.5 mm head diameter, 5 mm head height)',
-        'and two M5 nuts (8 mm across flats, approximately 4 mm thick), no washers.',
+        'Avoid filling the screw bores, nut channels and cable relief with supports.', '',
+        'Hardware: two M5x12 screws (%.1f mm head diameter, provisionally 5 mm high)' % manifest['screw_head_diameter_mm'],
+        'and two %s M5 nuts (%.1f mm wide, %.1f mm thick), no washers.' %
+            (manifest['nut_shape'], manifest['nut_width_mm'], manifest['nut_thickness_mm']),
+        'The metal nuts provide the M5 threads. The printed clamp holes are smooth',
+        'clearance bores; do not tap them or add another thread in the plastic.',
+        'Screw heads enter from the thin rear/cable half (+Y). Square nuts enter',
+        'the front nut-side half from -Y. Fit the collar around',
+        'the cables, insert the nuts, tighten the M5x12 screws, then attach',
+        'the camera. This keeps the nut insertion side accessible.',
         'The camera uses its separate 1/4-20 mounting screw; select its engagement',
         'length for the actual camera. Metal hardware and camera are not printed.', '',
-        'M5 through-holes: 6.0 mm. Head entry: 9.6 mm. Nut channel: 8.3 mm across flats.',
-        'Camera mounting hole: 6.8 mm. Outer frame size and camera pose are unchanged.', '',
+        'M5 through-holes: %.1f mm. Head entry: %.1f mm. Nut channel: %.1f mm wide.' %
+            (manifest['screw_holes_mm'], manifest['head_entries_mm'], manifest['nut_channel_width_mm']),
+        'Cable relief: '+json.dumps(manifest['cable_relief']),
+        'Dimensions awaiting physical confirmation: '+(', '.join(manifest['unconfirmed_dimensions']) or 'none'),
+        'Camera mounting hole: 6.8 mm. The camera bracket sits on the rear upper bridge.',
+        'The complete 50 x 40 mm hand-cable exit stays below the camera and bracket.',
+        'Camera USB exits from its side. Its 300 x 300 learning crop is aligned',
+        'with the hand centreline at 0.4 m; the camera case is intentionally offset.', '',
         'Mesh validity and screw passages were checked. This is a fit prototype:',
         'physical fit, material, print tolerances and load strength require testing.', '',
         '3MF format reference: https://github.com/3MFConsortium/spec_core', ''])
@@ -242,4 +275,7 @@ def print_notes(manifest):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output_directory', type=Path)
-    export(parser.parse_args().output_directory)
+    parser.add_argument('--assets', type=Path, default=ASSETS,
+                        help='Source mesh directory containing mount.json')
+    args = parser.parse_args()
+    export(args.output_directory, args.assets)

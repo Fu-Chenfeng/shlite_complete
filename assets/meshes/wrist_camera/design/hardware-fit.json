@@ -1,0 +1,103 @@
+{
+  "check_date": "2026-12-16",
+  "date": "2026-12-16",
+  "source_candidate": "candidate-m5-clearance-6-head-9p6",
+  "head_diameter_reported_mm": 10.0,
+  "head_entry_mm": 12.2,
+  "nut_reported_xy_mm": [
+    10.0,
+    10.0
+  ],
+  "nut_channel_xy_mm": [
+    10.8,
+    10.8
+  ],
+  "M5_screw_length_mm": 12,
+  "outer_frame_dimensions_unchanged": false,
+  "camera_pose_and_thumb_posture_unchanged": true,
+  "printed_threads_added": false,
+  "reason": "M5 metal square nuts supply the load-bearing threads; clamp bores stay clearance holes",
+  "unconfirmed_dimensions": [],
+  "nut_thickness_reported_mm": 4.5,
+  "metal_nut_threads_confirmed": true,
+  "cable_opening_requested_mm": [
+    50.0,
+    40.0
+  ],
+  "rear_band_top_before_mm": 31.0,
+  "rear_bridge_top_after_mm": 54.0,
+  "overall_assembly_bounds_unchanged": true,
+  "collar_outer_width_and_radial_envelope_unchanged": true,
+  "cable_corner_cutouts_removed": true,
+  "shaft_clearance_both_halves_mm": 6.5,
+  "cable_relief": {
+    "side": "centre of thin +Y collar half",
+    "width_mm": 50.0,
+    "height_mm": 40.0,
+    "corner_radius_mm": 0.0,
+    "z_min_mm": 6.0,
+    "z_max_mm": 46.0,
+    "upper_bridge_mm": 8.0,
+    "entry": "open to -Z; insert existing cables without unplugging",
+    "physical_cable_measurements_confirmed": false,
+    "bridge_top_mm": 54.0,
+    "leg_width_mm": 8.0,
+    "corner_style": "plain rectangular opening; no circular corner cutouts",
+    "dimensions_requested_by_user": true,
+    "circular_corner_reliefs": false,
+    "minimum_bridge_mm": 8.0
+  },
+  "assembly_access": {
+    "screw_entry": "thin rear half with cable opening; forearm +Y toward -Y",
+    "nut_entry": "larger front half with camera support; forearm -Y toward +Y",
+    "screw_head_bearing_Y_mm": 4.6,
+    "nut_bearing_Y_mm": -2.6,
+    "nuts_fit_before_camera": true,
+    "assembly_order": [
+      "Fit front half to adapter",
+      "Route cables through rear opening and loosely fit rear half",
+      "Slide square nuts into larger half from -Y",
+      "Insert and tighten M5x12 screws from thin half +Y",
+      "Attach D435 using its separate 1/4-20 screw"
+    ],
+    "driver_access_test_diameter_mm": 8.0
+  },
+  "solids": {
+    "collar_left": {
+      "closed_edge_incidence": true,
+      "connected_components": 1,
+      "bounds_mm": [
+        [
+          -73.80000305175781,
+          -59.9025993347168,
+          -4.400000095367432
+        ],
+        [
+          73.80000305175781,
+          -0.6000000238418579,
+          31.0
+        ]
+      ],
+      "volume_mm3": 48150.588615371205,
+      "triangles": 1558
+    },
+    "collar_right": {
+      "closed_edge_incidence": true,
+      "connected_components": 1,
+      "bounds_mm": [
+        [
+          -73.80000305175781,
+          0.6000000238418579,
+          6.0
+        ],
+        [
+          73.80000305175781,
+          58.39979934692383,
+          54.0
+        ]
+      ],
+      "volume_mm3": 18964.77685479298,
+      "triangles": 1882
+    }
+  }
+}

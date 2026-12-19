@@ -1,0 +1,39 @@
+{
+  "check_date": "2026-12-19",
+  "units": "millimeter",
+  "screw_entry": "+Y thin rear/cable half",
+  "nut_entry": "-Y front nut-side half",
+  "camera_support_part": "02_rear_clamp",
+  "camera_assembly_order": "tighten collar screws and nuts, then attach camera using its separate 1/4-20 screw",
+  "shaft_hole_nominal_diameter_mm": 6.5,
+  "passage_check_diameter_mm": 6.48,
+  "square_nut_mm": [
+    10,
+    10,
+    4.5
+  ],
+  "screw_head_diameter_mm": 10,
+  "driver_diameter_checked_mm": 8,
+  "solid_intersections_mm3": {
+    "left_6p48mm_shaft_passage_vs_01_front_frame": 0.0,
+    "left_6p48mm_shaft_passage_vs_02_rear_clamp": 0.0,
+    "left_square_nut_insertion_vs_01_front_frame": 0.0,
+    "left_square_nut_insertion_vs_02_rear_clamp": 0.0,
+    "left_10mm_head_insertion_vs_01_front_frame": 0.0,
+    "left_10mm_head_insertion_vs_02_rear_clamp": 0.0,
+    "left_8mm_driver_access_vs_01_front_frame": 0.0,
+    "left_8mm_driver_access_vs_02_rear_clamp": 0.0,
+    "right_6p48mm_shaft_passage_vs_01_front_frame": 0.0,
+    "right_6p48mm_shaft_passage_vs_02_rear_clamp": 0.0,
+    "right_square_nut_insertion_vs_01_front_frame": 0.0,
+    "right_square_nut_insertion_vs_02_rear_clamp": 0.0,
+    "right_10mm_head_insertion_vs_01_front_frame": 0.0,
+    "right_10mm_head_insertion_vs_02_rear_clamp": 0.0,
+    "right_8mm_driver_access_vs_01_front_frame": 0.0,
+    "right_8mm_driver_access_vs_02_rear_clamp": 0.0,
+    "6p78mm_camera_screw_passage_vs_01_front_frame": 0.0,
+    "6p78mm_camera_screw_passage_vs_02_rear_clamp": 0.0,
+    "50x40mm_hand_cable_exit_vs_01_front_frame": 0.0,
+    "50x40mm_hand_cable_exit_vs_02_rear_clamp": 0.0
+  }
+}

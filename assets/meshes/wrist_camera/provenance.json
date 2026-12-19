@@ -1,5 +1,5 @@
 {
-  "source_design": "output/camera-clamp-preview/revision-2/candidate-m5-clearance-6-head-9p6",
+  "source_design": "output/camera-clamp-preview/revision-2/candidate-zero-upper-crossbar-crop-aligned",
   "camera_source": "https://github.com/realsenseai/realsense-ros/blob/ros2-development/realsense2_description/meshes/d435.dae",
   "camera_license": "Apache-2.0; see LICENSE.realsense-ros",
   "mesh_units": "metres; frame meshes already expressed in rh_forearm",
@@ -7,15 +7,39 @@
   "sensor_status": "Physical visual/collision model and optical TF frames; no image sensor plugin",
   "inertia": "Camera nominal upstream mass 0.075 kg and box inertia; printed mount mass/inertia are simulation approximations.",
   "sha256": {
-    "locator_strip.stl": "ff1b19ec16e3ec54489418fe0ef16a50030602b310ce3af830792d1c6d15ffe0",
+    "locator_strip.stl": "240129c2ea8ce66a1b769f57687fcd9179d7aae96f5275f91827e60b6f92595d",
     "d435.dae": "42f3b66f47a1f8f425a2e4dc07c1d9c283183167d8441f520a15623d98f9bf78",
-    "collar_left.stl": "b2825d86ab12fea3512b353fd5f1e0651de6eb7a62f7383f86ea19bda8d9eb5c",
-    "support.stl": "fd7e390010b9b58d6852324cc928230e9d71ada273b8ac7e3f730eae01d15c68",
-    "collar_right.stl": "dfc1193480b8bc73dded6ceb7669add0268ef76fa46879366b8529a7c128820b",
-    "M5_fasteners.stl": "46a10fe19e0ae80fec38b1b2eb20d6b4d2729109a02f7fc64a4b653a6439781f"
+    "collar_left.stl": "048557bc2ca3d43763bb508ea71744e8d5810fca9e5643f91322d7c98a3f5d70",
+    "support.stl": "54802246796c97895fb62b4f736b79dd5a431c2e9b611fd4a240cd49c1b98518",
+    "collar_right.stl": "5b92e4705ccef7ee9d3a675643799cc90b9d2041ed2a38da194e72b48ec974dd",
+    "M5_fasteners.stl": "98522904374683234556c7ccd9583ab57984d95a3ce855af447a2ea1bbf76d12"
   },
-  "collar_design": "design/recessed_collar.py; 6.0 mm M5 through-holes, 9.6 mm head-entry openings; outer frame unchanged",
-  "support_design": "design/camera_support.py; camera and support on +Z hand side of wrist plane",
-  "geometry_source_design": "output/camera-clamp-preview/revision-2/candidate-m5-clearance-6-head-9p6",
-  "camera_scan_thumb_posture_review": "design/thumb-clearance.json"
+  "collar_design": "design/recessed_collar.py; 6.5 mm shaft clearance through both halves, 12.2 mm open head entries, 10.8 mm square nut channels and 50 x 40 mm cable clearance",
+  "support_design": "design/camera_support.py; upper-crossbar bracket carried by rear collar",
+  "geometry_source_design": "output/camera-clamp-preview/revision-2/candidate-zero-upper-crossbar-crop-aligned",
+  "camera_scan_thumb_posture_review": "design/thumb-clearance.json",
+  "hardware_dimensions": {
+    "M5_screw_length_mm": 12,
+    "head_diameter_mm": 10,
+    "square_nut_mm": [
+      10,
+      10,
+      4.5
+    ],
+    "metal_nut_threads": true
+  },
+  "print_files": "printable/; two millimetre parts, front collar/locator and rear collar/camera bracket",
+  "approved_scan_view_states": "design/scan-view-states.json",
+  "validation": "design/validation.json",
+  "print_components": {
+    "01_front_frame": [
+      "collar_left",
+      "locator_strip"
+    ],
+    "02_rear_clamp": [
+      "collar_right",
+      "support"
+    ]
+  },
+  "source_reproduction": "design/source-reproduction.json"
 }

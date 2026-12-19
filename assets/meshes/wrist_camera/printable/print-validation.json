@@ -2,24 +2,96 @@
   "units": "millimeter",
   "source_mesh_units": "metre",
   "conversion_factor": 1000,
-  "outer_frame_dimensions_unchanged": true,
-  "screw_holes_mm": 6.0,
-  "head_entries_mm": 9.6,
+  "matches_approved_simulation_mesh_bounds": true,
+  "camera_pose_forearm_mm": [
+    [
+      -1.0,
+      0.0,
+      0.0,
+      35.11223550686017
+    ],
+    [
+      0.0,
+      -6.123233995736766e-17,
+      1.0,
+      83.0
+    ],
+    [
+      0.0,
+      1.0,
+      6.123233995736766e-17,
+      66.5
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "screw_holes_mm": 6.5,
+  "head_entries_mm": 12.2,
+  "screw_head_diameter_mm": 10.0,
   "M5_screw_length_mm": 12,
+  "nut_shape": "square",
+  "nut_width_mm": 10.0,
+  "nut_channel_width_mm": 10.8,
+  "nut_thickness_mm": 4.5,
+  "thread_engagement": "M5 metal nut; smooth clearance bores in printed parts",
+  "assembly_access": {
+    "screw_entry": "thin rear half with cable opening; forearm +Y toward -Y",
+    "nut_entry": "front nut-side half; forearm -Y toward +Y",
+    "screw_head_bearing_Y_mm": 4.6,
+    "nut_bearing_Y_mm": -2.6,
+    "nuts_fit_before_camera": true,
+    "assembly_order": [
+      "Fit front half to adapter",
+      "Route cables through rear opening and loosely fit rear half",
+      "Slide square nuts into larger half from -Y",
+      "Insert and tighten M5x12 screws from thin half +Y",
+      "Attach D435 using its separate 1/4-20 screw"
+    ],
+    "driver_access_test_diameter_mm": 8.0,
+    "camera_support_part": "rear collar half (+Y), on upper cable bridge"
+  },
+  "cable_relief": {
+    "side": "centre of thin +Y collar half",
+    "width_mm": 50.0,
+    "height_mm": 40.0,
+    "corner_radius_mm": 0.0,
+    "z_min_mm": 6.0,
+    "z_max_mm": 46.0,
+    "upper_bridge_mm": 8.0,
+    "entry": "open to -Z; insert existing cables without unplugging",
+    "physical_cable_measurements_confirmed": false,
+    "bridge_top_mm": 54.0,
+    "leg_width_mm": 8.0,
+    "corner_style": "plain rectangular opening; no circular corner cutouts",
+    "dimensions_requested_by_user": true,
+    "circular_corner_reliefs": false,
+    "minimum_bridge_mm": 8.0
+  },
+  "unconfirmed_dimensions": [],
   "camera_screw_hole_mm": 6.8,
   "hardware_included_in_print_parts": false,
-  "front_components": [
-    "collar_left",
-    "support",
-    "locator_strip"
-  ],
+  "print_components": {
+    "01_front_frame": [
+      "collar_left",
+      "locator_strip"
+    ],
+    "02_rear_clamp": [
+      "collar_right",
+      "support"
+    ]
+  },
+  "camera_support_print_part": "02_rear_clamp",
   "physical_fit_and_strength_validated": false,
   "parts": {
     "01_front_frame": {
       "watertight": true,
       "consistent_outward_winding": true,
       "connected_components": 1,
-      "triangles": 2106,
+      "triangles": 1654,
       "bounds_mm": [
         [
           0.0,
@@ -28,29 +100,29 @@
         ],
         [
           147.60000610351562,
-          120.4713134765625,
+          59.3026008605957,
           139.39999389648438
         ]
       ],
       "dimensions_mm": [
         147.60000610351562,
-        120.4713134765625,
+        59.3026008605957,
         139.39999389648438
       ],
-      "volume_mm3": 74121.30794938914,
+      "volume_mm3": 54806.51065292069,
       "file": "01_front_frame_mm.stl",
       "translation_from_forearm_mm": [
         73.80000305175781,
-        121.0713119506836,
-        4.40000057220459
+        59.9025993347168,
+        4.400000095367432
       ],
-      "sha256": "300c88b739d3d8ed0f436c140c20b0377a12026a13e59d5d7e77f09025e2d51d"
+      "sha256": "91acc8a5105615d7042a23e31871cbbaa69740724f33c08278d2d23c915fc0d6"
     },
     "02_rear_clamp": {
       "watertight": true,
       "consistent_outward_winding": true,
       "connected_components": 1,
-      "triangles": 1884,
+      "triangles": 2318,
       "bounds_mm": [
         [
           0.0,
@@ -59,30 +131,30 @@
         ],
         [
           147.60000610351562,
-          57.7998046875,
-          25.000001907348633
+          79.4000015258789,
+          77.0
         ]
       ],
       "dimensions_mm": [
         147.60000610351562,
-        57.7998046875,
-        25.000001907348633
+        79.4000015258789,
+        77.0
       ],
-      "volume_mm3": 22429.766128711588,
+      "volume_mm3": 25167.63134258207,
       "file": "02_rear_clamp_mm.stl",
       "translation_from_forearm_mm": [
         73.80000305175781,
         -0.6000000238418579,
         -6.0
       ],
-      "sha256": "2b5b7450c522c9bdfdae187238c96859f07261f299ced740d27eb5d430a515c3"
+      "sha256": "50f14d62c25468945408b05500fb0846e8d31f85c40bb6b75301e1ed78ca985c"
     }
   },
   "source_sha256": {
-    "collar_left.stl": "b2825d86ab12fea3512b353fd5f1e0651de6eb7a62f7383f86ea19bda8d9eb5c",
-    "collar_right.stl": "dfc1193480b8bc73dded6ceb7669add0268ef76fa46879366b8529a7c128820b",
-    "support.stl": "fd7e390010b9b58d6852324cc928230e9d71ada273b8ac7e3f730eae01d15c68",
-    "locator_strip.stl": "ff1b19ec16e3ec54489418fe0ef16a50030602b310ce3af830792d1c6d15ffe0"
+    "collar_left.stl": "048557bc2ca3d43763bb508ea71744e8d5810fca9e5643f91322d7c98a3f5d70",
+    "collar_right.stl": "5b92e4705ccef7ee9d3a675643799cc90b9d2041ed2a38da194e72b48ec974dd",
+    "support.stl": "54802246796c97895fb62b4f736b79dd5a431c2e9b611fd4a240cd49c1b98518",
+    "locator_strip.stl": "240129c2ea8ce66a1b769f57687fcd9179d7aae96f5275f91827e60b6f92595d"
   },
   "three_mf_layout": {
     "model_unit": "millimeter",
@@ -94,31 +166,10 @@
       ],
       "02_rear_clamp": [
         10.0,
-        138.4713134765625
+        77.3026008605957
       ]
     },
     "printer_profile_included": false,
     "supports_included": false
-  },
-  "independent_3mf_validation": {
-    "validator": "lib3mf 2.5.0",
-    "check_date": "2026-12-14",
-    "reader_warnings": 0,
-    "unit": "millimeter",
-    "build_items": 2,
-    "objects": {
-      "01_front_frame": {
-        "manifold_and_oriented": true,
-        "triangle_count": 2106,
-        "dimensions_match_stl": true
-      },
-      "02_rear_clamp": {
-        "manifold_and_oriented": true,
-        "triangle_count": 1884,
-        "dimensions_match_stl": true
-      }
-    },
-    "layout_matches_export": true,
-    "sha256": "c0b51cf4f2263f3465af38739c7de97c4b29abbe3e79863c618150b3f89e695a"
   }
 }

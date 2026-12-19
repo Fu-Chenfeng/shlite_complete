@@ -12,7 +12,7 @@ import moveit_commander
 import tf2_ros
 from tf.transformations import quaternion_matrix, euler_matrix
 from gazebo_msgs.srv import GetModelProperties, GetLinkState
-from moveit_msgs.srv import GetPlanningScene, GetPlanningSceneRequest, GetStateValidity
+from moveit_msgs.srv import GetPlanningScene, GetPlanningSceneRequest, GetStateValidity, GetPositionFK, GetPositionFKRequest
 from moveit_msgs.msg import PlanningSceneComponents
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,21 +77,30 @@ try:
     assert not fixture_contacts, fixture_contacts
     checked_views = []
     provenance = json.loads((ROOT / 'assets/meshes/wrist_camera/provenance.json').read_text())
-    source_tour = ROOT / provenance['source_design'] / 'planned-tour.json'
-    if source_tour.is_file():
-        tour = json.loads(source_tour.read_text())
+    states_file = ROOT / 'assets/meshes/wrist_camera' / provenance['approved_scan_view_states']
+    if states_file.is_file():
+        tour = json.loads(states_file.read_text())
         check = rospy.ServiceProxy('/check_state_validity', GetStateValidity)
-        for action in tour['actions']:
-            if action['view'] is None:
-                continue
-            values = {**tour['configuration']['robot']['home_joints'],
-                      **tour['configuration']['camera_scan']['fist_joint_angles'], **action['target']}
+        fk = rospy.ServiceProxy('/compute_fk', GetPositionFK)
+        for view in tour['views']:
+            values = view['joint_state']
             state = copy.deepcopy(robot.get_current_state())
             state.joint_state.position = [values.get(name, value) for name, value in
                                          zip(state.joint_state.name, state.joint_state.position)]
             result = check(robot_state=state, group_name='')
             assert result.valid, [(c.contact_body_1, c.contact_body_2) for c in result.contacts]
-            checked_views.append(action['view'] * 72)
+            request = GetPositionFKRequest()
+            request.header.frame_id = 'world'
+            request.fk_link_names = ['d435_depth_optical_frame']
+            request.robot_state = state
+            response = fk(request)
+            assert response.error_code.val == 1, response.error_code
+            pose = response.pose_stamped[0].pose
+            actual_view = quaternion_matrix([pose.orientation.x, pose.orientation.y, pose.orientation.z, pose.orientation.w])
+            actual_view[:3, 3] = [pose.position.x, pose.position.y, pose.position.z]
+            np.testing.assert_allclose(actual_view, view['camera_optical_to_world'], atol=1e-4)
+            checked_views.append(view['azimuth_degrees'])
+    assert checked_views == [0, 72, 144, 216, 288], checked_views
     print('WRIST_CAMERA_CHECK=' + json.dumps({'fixed_bodies_in_gazebo':True,
         'optical_tf_matches_planner':True,'camera_body_relative_position_error_m':float(np.linalg.norm(body[:3,3]-expected_body[:3,3])),
         'fixture_collision_rules_checked':True,'fixture_contacts':fixture_contacts,

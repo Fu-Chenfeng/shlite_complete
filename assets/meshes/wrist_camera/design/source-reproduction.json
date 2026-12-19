@@ -1,0 +1,18 @@
+{
+  "check_date": "2026-12-19",
+  "source_generators_independent_of_output": true,
+  "checks": {
+    "collar_left": {
+      "maximum_surface_vertex_difference_mm": 0.0
+    },
+    "collar_right": {
+      "maximum_surface_vertex_difference_mm": 0.0
+    },
+    "M5_fasteners": {
+      "maximum_surface_vertex_difference_mm": 0.0
+    },
+    "support": {
+      "maximum_surface_vertex_difference_mm": 0.0
+    }
+  }
+}

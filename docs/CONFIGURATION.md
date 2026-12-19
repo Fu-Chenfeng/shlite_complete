@@ -96,13 +96,20 @@ session after robot-model changes. The simulation installer also upgrades
 existing containers that previously omitted the assembly.
 `config/wrist_camera.urdf.xacro` defines the optional assembly and the
 fixed attachment to `rh_forearm`; its meshes and approved mount parameters are
-under `assets/meshes/wrist_camera/`. The camera and support sit on the hand side
-of the wrist plane, rather than extending back toward the UR5 arm. Camera width
-stays level left/right, with 8° pitch toward the hand axis. `camera_scan` uses the same flange-to-depth-optical
+under `assets/meshes/wrist_camera/`. The camera bracket is carried by the rear collar, on its upper cable bridge.
+The camera bottom is at forearm Z=54 mm, above the complete 50×40 mm cable exit.
+Its optical origin is `[35.11223550686018, 83, 66.5]` mm in `rh_forearm`, with
+zero pitch, roll and toe-in. The case remains offset so the 300×300 learning-crop
+centre aligns with the hand centreline at 0.4 m. `camera_scan` uses the same flange-to-depth-optical
 transform and zero image roll. Keep these settings consistent when redesigning
 the mount; source assets do not depend on the exploratory `output/` directory.
-The collar uses recessed tangential M5×12 socket cap screws and hexagonal nut
-channels in place of the projecting ears. Its width is 147.6 mm. Dimensions,
+The collar uses recessed tangential M5×12 screws with 10 mm heads and
+10 × 10 × 4.5 mm square nuts. The head entries are 12.2 mm; square nut channels
+are 10.8 mm wide. Both halves have 6.5 mm shaft-clearance holes. Screws enter
+from the thin cable-opening half (+Y); nuts enter from the front nut-side
+half (−Y). The metal nuts supply the threads; printed bores remain smooth.
+A raised bridge in the thin half leaves a 50 × 40 mm cable opening, open toward
+the arm. The collar width remains 147.6 mm. Dimensions,
 assembly assumptions, reproducible collar geometry and validation records are
 in [the collar design notes](../assets/meshes/wrist_camera/design/README.md).
 

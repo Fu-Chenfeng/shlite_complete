@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<!-- Hand-side level D435 mount with recessed M5x12 collar fasteners,
+<!-- Upper-crossbar D435 mount with hand-centred learning crop and M5x12 fasteners,
      fixed to the existing rigid hand adapter.
      Frame STLs are in metres in rh_forearm coordinates. Camera mesh and
      mesh-to-optical placement follow the official RealSense D435 model.
@@ -33,7 +33,7 @@
     <!-- ROS camera body axes: X forward, Y left, Z up. -->
     <joint name="d435_joint" type="fixed">
       <parent link="wrist_camera_mount"/><child link="d435_link"/>
-      <origin xyz="0.03511223550686019 -0.1 0.04" rpy="0 -1.710422666954443 -1.5707963267948966"/>
+      <origin xyz="0.035112235506860177 0.083000000000000004 0.066500000000000004" rpy="3.1415926535897931 0 1.5707963267948966"/>
     </joint>
     <gazebo reference="d435_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
     <link name="d435_link">

@@ -1,0 +1,488 @@
+{
+  "design": "Hand-side D435 with recessed tangential M5x12 split collar",
+  "candidate": "candidate-m5-clearance-6-head-9p6",
+  "check_date": "2026-12-13",
+  "mesh_path_check": {
+    "processed_samples": 2295,
+    "total_samples": 2295,
+    "target_samples": 6,
+    "collision_pair_samples": 0,
+    "path_collision_found": false,
+    "fcl_queries": 100303,
+    "fcl_version": "0.5.0",
+    "motion_executed": false
+  },
+  "recorded_waypoints": 771,
+  "maximum_joint_interpolation_step_degrees": 0.5,
+  "path_source": "output/camera-clamp-preview/revision-2/candidate-m5-clearance-6-head-9p6/planned-tour.json",
+  "checked_view_azimuths_degrees": [
+    0,
+    72,
+    144,
+    216,
+    288
+  ],
+  "closest_external_manipulator_pair": {
+    "part": "collar_left",
+    "robot_geometry": "ra_wrist_3_link:collision",
+    "distance_m": "0.0122604",
+    "sample": "0"
+  },
+  "adapter_surface_clearance_m": {
+    "collar_left": 0.000197807,
+    "collar_right": 0.000377524
+  },
+  "full_manufacturer_camera_mesh_checked": true,
+  "exact_adapter_visual_surface_checked": true,
+  "coarse_adapter_collision_proxy_exception": "collar and locator only; exact adapter surface still checked",
+  "depth": {
+    "renderer": "DefMapSim Isaac Gym",
+    "processing": "unmodified DefMapSim rigid_drop/depth_processing.py",
+    "all_object_views_unoccluded": true,
+    "learning_crops": [
+      {
+        "object_pixels": 16362,
+        "robot_pixels": 4083,
+        "thumb_pixels": 0,
+        "frame_pixels": 0,
+        "camera_pixels": 0,
+        "remaining_robot_label": "base/shoulder background"
+      },
+      {
+        "object_pixels": 11534,
+        "robot_pixels": 0,
+        "thumb_pixels": 0,
+        "frame_pixels": 0,
+        "camera_pixels": 0,
+        "remaining_robot_label": ""
+      },
+      {
+        "object_pixels": 16507,
+        "robot_pixels": 0,
+        "thumb_pixels": 0,
+        "frame_pixels": 0,
+        "camera_pixels": 0,
+        "remaining_robot_label": ""
+      },
+      {
+        "object_pixels": 15661,
+        "robot_pixels": 0,
+        "thumb_pixels": 0,
+        "frame_pixels": 0,
+        "camera_pixels": 0,
+        "remaining_robot_label": ""
+      },
+      {
+        "object_pixels": 13807,
+        "robot_pixels": 0,
+        "thumb_pixels": 0,
+        "frame_pixels": 0,
+        "camera_pixels": 0,
+        "remaining_robot_label": ""
+      }
+    ],
+    "mount_visible_in_full_native_images": true,
+    "learning_crop_xywh": [
+      255,
+      96,
+      300,
+      300
+    ],
+    "all_stereo_and_color_channels_checked": true,
+    "all_learning_crops_thumb_free": true,
+    "thumb_labeled_separately": true,
+    "unchanged_camera_and_thumb_posture_source": "output/camera-clamp-preview/revision-2/candidate-thumb-clear-20-50/depth-render/visibility-report.json",
+    "opening_edit": "Collar insertion openings only; camera pose, support, hardware and thumb posture unchanged. Previous depth validation retained; depth images not rerendered for this edit."
+  },
+  "motion_executed": false,
+  "hardware_fit_confirmed": false,
+  "manufacturing_cad_released": false,
+  "optional_simulation_enabled_by_default": true,
+  "limitations": [
+    "Sampled geometric check, not continuous swept-volume or structural validation.",
+    "Physical fit, screw head dimensions and printing tolerances require confirmation.",
+    "Robot/hand background remains in the learning crops; no segmentation pipeline was added.",
+    "Some extreme independent wrist folds still contact the forearm; unrestricted wrist motion is not guaranteed."
+  ],
+  "axial_stop_check": {
+    "nominal_intersection": false,
+    "relative_mount_positive_Z_mm": 0.5,
+    "positive_Z_contact_part": "collar_left retaining lip",
+    "relative_mount_negative_Z_mm": -0.5,
+    "negative_Z_contact_part": "locator_strip",
+    "method": "offline FCL with exact adapter surface; geometric stops only",
+    "source_candidate": "candidate-recessed-m5; collar and locator meshes unchanged"
+  },
+  "integration_tests": {
+    "mount_tests_passed": 9,
+    "gazebo_conversion_passed": true,
+    "preview_firefox_inspected": true,
+    "preview_chrome_views_and_explode_passed": true,
+    "live_simulation_started": false
+  },
+  "closest_camera_manipulator_pair": {
+    "part": "camera",
+    "robot_geometry": "ra_upper_arm_link:collision",
+    "distance_m": "0.0442841",
+    "sample": "1509"
+  },
+  "closest_support_manipulator_pair": {
+    "part": "support",
+    "robot_geometry": "ra_wrist_3_link:collision",
+    "distance_m": "0.0294788",
+    "sample": "0"
+  },
+  "hand_side_placement": {
+    "source_candidate": "candidate-recessed-m5",
+    "positive_forearm_Z": "toward hand",
+    "negative_forearm_Z": "toward UR5 arm",
+    "camera_shift_toward_hand_mm": 80,
+    "support_Z_extent_mm": [
+      2.9907312397450383,
+      39.32555195961637
+    ],
+    "camera_envelope_Z_extent_mm": [
+      17.70732247126789,
+      45.99781645758957
+    ],
+    "collar_and_locator_unchanged": true,
+    "learning_crop_alignment_preserved_at_optical_depth_m": 0.4,
+    "purpose": "keep camera and support entirely on hand side of wrist bending region"
+  },
+  "collar_and_locator_unchanged": true,
+  "wrist_sweep": {
+    "sample_count": 450,
+    "seed_poses": "candidate-recessed-m5",
+    "ranges": "Each wrist joint varied independently: wrist 1/2 \u00b190 degrees, wrist 3 \u00b1180 degrees, at 10-degree steps; home plus five previous view seeds.",
+    "motion_executed": false,
+    "limitation": "Independent wrist sweeps; may include robot self-collisions. Compare fixture-to-robot interference only.",
+    "old": {
+      "camera_support_contact_samples": 64,
+      "wrist_link_contact_samples": 60,
+      "forearm_contact_samples": 13
+    },
+    "new": {
+      "camera_support_contact_samples": 11,
+      "wrist_link_contact_samples": 0,
+      "forearm_contact_samples": 11
+    }
+  },
+  "stereo_visibility_refinement": {
+    "preserved_prefix_segments": 6,
+    "replanned_segments": 2,
+    "filter": "27 object-region ray targets for left IR, right IR and color; reject arm visual intersections",
+    "motion_executed": false,
+    "requires_new_detailed_path_and_depth_checks": false
+  },
+  "thumb_crop_clearance": {
+    "candidate": "candidate-thumb-clear-20-50",
+    "check_date": "2026-12-13",
+    "simulation_only": true,
+    "motion_executed": false,
+    "camera_or_frame_geometry_changed": false,
+    "optical_viewpoints_changed": false,
+    "thumb_base_joint_targets_degrees": {
+      "rh_THJ5": 20,
+      "rh_THJ4": 50
+    },
+    "thumb_base_joint_targets_radians": {
+      "rh_THJ5": 0.3490658503988659,
+      "rh_THJ4": 0.8726646259971648
+    },
+    "old_base_joint_targets_degrees": {
+      "rh_THJ5": 2.8647889756541165,
+      "rh_THJ4": 69.90085100596043
+    },
+    "distal_thumb_joints_unchanged": true,
+    "numbering": "From palm outward: THJ5, THJ4, fixed THJ3, THJ2, THJ1.",
+    "THJ1_THJ2_only": "Cannot remove the proximal thumb segment, whose pose is upstream of those joints and intersects the learning crop.",
+    "projected_thumb_margin_pixels": 22.328481396149954,
+    "crop_xywh": [
+      255,
+      96,
+      300,
+      300
+    ],
+    "thumb_segmentation_id": 6,
+    "all_learning_crops_thumb_free": true,
+    "learning_crop_results": [
+      {
+        "azimuth_degrees": 0,
+        "object_pixels": 16362,
+        "robot_pixels": 4083,
+        "thumb_pixels": 0,
+        "frame_pixels": 0,
+        "camera_pixels": 0,
+        "remaining_robot_label": "base/shoulder background"
+      },
+      {
+        "azimuth_degrees": 72,
+        "object_pixels": 11534,
+        "robot_pixels": 0,
+        "thumb_pixels": 0,
+        "frame_pixels": 0,
+        "camera_pixels": 0,
+        "remaining_robot_label": ""
+      },
+      {
+        "azimuth_degrees": 144,
+        "object_pixels": 16507,
+        "robot_pixels": 0,
+        "thumb_pixels": 0,
+        "frame_pixels": 0,
+        "camera_pixels": 0,
+        "remaining_robot_label": ""
+      },
+      {
+        "azimuth_degrees": 216,
+        "object_pixels": 15661,
+        "robot_pixels": 0,
+        "thumb_pixels": 0,
+        "frame_pixels": 0,
+        "camera_pixels": 0,
+        "remaining_robot_label": ""
+      },
+      {
+        "azimuth_degrees": 288,
+        "object_pixels": 13807,
+        "robot_pixels": 0,
+        "thumb_pixels": 0,
+        "frame_pixels": 0,
+        "camera_pixels": 0,
+        "remaining_robot_label": ""
+      }
+    ],
+    "all_left_right_color_object_views_unoccluded": true,
+    "remaining_background": "0-degree crop retains base/shoulder; the other four contain no robot geometry.",
+    "full_robot_collision_check": {
+      "motion_executed": false,
+      "status": "passed",
+      "thumb_targets": {
+        "rh_THJ1": 0.73,
+        "rh_THJ2": 0.6981317007977318,
+        "rh_THJ4": 0.8726646259971648,
+        "rh_THJ5": 0.3490658503988659
+      },
+      "maximum_joint_interpolation_step_degrees": 0.5,
+      "unchanged_segments_checked_samples": 1278,
+      "unchanged_segments_source_check": "full-robot-thumb-check.json; all source failures belonged to the replaced arm transition",
+      "replanned_hand_samples": 649,
+      "replanned_arm_samples": 362,
+      "total_checked_tour_samples": 2289,
+      "arm_repair_attempts": [
+        {
+          "attempt": 0,
+          "checked_samples": 362,
+          "contacts": []
+        }
+      ],
+      "replanned_arm_segment": "05_View_216.pkl",
+      "optical_endpoints_changed": false,
+      "camera_or_mount_geometry_changed": false,
+      "collision_pair_fixed": [
+        "ra_forearm_link",
+        "ra_wrist_2_link"
+      ],
+      "remaining_collisions": []
+    },
+    "detailed_frame_camera_mesh_check": {
+      "processed_samples": 2295,
+      "total_samples": 2295,
+      "target_samples": 6,
+      "collision_pair_samples": 0,
+      "path_collision_found": false,
+      "fcl_queries": 100303,
+      "fcl_version": "0.5.0",
+      "motion_executed": false
+    },
+    "validation_limitations": [
+      "Sampled simulation geometry, not a hardware motion test.",
+      "Thumb clearance is for the 300x300 learning crops, not the full native image.",
+      "Object-only visibility does not establish that the learning crop is free of thumb or other robot parts."
+    ]
+  },
+  "full_robot_collision_check": {
+    "motion_executed": false,
+    "status": "passed",
+    "thumb_targets": {
+      "rh_THJ1": 0.73,
+      "rh_THJ2": 0.6981317007977318,
+      "rh_THJ4": 0.8726646259971648,
+      "rh_THJ5": 0.3490658503988659
+    },
+    "maximum_joint_interpolation_step_degrees": 0.5,
+    "unchanged_segments_checked_samples": 1278,
+    "unchanged_segments_source_check": "full-robot-thumb-check.json; all source failures belonged to the replaced arm transition",
+    "replanned_hand_samples": 649,
+    "replanned_arm_samples": 362,
+    "total_checked_tour_samples": 2289,
+    "arm_repair_attempts": [
+      {
+        "attempt": 0,
+        "checked_samples": 362,
+        "contacts": []
+      }
+    ],
+    "replanned_arm_segment": "05_View_216.pkl",
+    "optical_endpoints_changed": false,
+    "camera_or_mount_geometry_changed": false,
+    "collision_pair_fixed": [
+      "ra_forearm_link",
+      "ra_wrist_2_link"
+    ],
+    "remaining_collisions": []
+  },
+  "simulation_integration": {
+    "fixed_bodies_in_gazebo": true,
+    "optical_tf_matches_planner": true,
+    "camera_body_relative_position_error_m": 4.1377645018705376e-07,
+    "fixture_collision_rules_checked": true,
+    "fixture_contacts": [],
+    "full_robot_state_valid": true,
+    "approved_camera_view_states_valid": [
+      0,
+      72,
+      144,
+      216,
+      288
+    ],
+    "motion_executed": false,
+    "check_date": "2026-12-14",
+    "latest_design": "candidate-m5-clearance-6-head-9p6",
+    "assembly_enabled_on_simulation_startup": true,
+    "camera_image_sensor_plugin_added": false,
+    "assets_updated": true,
+    "runtime_refreshed": true
+  },
+  "screw_opening_revision": {
+    "check_date": "2026-12-14",
+    "candidate": "candidate-m5-clearance-6-head-9p6",
+    "source_candidate": "candidate-thumb-clear-20-50",
+    "shaft_hole_diameter_before_mm": 5.5,
+    "shaft_hole_diameter_after_mm": 6.0,
+    "head_entry_diameter_before_mm": 9.1,
+    "head_entry_diameter_after_mm": 9.6,
+    "outer_frame_dimensions_unchanged": true,
+    "camera_mount_screw_hole_diameter_unchanged_mm": 6.8,
+    "M5_screw_length_unchanged_mm": 12,
+    "nut_pocket_across_flats_unchanged_mm": 8.3,
+    "solids": {
+      "collar_left": {
+        "closed_edge_incidence": true,
+        "connected_components": 1,
+        "bounds_mm": [
+          [
+            -73.80000305175781,
+            -59.9025993347168,
+            -4.400000095367432
+          ],
+          [
+            73.80000305175781,
+            -0.6000000238418579,
+            31.0
+          ]
+        ],
+        "volume_mm3": 50965.380143772796,
+        "triangles": 1558,
+        "removed_volume_mm3": 18.035175878204104,
+        "float32_boolean_added_volume_mm3": 0.0,
+        "boolean_roundoff_tolerance_mm3": 0.0001
+      },
+      "collar_right": {
+        "closed_edge_incidence": true,
+        "connected_components": 1,
+        "bounds_mm": [
+          [
+            -73.80000305175781,
+            0.6000000238418579,
+            6.0
+          ],
+          [
+            73.80000305175781,
+            58.39979934692383,
+            31.0
+          ]
+        ],
+        "volume_mm3": 22429.762991319105,
+        "triangles": 1884,
+        "removed_volume_mm3": 277.3057506032263,
+        "float32_boolean_added_volume_mm3": 7.558923955005104e-05,
+        "boolean_roundoff_tolerance_mm3": 0.0001
+      }
+    },
+    "unchanged_part_sha256": {
+      "M5_fasteners": "46a10fe19e0ae80fec38b1b2eb20d6b4d2729109a02f7fc64a4b653a6439781f",
+      "support": "fd7e390010b9b58d6852324cc928230e9d71ada273b8ac7e3f730eae01d15c68",
+      "camera_envelope": "7ee6d6068f8eecc2199fe6a1ca59b76edcacfaf3ff3e7e9166e605ea8f7b0171",
+      "locator_strip": "ff1b19ec16e3ec54489418fe0ef16a50030602b310ce3af830792d1c6d15ffe0"
+    },
+    "detailed_fixture_collision_check": {
+      "processed_samples": 2295,
+      "total_samples": 2295,
+      "target_samples": 6,
+      "collision_pair_samples": 0,
+      "path_collision_found": false,
+      "fcl_queries": 100303,
+      "fcl_version": "0.5.0",
+      "motion_executed": false
+    },
+    "mount_tests_passed": 9,
+    "preview_firefox_inspected": true,
+    "preview_chrome_views_and_explode_passed": true,
+    "live_simulation_refreshed": true,
+    "reason": "Latest enlarged-opening meshes loaded on simulation restart and verified against live Gazebo/MoveIt.",
+    "hardware_fit_confirmed": false,
+    "manufacturing_cad_released": false
+  },
+  "previous_simulation_integration": {
+    "fixed_bodies_in_gazebo": true,
+    "optical_tf_matches_planner": true,
+    "camera_body_relative_position_error_m": 4.3555532152147746e-07,
+    "fixture_collision_rules_checked": true,
+    "fixture_contacts": [],
+    "full_robot_state_valid": true,
+    "approved_camera_view_states_valid": [
+      0,
+      72,
+      144,
+      216,
+      288
+    ],
+    "motion_executed": false,
+    "check_date": "2026-12-14",
+    "assembly_enabled_on_simulation_startup": true,
+    "latest_design": "candidate-thumb-clear-20-50",
+    "offline_mount_tests_passed": 9,
+    "real_control_assembly_installed": false,
+    "camera_image_sensor_plugin_added": false
+  },
+  "print_export": {
+    "check_date": "2026-12-14",
+    "output_directory": "output/camera-clamp-preview/printable-mm",
+    "bundle": "output/camera-clamp-preview/d435_mount_print_mm.zip",
+    "watertight_connected_parts": 2,
+    "units": "millimeter",
+    "independent_3mf_validation": {
+      "validator": "lib3mf 2.5.0",
+      "check_date": "2026-12-14",
+      "reader_warnings": 0,
+      "unit": "millimeter",
+      "build_items": 2,
+      "objects": {
+        "01_front_frame": {
+          "manifold_and_oriented": true,
+          "triangle_count": 2106,
+          "dimensions_match_stl": true
+        },
+        "02_rear_clamp": {
+          "manifold_and_oriented": true,
+          "triangle_count": 1884,
+          "dimensions_match_stl": true
+        }
+      },
+      "layout_matches_export": true,
+      "sha256": "c0b51cf4f2263f3465af38739c7de97c4b29abbe3e79863c618150b3f89e695a"
+    },
+    "physical_fit_and_strength_validated": false
+  }
+}

@@ -114,7 +114,9 @@ in simulation. Adjust `camera_scan` in `config.yaml`; see the
 
 The latest printed wrist-camera frame and D435 assembly load automatically in
 simulation, including visuals, collision geometry and calibrated optical TF
-frames. Restart an existing session to load robot-model updates. The real-control
+frames. The rear upper-crossbar bracket keeps the hand-cable opening below the
+camera clear and aligns the 300×300 depth crop with the hand centreline.
+Restart an existing session to load robot-model updates. The real-control
 container does not install this assembly.
 
 Ready-to-slice [STL and 3MF files](assets/meshes/wrist_camera/printable/README.txt)

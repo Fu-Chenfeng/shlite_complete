@@ -16,8 +16,16 @@ import manifold3d as m
 AXIS_X = 67.2
 OUTER_X = 73.8
 HOLE_Z = 19.5
-SHAFT_CLEARANCE_DIAMETER = 6.0
-HEAD_ENTRY_DIAMETER = 9.6
+SHAFT_CLEARANCE_DIAMETER = 6.5
+HEAD_ENTRY_DIAMETER = 12.2
+HEAD_DIAMETER = 10.0
+SQUARE_NUT_WIDTH = 10.0
+SQUARE_NUT_CHANNEL_WIDTH = 10.8
+NUT_THICKNESS = 4.5
+CABLE_SLOT_WIDTH = 50.0
+CABLE_SLOT_HEIGHT = 40.0
+CABLE_BRIDGE_HEIGHT = 8.0
+CABLE_BRIDGE_LEG_WIDTH = 8.0
 
 def prism(profile, lo, hi):
     return profile.extrude(hi - lo).translate([0, 0, lo])
@@ -29,6 +37,25 @@ def cylinder_y(x, z, lo, hi, radius, sides=64):
         [-90, 0, 0]).translate([x, lo, z])
 
 
+def square_y(x, z, lo, hi, width):
+    return m.Manifold.cube([width, hi-lo, width]).translate(
+        [x-width/2, lo, z-width/2])
+
+
+def cable_relief(width, height):
+    """Plain rectangular, open-bottom slot in the thin +Y half.
+
+    The collar starts at Z=6. The slot is open to -Z, so cables can enter
+    without disconnecting them. No auxiliary circular corner cutouts.
+    """
+    if not (0 < width <= 60 and 0 < height <= 60):
+        raise ValueError('Cable opening exceeds the supported collar envelope')
+    top = 6+height
+    profile = m.CrossSection.square([width, top+20]).translate([-width/2, -20])
+    # Profile XY is physical XZ; sweep through the entire +Y collar wall.
+    return profile.extrude(40).rotate([90, 0, 0]).translate([0, 80, 0])
+
+
 def triangles(solid):
     assert solid.status() == m.Error.NoError, solid.status()
     mesh = solid.to_mesh()
@@ -36,7 +63,20 @@ def triangles(solid):
 
 
 def generate(shaft_hole_diameter_mm=SHAFT_CLEARANCE_DIAMETER,
-             head_entry_diameter_mm=HEAD_ENTRY_DIAMETER):
+             head_entry_diameter_mm=HEAD_ENTRY_DIAMETER,
+             nut_channel_width_mm=SQUARE_NUT_CHANNEL_WIDTH,
+             nut_thickness_mm=NUT_THICKNESS, cable_slot_width_mm=CABLE_SLOT_WIDTH,
+             cable_slot_height_mm=CABLE_SLOT_HEIGHT):
+    if head_entry_diameter_mm < 12:
+        raise ValueError('The measured 10 mm head requires at least a 12 mm entry')
+    if nut_channel_width_mm <= SQUARE_NUT_WIDTH:
+        raise ValueError('Square nut insertion channel needs fitting clearance')
+    # Nut bears at Y=-2.6. M5x12 ends at Y=-7.4: at most 4.8 mm
+    # of nut engagement is available without changing the clamping webs.
+    if not 0 < nut_thickness_mm <= 4.8:
+        raise ValueError('Nut thickness requires revisiting the M5x12 grip stack')
+    if (cable_slot_width_mm is None) != (cable_slot_height_mm is None):
+        raise ValueError('Specify both cable slot dimensions, or neither')
     hull = np.asarray(json.loads((Path(__file__).with_name('housing-outline.json')).read_text()))
     # Match the original sharp-offset adapter interface exactly.
     def offset(distance):
@@ -71,20 +111,37 @@ def generate(shaft_hole_diameter_mm=SHAFT_CLEARANCE_DIAMETER,
              + prism(bosses-inner, 6, 31)
              + prism(original_outer-section(offset(-4)), -4.4, -1.4)) ^ front_half
     back = prism((back_outer+bosses)-inner, 6, 31) ^ back_half
+    if cable_slot_width_mm is not None:
+        bridge_top = 6+cable_slot_height_mm+CABLE_BRIDGE_HEIGHT
+        if bridge_top > 31:
+            # The 40 mm cable clearance is taller than the original band.
+            # Raise only the central rear strap, preserving the radial wall,
+            # collar width, screw centres and mating surface.
+            span = cable_slot_width_mm+2*CABLE_BRIDGE_LEG_WIDTH
+            bridge_region = m.Manifold.cube([span, 60, bridge_top-6]).translate([-span/2, 40, 6])
+            back += prism(back_outer-inner, 6, bridge_top) ^ bridge_region
+        back -= cable_relief(cable_slot_width_mm, cable_slot_height_mm)
     hardware = m.Manifold()
     for x in [-AXIS_X, AXIS_X]:
         bore = cylinder_y(x, HOLE_Z, -100, 100, shaft_hole_diameter_mm/2)
         # Four mm under the head; two mm behind the captive nut. The long
         # access channels let a driver/nut enter while the actual screw is 12 mm.
-        front = front-bore-cylinder_y(x, HOLE_Z, -100, -2.6, 4.15/math.cos(math.pi/6), 6)
+        front = front-bore-square_y(x, HOLE_Z, -100, -2.6, nut_channel_width_mm)
         back = back-bore-cylinder_y(x, HOLE_Z, 4.6, 100, head_entry_diameter_mm/2)
+        # At the existing outer width a full circular 12.2 mm counterbore
+        # would leave a fragile 0.5 mm outer skin. Open that skin to the
+        # outside instead; the 4 mm head-bearing web remains intact.
+        lip_lo = x if x > 0 else -100
+        lip_hi = 100 if x > 0 else x
+        back -= m.Manifold.cube([lip_hi-lip_lo, 95.4, head_entry_diameter_mm]).translate(
+            [lip_lo, 4.6, HOLE_Z-head_entry_diameter_mm/2])
         bolt = cylinder_y(x, HOLE_Z, -7.4, 4.6, 2.5)
-        head = cylinder_y(x, HOLE_Z, 4.6, 9.6, 4.25)
+        head = cylinder_y(x, HOLE_Z, 4.6, 9.6, HEAD_DIAMETER/2)
         # Represent the drive socket too, so the access direction is visible.
         socket = cylinder_y(x, HOLE_Z, 6.6, 10, 2/math.cos(math.pi/6), 6)
         # Printed insertion clearance does not resize the modeled hardware.
         nut_bore = cylinder_y(x, HOLE_Z, -100, 100, 2.75)
-        nut = cylinder_y(x, HOLE_Z, -6.6, -2.6, 4/math.cos(math.pi/6), 6)-nut_bore
+        nut = square_y(x, HOLE_Z, -2.6-nut_thickness_mm, -2.6, SQUARE_NUT_WIDTH)-nut_bore
         hardware = hardware+(bolt+head-socket)+nut
     solids = {'collar_left': front, 'collar_right': back}
     report = {}
@@ -117,9 +174,15 @@ def write_stl(path, triangles_mm):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output_directory', type=Path)
+    parser.add_argument('--nut-thickness', type=float, default=NUT_THICKNESS,
+                        help='Measured square-nut thickness in mm')
+    parser.add_argument('--cable-slot-width', type=float, default=CABLE_SLOT_WIDTH)
+    parser.add_argument('--cable-slot-height', type=float, default=CABLE_SLOT_HEIGHT)
     args = parser.parse_args()
     args.output_directory.mkdir(parents=True, exist_ok=True)
-    parts, checks = generate()
+    parts, checks = generate(nut_thickness_mm=args.nut_thickness,
+                            cable_slot_width_mm=args.cable_slot_width,
+                            cable_slot_height_mm=args.cable_slot_height)
     for name, tri in parts.items():
         write_stl(args.output_directory / (name+'.stl'), tri)
     (args.output_directory / 'geometry-checks.json').write_text(json.dumps(checks, indent=2))

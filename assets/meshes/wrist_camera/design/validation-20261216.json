@@ -1,0 +1,260 @@
+{
+  "check_date": "2026-12-16",
+  "candidate": "candidate-square-nut-cable-clearance",
+  "design": "Hand-side D435; 10 mm heads, square 10 x 10 x 4.5 mm nuts, raised 50 x 40 mm cable exit",
+  "hardware_fit_revision": {
+    "date": "2026-12-16",
+    "source_candidate": "candidate-m5-clearance-6-head-9p6",
+    "head_diameter_reported_mm": 10.0,
+    "head_entry_mm": 12.2,
+    "nut_reported_xy_mm": [
+      10.0,
+      10.0
+    ],
+    "nut_channel_xy_mm": [
+      10.8,
+      10.8
+    ],
+    "M5_screw_length_mm": 12,
+    "outer_frame_dimensions_unchanged": false,
+    "camera_pose_and_thumb_posture_unchanged": true,
+    "printed_threads_added": false,
+    "reason": "M5 metal square nuts supply the load-bearing threads; clamp bores stay clearance holes",
+    "unconfirmed_dimensions": [],
+    "nut_thickness_reported_mm": 4.5,
+    "metal_nut_threads_confirmed": true,
+    "cable_opening_requested_mm": [
+      50.0,
+      40.0
+    ],
+    "rear_band_top_before_mm": 31.0,
+    "rear_bridge_top_after_mm": 54.0,
+    "overall_assembly_bounds_unchanged": true,
+    "collar_outer_width_and_radial_envelope_unchanged": true,
+    "cable_corner_cutouts_removed": true,
+    "shaft_clearance_both_halves_mm": 6.5
+  },
+  "cable_relief": {
+    "side": "centre of thin +Y collar half",
+    "width_mm": 50.0,
+    "height_mm": 40.0,
+    "corner_radius_mm": 0.0,
+    "z_min_mm": 6.0,
+    "z_max_mm": 46.0,
+    "upper_bridge_mm": 8.0,
+    "entry": "open to -Z; insert existing cables without unplugging",
+    "physical_cable_measurements_confirmed": false,
+    "bridge_top_mm": 54.0,
+    "leg_width_mm": 8.0,
+    "corner_style": "plain rectangular opening; no circular corner cutouts",
+    "dimensions_requested_by_user": true,
+    "circular_corner_reliefs": false,
+    "minimum_bridge_mm": 8.0
+  },
+  "mesh_path_check": {
+    "processed_samples": 2295,
+    "total_samples": 2295,
+    "target_samples": 6,
+    "collision_pair_samples": 0,
+    "path_collision_found": false,
+    "fcl_queries": 101816,
+    "fcl_version": "0.5.0",
+    "motion_executed": false,
+    "basis": "Previously checked full assembly and filled cable corners; 6.5 mm holes remove material only, verified by Boolean comparison with 0.001 mm3 roundoff tolerance"
+  },
+  "recorded_waypoints": 771,
+  "maximum_joint_interpolation_step_degrees": 0.5,
+  "checked_view_azimuths_degrees": [
+    0,
+    72,
+    144,
+    216,
+    288
+  ],
+  "motion_executed": false,
+  "exact_adapter_surface_check": {
+    "processed_samples": 1,
+    "total_samples": 1,
+    "target_samples": 1,
+    "collision_pair_samples": 0,
+    "path_collision_found": false,
+    "fcl_queries": 9,
+    "fcl_version": "0.5.0",
+    "motion_executed": false
+  },
+  "exact_adapter_minimum_distances_tsv": "part\trobot_geometry\tdistance_m\tsample\ncollar_left\thousing_exact_visual\t0.000197807\t0\ncollar_right\thousing_exact_visual\t0.000377524\t0\nM5_fasteners\thousing_exact_visual\t0.00222378\t0\nsupport\thousing_exact_visual\t0.00396877\t0\nlocator_strip\thousing_exact_visual\t0.000102808\t0\n",
+  "collision_proxy_exception": "collar and locator vs coarse rh_forearm proxy only; all parts separately checked against detailed adapter surface",
+  "camera_pose_and_thumb_posture_unchanged": true,
+  "depth_validation": "Previous camera/thumb depth renders retained; revised geometry not rerendered yet",
+  "previous_validation": "validation-20261214.json",
+  "simulation_integration": {
+    "assets_updated": true,
+    "runtime_refreshed": false,
+    "reason": "New meshes load when simulation is next started or reset; no simulator motion issued"
+  },
+  "physical_fit_and_strength_validated": false,
+  "offline_mount_tests_passed": 10,
+  "camera_scan_tests_passed": 15,
+  "print_export_validation": {
+    "validator": "lib3mf 2.5.0",
+    "reader_warnings": 0,
+    "units": "millimeter",
+    "objects": {
+      "01_front_frame": {
+        "manifold_and_oriented": true,
+        "triangles": 2106,
+        "dimensions_match_stl": true
+      },
+      "02_rear_clamp": {
+        "manifold_and_oriented": true,
+        "triangles": 1882,
+        "dimensions_match_stl": true
+      }
+    },
+    "build_items": 2,
+    "layout_matches_export": true,
+    "sha256": "8ed7de2fca43bfa6d49dd8107ebc57e03d8e6cb7119d8422fef156c03407d70b"
+  },
+  "solid_clearance_intersections_mm3": {
+    "50x40_cable_clearance": 0.0,
+    "square_nut_channel_-67.2": 0.0,
+    "head_entry_-67.2": 0.0,
+    "square_nut_channel_67.2": 0.0,
+    "head_entry_67.2": 0.0
+  },
+  "browser_preview_checks": {
+    "rendered": true,
+    "detailedCamera": true,
+    "cable": true,
+    "nut": true,
+    "camera-front": true,
+    "camera-bottom": true,
+    "camera-rear": true,
+    "alignment": true,
+    "side": true,
+    "plate": true,
+    "iso": true,
+    "explode": true,
+    "printedPartsVisible": true,
+    "robotAndCameraVisible": true,
+    "noOverflow": true,
+    "noErrors": true
+  },
+  "plain_cable_corners_revision": {
+    "change": {
+      "added_volume_mm3": 126.87187658777349,
+      "removed_volume_mm3": 0.0003081143063354829,
+      "unchanged_parts": [
+        "collar_left",
+        "M5_fasteners",
+        "support",
+        "locator_strip",
+        "D435"
+      ],
+      "prior_full_assembly_samples": 2295,
+      "added_triangles": 438
+    },
+    "previous_full_assembly_path_check": {
+      "processed_samples": 2295,
+      "total_samples": 2295,
+      "target_samples": 6,
+      "collision_pair_samples": 0,
+      "path_collision_found": false,
+      "fcl_queries": 101816,
+      "fcl_version": "0.5.0",
+      "motion_executed": false,
+      "basis": "full assembly before corner fill plus 2295-pose check of all added material"
+    },
+    "added_corner_material_path_check": {
+      "processed_samples": 2295,
+      "total_samples": 2295,
+      "target_samples": 6,
+      "collision_pair_samples": 0,
+      "path_collision_found": false,
+      "fcl_queries": 16767,
+      "fcl_version": "0.5.0",
+      "motion_executed": false
+    },
+    "added_corner_material_exact_adapter_check": {
+      "processed_samples": 1,
+      "total_samples": 1,
+      "target_samples": 1,
+      "collision_pair_samples": 0,
+      "path_collision_found": false,
+      "fcl_queries": 2,
+      "fcl_version": "0.5.0",
+      "motion_executed": false
+    },
+    "method": "Previous full assembly passes; unchanged parts checked by Boolean difference; all added corner material checked against every saved robot pose and the detailed adapter.",
+    "boolean_roundoff_tolerance_mm3": 0.001,
+    "circular_cutouts_removed": true
+  },
+  "shaft_clearance_revision": {
+    "date": "2026-12-16",
+    "before_mm": 6.0,
+    "after_mm": 6.5,
+    "both_halves_updated": true,
+    "printed_thread_added": false,
+    "metal_nut_provides_threads": true,
+    "outside_shape_unchanged": true,
+    "comparison": {
+      "collar_left": {
+        "added_volume_mm3": 0.0,
+        "removed_volume_mm3": 19.603402525082195,
+        "collision_check_preserved_by_material_removal": true
+      },
+      "collar_right": {
+        "added_volume_mm3": 0.00045198996906739553,
+        "removed_volume_mm3": 39.207080598315706,
+        "collision_check_preserved_by_material_removal": true
+      }
+    }
+  },
+  "assembly_access": {
+    "shaft_hole_nominal_diameter_mm": 6.5,
+    "passage_check_diameter_mm": 6.48,
+    "screw_entry": "+Y thin rear/cable half",
+    "nut_entry": "-Y larger camera-support half",
+    "square_nut_mm": [
+      10,
+      10,
+      4.5
+    ],
+    "screw_head_diameter_mm": 10,
+    "driver_diameter_checked_mm": 8,
+    "nut_preposition_front_face_Y_mm": -45,
+    "camera_assembly_order": "attach camera after collar tightening",
+    "solid_intersections_mm3": {
+      "left_6p48mm_passage_through_01_front_frame": 0.0,
+      "left_6p48mm_passage_through_02_rear_clamp": 0.0,
+      "right_6p48mm_passage_through_01_front_frame": 0.0,
+      "right_6p48mm_passage_through_02_rear_clamp": 0.0,
+      "left_square_nut_insertion_vs_01_front_frame": 0.0,
+      "left_square_nut_insertion_vs_02_rear_clamp": 0.0,
+      "left_screw_head_insertion_vs_01_front_frame": 0.0,
+      "left_screw_head_insertion_vs_02_rear_clamp": 0.0,
+      "left_M5_shaft_insertion_vs_01_front_frame": 0.0,
+      "left_M5_shaft_insertion_vs_02_rear_clamp": 0.0,
+      "left_8mm_driver_access_vs_01_front_frame": 0.0,
+      "left_8mm_driver_access_vs_02_rear_clamp": 0.0,
+      "right_square_nut_insertion_vs_01_front_frame": 0.0,
+      "right_square_nut_insertion_vs_02_rear_clamp": 0.0,
+      "right_screw_head_insertion_vs_01_front_frame": 0.0,
+      "right_screw_head_insertion_vs_02_rear_clamp": 0.0,
+      "right_M5_shaft_insertion_vs_01_front_frame": 0.0,
+      "right_M5_shaft_insertion_vs_02_rear_clamp": 0.0,
+      "right_8mm_driver_access_vs_01_front_frame": 0.0,
+      "right_8mm_driver_access_vs_02_rear_clamp": 0.0
+    },
+    "detailed_surface_check": {
+      "processed_samples": 1,
+      "total_samples": 1,
+      "target_samples": 1,
+      "collision_pair_samples": 0,
+      "path_collision_found": false,
+      "fcl_queries": 58,
+      "fcl_version": "0.5.0",
+      "motion_executed": false
+    }
+  }
+}
